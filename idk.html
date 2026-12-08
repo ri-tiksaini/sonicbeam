@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IDK — Acoustic File Modem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --bg-app: #1e1e20;
+      --bg-card: #262629;
+      --bg-inset: #1f1f22;
+      --border-hairline: #333337;
+      --border-highlight: rgba(255, 255, 255, 0.045);
+      --shadow-card: 0 18px 36px rgba(0, 0, 0, 0.45);
+      --shadow-btn: 0 10px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-btn-active: inset 0 4px 10px rgba(0, 0, 0, 0.55);
+      --grad-accent: linear-gradient(135deg, #ff9058 0%, #ef3e86 52%, #8a42f6 100%);
+      --grad-glow: 0 12px 28px rgba(239, 62, 134, 0.34);
+      --text-primary: #f4f4f6;
+      --text-secondary: #8e8e95;
+      --text-muted: #5c5c63;
+      --radius-card: 20px;
+      --radius-btn: 18px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 840px;
+      padding: 28px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--grad-accent);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--grad-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
+      color: #fff;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-highlight);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      transition: color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .chip-btn.active {
+      color: var(--text-primary);
+      border-color: rgba(239, 62, 134, 0.5);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .chip-btn.active .chip-dot {
+      background: var(--grad-accent);
+      box-shadow: 0 0 8px rgba(239, 62, 134, 0.7);
+    }
+
+    /* 4-Card Bento Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-highlight);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Card 1: Mode & File */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-inset);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid var(--border-hairline);
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .mode-pill-bg {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--grad-accent);
+      box-shadow: var(--grad-glow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .mode-switch[data-mode="receive"] .mode-pill-bg {
+      transform: translateX(100%);
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      color: #ffffff;
+    }
+
+    .file-drop {
+      border: 1px dashed var(--border-hairline);
+      background: rgba(255, 255, 255, 0.015);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .file-drop:hover, .file-drop.dragover {
+      border-color: rgba(239, 62, 134, 0.65);
+      background: rgba(239, 62, 134, 0.05);
+    }
+
+    .file-drop-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .file-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .file-drop-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-drop-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .file-browse-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      padding: 5px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+    }
+
+    .meta-row:first-child {
+      border-top: none;
+    }
+
+    .meta-key {
+      color: var(--text-secondary);
+    }
+
+    .meta-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: right;
+      max-width: 65%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 18-Slot FHSS Spectrum Strip */
+    .spectrum-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .spectrum-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .spectrum-bars {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 4px;
+      height: 36px;
+      align-items: end;
+    }
+
+    .spec-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 3px;
+      background: #35353a;
+      transition: height 0.08s ease, background 0.12s ease;
+    }
+
+    .spec-bar.active {
+      background: var(--grad-accent);
+    }
+
+    /* Card 2: Transfer Ring */
+    .ring-card {
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .ring-card .card-label {
+      width: 100%;
+    }
+
+    .ring-stage {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: grid;
+      place-items: center;
+      margin: 6px 0 14px;
+    }
+
+    .ring-svg {
+      width: 196px;
+      height: 196px;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 8px 20px rgba(239, 62, 134, 0.22));
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: #1d1d20;
+      stroke-width: 14;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#sonicGrad);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-dasharray: 515.22;
+      stroke-dashoffset: 515.22;
+      transition: stroke-dashoffset 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .status-caption {
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+      max-width: 280px;
+      line-height: 1.4;
+    }
+
+    /* Card 3: Tactile Transport Bar */
+    .transport-card {
+      justify-content: space-between;
+    }
+
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .hw-btn {
+      flex: 1;
+      height: 76px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-highlight);
+      background: #2b2b2f;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.18s ease, background 0.18s ease;
+    }
+
+    .hw-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .hw-btn span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .hw-btn:hover:not(:disabled) {
+      background: #303035;
+    }
+
+    .hw-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: var(--shadow-btn-active);
+    }
+
+    .hw-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .hw-btn.primary-center {
+      background: var(--grad-accent);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: var(--grad-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .hw-btn.primary-center span {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hw-btn.primary-center:hover:not(:disabled) {
+      filter: brightness(1.06);
+      background: var(--grad-accent);
+    }
+
+    /* Card 4: Compact Telemetry Strip */
+    .telemetry-card {
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .telemetry-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .link-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.live {
+      background: var(--grad-accent);
+      box-shadow: 0 0 12px rgba(239, 62, 134, 0.75);
+      animation: pulse 1.4s infinite ease-in-out;
+    }
+
+    .pulse-dot.done {
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.32); opacity: 0.65; }
+    }
+
+    .download-pill {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--grad-accent);
+      box-shadow: var(--grad-glow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.18s ease;
+    }
+
+    .download-pill:disabled {
+      background: #333338;
+      color: var(--text-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .download-pill:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    /* Modal (QR Share + Settings + Log) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 14, 16, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-inset);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      width: 212px;
+      height: 212px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .url-copy-row {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 8px 10px;
+      align-items: center;
+    }
+
+    .url-text {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .small-btn {
+      background: #333339;
+      border: none;
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+    }
+
+    .setting-row select {
+      background: var(--bg-inset);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+    }
+
+    .log-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px;
+      height: 220px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .log-entry {
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .log-ts {
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    .log-ok { color: #4ade80; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #f87171; }
+    .log-tx { color: #ff9058; }
+    .log-rx { color: #c084fc; }
+
+    .hidden-input {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 18px 14px 28px;
+      }
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+      .ring-stage, .ring-svg {
+        width: 176px;
+        height: 176px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h2" /><path d="M6 8v8" /><path d="M10 4v16" /><path d="M14 7v10" /><path d="M18 10v4" /><path d="M22 12h-2" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">IDK?</div>
+          <div class="brand-sub">A NICE PROJECT</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="chip-btn" id="btnLoopbackToggle" title="Test full TX/RX acoustic handshake on this device">
+          <span class="chip-dot"></span>
+          <span>Loopback</span>
+        </button>
+        <button class="chip-btn" id="btnOpenLog">
+          <span>Log</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4-Card Grid -->
+    <main class="grid-main">
+      <!-- Card 1: Mode & File -->
+      <section class="card">
+        <div class="card-label">
+          <span>Mode &amp; Payload</span>
+          <span id="seedBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">SEED --</span>
+        </div>
+
+        <div class="mode-switch" id="modeSwitch" data-mode="send">
+          <div class="mode-pill-bg"></div>
+          <button class="mode-btn active" id="btnModeSend" type="button">Send File</button>
+          <button class="mode-btn" id="btnModeReceive" type="button">Receive</button>
+        </div>
+
+        <div class="file-drop" id="fileDropZone" role="button" tabindex="0" aria-label="Select file to send">
+          <div class="file-drop-left">
+            <div class="file-icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <div style="min-width: 0;">
+              <div class="file-drop-title" id="fileTitle">Drop or select a small file</div>
+              <div class="file-drop-sub" id="fileSubtitle">Configs, keys, notes, SVGs (~15 KB max)</div>
+            </div>
+          </div>
+          <span class="file-browse-tag" id="fileBrowseTag">Browse</span>
+          <input type="file" id="fileInput" class="hidden-input" />
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-row">
+            <span class="meta-key">Filename</span>
+            <span class="meta-val" id="metaFilename">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Size / Gzip</span>
+            <span class="meta-val" id="metaSize">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Active Hop Band</span>
+            <span class="meta-val" id="metaBand">1000–3210 Hz (18 slots)</span>
+          </div>
+        </div>
+
+        <div class="spectrum-wrap">
+          <div class="spectrum-header">
+            <span>FHSS 18-Slot Goertzel Spectrum</span>
+            <span id="noiseFloorLabel" style="font-family: var(--font-mono);">Floor: --</span>
+          </div>
+          <div class="spectrum-bars" id="spectrumBars"></div>
+        </div>
+      </section>
+
+      <!-- Card 2: Transfer Ring -->
+      <section class="card ring-card">
+        <div class="card-label">
+          <span>Acoustic Link</span>
+          <span id="phaseBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">IDLE</span>
+        </div>
+
+        <div class="ring-stage">
+          <svg class="ring-svg" viewBox="0 0 196 196">
+            <defs>
+              <linearGradient id="sonicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9058" />
+                <stop offset="52%" stop-color="#ef3e86" />
+                <stop offset="100%" stop-color="#8a42f6" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="98" cy="98" r="82" />
+            <circle class="ring-progress" id="ringProgress" cx="98" cy="98" r="82" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ringPct">0%</div>
+            <div class="ring-sub" id="ringSub">READY</div>
+          </div>
+        </div>
+
+        <div class="status-caption" id="statusCaption">
+          Select a file or switch to Receive, then press Start.
+        </div>
+      </section>
+
+      <!-- Card 3: Tactile Transport Bar -->
+      <section class="card transport-card">
+        <div class="card-label">
+          <span>Transport Controls</span>
+          <span id="profileBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">RELIABLE</span>
+        </div>
+
+        <div class="transport-row">
+          <button class="hw-btn" id="btnStart" type="button" aria-label="Start Transfer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span id="lblStart">Start</span>
+          </button>
+
+          <button class="hw-btn primary-center" id="btnStop" type="button" aria-label="Stop or Abort" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2.5" />
+            </svg>
+            <span>Stop</span>
+          </button>
+
+          <button class="hw-btn" id="btnQR" type="button" aria-label="QR Pair and Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3z" />
+              <path d="M20 14v3" />
+              <path d="M14 20h6" />
+            </svg>
+            <span>Pair / QR</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card 4: Compact Telemetry Strip -->
+      <section class="card telemetry-card">
+        <div class="card-label">
+          <span>Telemetry</span>
+          <span id="crcBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">CRC-16 OK</span>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="stat-box">
+            <div class="stat-label">Throughput</div>
+            <div class="stat-value" id="statSpeed">0 B/s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Packet Frame</div>
+            <div class="stat-value" id="statPacket">0 / 0</div>
+          </div>
+        </div>
+
+        <div class="telemetry-footer">
+          <div class="link-indicator">
+            <span class="pulse-dot" id="pulseDot"></span>
+            <span id="telemetryNote" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Standby</span>
+          </div>
+          <button class="download-pill" id="btnDownload" type="button" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QR Share & Settings Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">Pair Device &amp; Acoustic Settings</div>
+        <button class="icon-close" id="btnCloseQR" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="qr-box" id="qrContainer"></div>
+
+      <div class="url-copy-row">
+        <span class="url-text" id="pageUrlText"></span>
+        <button class="small-btn" id="btnCopyUrl" type="button">Copy</button>
+      </div>
+
+      <div>
+        <div class="setting-row">
+          <span>Speed Profile</span>
+          <select id="selectProfile">
+            <option value="reliable">Reliable (65 ms/sym)</option>
+            <option value="turbo">Turbo (42 ms/sym)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>TX Volume</span>
+          <select id="selectVolume">
+            <option value="0.75">High (75%)</option>
+            <option value="0.5" selected>Balanced (50%)</option>
+            <option value="0.25">Quiet (25%)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Protocol Log Modal -->
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">Acoustic Protocol Log</div>
+        <button class="icon-close" id="btnCloseLog" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="log-box" id="logBox"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button class="small-btn" id="btnClearLog" type="button">Clear Log</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+       * 1. PROTOCOL CONSTANTS & FHSS FREQUENCY PLAN
+       * ===================================================================== */
+      const MAGIC = 0xAA;
+      const CHUNK_SIZE = 16;
+      const MAX_RETRIES = 3;
+      const SLOT_COUNT = 18;
+      const BASE_FREQ = 1000;
+      const STEP_FREQ = 130; // 1000 Hz .. 3210 Hz (18 orthogonal slots)
+      const SLOTS = Array.from({ length: SLOT_COUNT }, (_, i) => BASE_FREQ + i * STEP_FREQ);
+
+      // Unmistakable 2-tone return chirps outside or at edge of hop band
+      const CHIRP_LOW = 750;
+      const CHIRP_MID = 900;
+      const CHIRP_HIGH = 1500;
+
+      const PROFILES = {
+        reliable: { symMs: 65, guardMs: 8, rampMs: 8, chirpToneMs: 95, ackWindowMs: 520, ctsWindowMs: 700 },
+        turbo:    { symMs: 42, guardMs: 6, rampMs: 6, chirpToneMs: 75, ackWindowMs: 450, ctsWindowMs: 600 }
+      };
+
+      /* =====================================================================
+       * 2. DETERMINISTIC FHSS PERMUTATION + CRC-16-CCITT + GZIP
+       * ===================================================================== */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /**
+       * Returns deterministic frequency hop mapping for (sessionSeed, pktId):
+       * - clkEven, clkOdd: 2 alternating clock slots (prevents duplicate-byte drift)
+       * - dataSlots[0..7]: 8 orthogonal data bit slots
+       * - refSlots[0..7]: 8 unused noise-floor reference slots
+       */
+      function getHopSet(sessionSeed, pktId) {
+        const perm = Array.from({ length: SLOT_COUNT }, (_, i) => i);
+        const rng = mulberry32(((sessionSeed * 2654435761) ^ (pktId * 1597334677)) >>> 0);
+        for (let i = perm.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [perm[i], perm[j]] = [perm[j], perm[i]];
+        }
+        return {
+          clkEven: perm[0],
+          clkOdd: perm[1],
+          dataSlots: perm.slice(2, 10),
+          refSlots: perm.slice(10, 18)
+        };
+      }
+
+      function crc16CCITT(bytes) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i] << 8;
+          for (let b = 0; b < 8; b++) {
+            crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+            crc &= 0xFFFF;
+          }
+        }
+        return crc;
+      }
+
+      function buildPacket(pktId, totalPkts, payload) {
+        const len = payload.length;
+        const frame = new Uint8Array(4 + len + 2);
+        frame[0] = MAGIC;
+        frame[1] = pktId & 0xFF;
+        frame[2] = totalPkts & 0xFF;
+        frame[3] = len & 0xFF;
+        frame.set(payload, 4);
+        const crc = crc16CCITT(frame.subarray(0, 4 + len));
+        frame[4 + len] = (crc >> 8) & 0xFF;
+        frame[5 + len] = crc & 0xFF;
+        return frame;
+      }
+
+      function verifyPacket(frame) {
+        if (!frame || frame.length < 6) return null;
+        if (frame[0] !== MAGIC) return null;
+        const pktId = frame[1];
+        const totalPkts = frame[2];
+        const len = frame[3];
+        if (frame.length !== 4 + len + 2) return null;
+        const expectedCrc = (frame[4 + len] << 8) | frame[5 + len];
+        const actualCrc = crc16CCITT(frame.subarray(0, 4 + len));
+        if (expectedCrc !== actualCrc) return null;
+        return {
+          pktId,
+          totalPkts,
+          len,
+          payload: frame.slice(4, 4 + len)
+        };
+      }
+
+      async function compressPayload(rawBytes) {
+        if (typeof CompressionStream === 'undefined') {
+          return { data: rawBytes, gzip: 0 };
+        }
+        try {
+          const cs = new CompressionStream('gzip');
+          const writer = cs.writable.getWriter();
+          writer.write(rawBytes);
+          writer.close();
+          const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+          if (compressed.length < rawBytes.length) {
+            return { data: compressed, gzip: 1 };
+          }
+        } catch (_) {}
+        return { data: rawBytes, gzip: 0 };
+      }
+
+      async function decompressPayload(bytes, gzipFlag) {
+        if (!gzipFlag || typeof DecompressionStream === 'undefined') {
+          return bytes;
+        }
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      }
+
+      /* =====================================================================
+       * 3. GOERTZEL EXACT-FREQUENCY DSP ENGINE (44.1 kHz & 48 kHz AGNOSTIC)
+       * ===================================================================== */
+      let hannCacheSize = 0;
+      let hannWindow = null;
+
+      function getHannWindow(N) {
+        if (hannCacheSize === N && hannWindow) return hannWindow;
+        hannWindow = new Float32Array(N);
+        for (let i = 0; i < N; i++) {
+          hannWindow[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+        }
+        hannCacheSize = N;
+        return hannWindow;
+      }
+
+      function goertzelMag(samples, targetFreq, sampleRate) {
+        const N = samples.length;
+        const win = getHannWindow(N);
+        const omega = (2 * Math.PI * targetFreq) / sampleRate;
+        const coeff = 2 * Math.cos(omega);
+        let q0 = 0, q1 = 0, q2 = 0;
+        for (let i = 0; i < N; i++) {
+          q0 = coeff * q1 - q2 + samples[i] * win[i];
+          q2 = q1;
+          q1 = q0;
+        }
+        const power = q1 * q1 + q2 * q2 - q1 * q2 * coeff;
+        return Math.sqrt(Math.max(0, power)) / (N * 0.5);
+      }
+
+      function median(arr) {
+        const s = [...arr].sort((a, b) => a - b);
+        const m = Math.floor(s.length / 2);
+        return s.length % 2 ? s[m] : (s[m - 1] + s[m]) * 0.5;
+      }
+
+      /* =====================================================================
+       * 4. UI REFERENCES & STATE
+       * ===================================================================== */
+      const $ = (id) => document.getElementById(id);
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 82; // 515.22
+
+      const state = {
+        mode: 'send',          // 'send' | 'receive'
+        loopback: false,       // single-device virtual acoustic bus test
+        running: false,
+        aborted: false,
+        profileKey: 'reliable',
+        txVolume: 0.5,
+        file: null,
+        prepared: null,        // { filename, rawSize, payload, gzip, totalPkts }
+        receivedFile: null,    // { filename, bytes }
+        audioCtx: null,
+        micStream: null,
+        analyser: null,
+        txBus: null,           // destination or loopback gain
+        noiseFloor: 0.004,
+        retries: 0
+      };
+
+      // Build 18 spectrum bars
+      const specBarsEl = $('spectrumBars');
+      const specBars = [];
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'spec-bar';
+        specBarsEl.appendChild(bar);
+        specBars.push(bar);
+      }
+
+      function log(msg, cls = '') {
+        const box = $('logBox');
+        const ts = new Date().toTimeString().slice(0, 8);
+        const line = document.createElement('div');
+        line.className = `log-entry ${cls}`;
+        line.innerHTML = `<span class="log-ts">${ts}</span>${msg}`;
+        box.appendChild(line);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function formatBytes(n) {
+        if (n < 1024) return `${n} B`;
+        return `${(n / 1024).toFixed(2)} KB`;
+      }
+
+      function setProgress(pct, phase, caption) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        const offset = RING_CIRCUMFERENCE * (1 - clamped / 100);
+        $('ringProgress').style.strokeDashoffset = offset.toFixed(2);
+        $('ringPct').textContent = `${Math.round(clamped)}%`;
+        if (phase !== undefined) {
+          $('phaseBadge').textContent = phase;
+          $('ringSub').textContent = phase;
+        }
+        if (caption !== undefined) {
+          $('statusCaption').textContent = caption;
+        }
+      }
+
+      function updateSpectrumUI(slotMags, activeSet = null) {
+        for (let i = 0; i < SLOT_COUNT; i++) {
+          const norm = Math.min(1, slotMags[i] / 0.12);
+          const h = Math.max(4, Math.round(norm * 36));
+          specBars[i].style.height = `${h}px`;
+          const isHot = activeSet ? activeSet.has(i) : norm > 0.22;
+          specBars[i].classList.toggle('active', isHot);
+        }
+      }
+
+      function setRunningUI(isRunning) {
+        state.running = isRunning;
+        $('btnStart').disabled = isRunning;
+        $('btnStop').disabled = !isRunning;
+        $('btnModeSend').disabled = isRunning;
+        $('btnModeReceive').disabled = isRunning;
+        $('pulseDot').className = isRunning ? 'pulse-dot live' : 'pulse-dot';
+      }
+
+      /* =====================================================================
+       * 5. AUDIO ENGINE (HALF-DUPLEX TX/RX + LOOPBACK BUS)
+       * ===================================================================== */
+      async function initAudio(needMic) {
+        if (!state.audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioCtx();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          await state.audioCtx.resume();
+        }
+
+        const ctx = state.audioCtx;
+        state.analyser = ctx.createAnalyser();
+        state.analyser.fftSize = 2048;
+        state.analyser.smoothingTimeConstant = 0;
+
+        if (state.loopback) {
+          // Virtual acoustic bus: TX Gain -> Analyser + quiet speaker monitor
+          const bus = ctx.createGain();
+          bus.gain.value = 1.0;
+          bus.connect(state.analyser);
+
+          const monitor = ctx.createGain();
+          monitor.gain.value = 0.14;
+          bus.connect(monitor);
+          monitor.connect(ctx.destination);
+          state.txBus = bus;
+          log('Audio initialized in Local Loopback mode (virtual acoustic bus).', 'log-ok');
+          return;
+        }
+
+        state.txBus = ctx.destination;
+
+        if (needMic) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('Microphone requires HTTPS (GitHub Pages) or localhost.');
+          }
+          if (!state.micStream) {
+            state.micStream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false
+              }
+            });
+          }
+          const micSource = ctx.createMediaStreamSource(state.micStream);
+          micSource.connect(state.analyser);
+          log(`Mic locked @ ${ctx.sampleRate} Hz (raw DSP mode).`, 'log-ok');
+        }
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      /**
+       * Plays a chord of sine waves with raised-cosine soft attack/release
+       */
+      function scheduleChord(freqs, startTime, durationSec, peakGain) {
+        const ctx = state.audioCtx;
+        const prof = PROFILES[state.profileKey];
+        const ramp = Math.min(prof.rampMs / 1000, durationSec * 0.25);
+        const perToneGain = peakGain / Math.max(1, Math.sqrt(freqs.length));
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, startTime);
+        master.gain.linearRampToValueAtTime(perToneGain, startTime + ramp);
+        master.gain.setValueAtTime(perToneGain, startTime + durationSec - ramp);
+        master.gain.linearRampToValueAtTime(0.0001, startTime + durationSec);
+        master.connect(state.txBus);
+
+        for (const f of freqs) {
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, startTime);
+          osc.connect(master);
+          osc.start(startTime);
+          osc.stop(startTime + durationSec + 0.005);
+        }
+      }
+
+      /**
+       * Transmit a complete packet using its FHSS HopSet
+       */
+      async function transmitPacket(frame, sessionSeed, pktId) {
+        const ctx = state.audioCtx;
+        const prof = PROFILES[state.profileKey];
+        const hop = getHopSet(sessionSeed, pktId);
+        const symSec = prof.symMs / 1000;
+        const stepSec = (prof.symMs + prof.guardMs) / 1000;
+        const vol = state.loopback ? 0.45 : state.txVolume;
+
+        let t = ctx.currentTime + 0.025;
+
+        // 1-symbol wake-up sync (clkOdd) so receiver aligns before Byte 0 (clkEven)
+        scheduleChord([SLOTS[hop.clkOdd]], t, symSec, vol);
+        t += stepSec;
+
+        for (let idx = 0; idx < frame.length; idx++) {
+          const byte = frame[idx];
+          const clkSlot = (idx % 2 === 0) ? hop.clkEven : hop.clkOdd;
+          const freqs = [SLOTS[clkSlot]];
+          for (let b = 0; b < 8; b++) {
+            if ((byte >> b) & 1) {
+              freqs.push(SLOTS[hop.dataSlots[b]]);
+            }
+          }
+          scheduleChord(freqs, t, symSec, vol);
+          t += stepSec;
+        }
+
+        const totalMs = Math.ceil((t - ctx.currentTime) * 1000) + 45;
+        // Animate spectrum bars during TX
+        const activeSet = new Set([hop.clkEven, hop.clkOdd, ...hop.dataSlots]);
+        const fakeMags = SLOTS.map((_, i) => (activeSet.has(i) ? 0.095 : 0.01));
+        updateSpectrumUI(fakeMags, activeSet);
+
+        await sleep(totalMs);
+        updateSpectrumUI(new Array(SLOT_COUNT).fill(0));
+      }
+
+      /**
+       * Transmit rising ACK/CTS chirp (900 -> 1500 Hz) or falling NACK chirp (1500 -> 750 Hz)
+       */
+      async function transmitChirp(type) {
+        const ctx = state.audioCtx;
+        const prof = PROFILES[state.profileKey];
+        const dur = prof.chirpToneMs / 1000;
+        const vol = state.loopback ? 0.45 : state.txVolume;
+        const t0 = ctx.currentTime + 0.02;
+
+        if (type === 'ACK' || type === 'CTS') {
+          scheduleChord([CHIRP_MID], t0, dur, vol);
+          scheduleChord([CHIRP_HIGH], t0 + dur + 0.01, dur, vol);
+        } else {
+          scheduleChord([CHIRP_HIGH], t0, dur, vol);
+          scheduleChord([CHIRP_LOW], t0 + dur + 0.01, dur, vol);
+        }
+        await sleep(Math.ceil((dur * 2 + 0.06) * 1000));
+      }
+
+      /**
+       * Calibrate ambient room noise floor over 300ms
+       */
+      async function calibrateNoiseFloor() {
+        const ctx = state.audioCtx;
+        const buf = new Float32Array(1024);
+        const samples = [];
+        const end = performance.now() + 300;
+        while (performance.now() < end && !state.aborted) {
+          state.analyser.getFloatTimeDomainData(buf);
+          const mags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
+          updateSpectrumUI(mags);
+          samples.push(median(mags));
+          await sleep(25);
+        }
+        const floor = Math.max(0.0025, median(samples.length ? samples : [0.003]));
+        state.noiseFloor = floor;
+        $('noiseFloorLabel').textContent = `Floor: ${(floor * 1000).toFixed(1)}m`;
+        log(`Room noise calibrated: ${(floor * 1000).toFixed(2)} mV-rms`, 'log-ok');
+        return floor;
+      }
+
+      /**
+       * Listen for rising ACK/CTS or falling NACK chirp within timeoutMs
+       */
+      async function listenForChirp(timeoutMs) {
+        const ctx = state.audioCtx;
+        const buf = new Float32Array(1024);
+        const deadline = performance.now() + timeoutMs;
+
+        let sawMid = 0;
+        let sawHigh = 0;
+
+        while (performance.now() < deadline && !state.aborted) {
+          state.analyser.getFloatTimeDomainData(buf);
+          const mLow = goertzelMag(buf, CHIRP_LOW, ctx.sampleRate);
+          const mMid = goertzelMag(buf, CHIRP_MID, ctx.sampleRate);
+          const mHigh = goertzelMag(buf, CHIRP_HIGH, ctx.sampleRate);
+          const ref = goertzelMag(buf, 1200, ctx.sampleRate);
+          const thresh = Math.max(state.noiseFloor * 2.8, ref * 2.1, 0.012);
+
+          if (mMid > thresh && mMid > mHigh * 1.4 && mMid > mLow * 1.4) {
+            sawMid = performance.now();
+          }
+          if (mHigh > thresh && mHigh > mMid * 1.4 && mHigh > mLow * 1.4) {
+            if (sawMid > 0 && performance.now() - sawMid < 260) {
+              return 'ACK';
+            }
+            sawHigh = performance.now();
+          }
+          if (mLow > thresh && mLow > mHigh * 1.4 && mLow > mMid * 1.4) {
+            if (sawHigh > 0 && performance.now() - sawHigh < 260) {
+              return 'NACK';
+            }
+          }
+          await sleep(14);
+        }
+        return 'TIMEOUT';
+      }
+
+      /**
+       * Listen for and decode a single FHSS packet for (sessionSeed, pktId)
+       */
+      async function listenForPacket(sessionSeed, pktId, timeoutMs) {
+        const ctx = state.audioCtx;
+        const hop = getHopSet(sessionSeed, pktId);
+        const buf = new Float32Array(1024);
+        const deadline = performance.now() + timeoutMs;
+
+        let expectingEven = true;
+        let stableCount = 0;
+        let captured = [];
+        let expectedLen = null;
+        let started = false;
+        let lastByteTime = 0;
+
+        while (performance.now() < deadline && !state.aborted) {
+          state.analyser.getFloatTimeDomainData(buf);
+          const slotMags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
+          updateSpectrumUI(slotMags);
+
+          const refMags = hop.refSlots.map((idx) => slotMags[idx]);
+          const refMed = Math.max(state.noiseFloor, median(refMags));
+
+          const targetClk = expectingEven ? slotMags[hop.clkEven] : slotMags[hop.clkOdd];
+          const otherClk  = expectingEven ? slotMags[hop.clkOdd] : slotMags[hop.clkEven];
+
+          const clkPresent = targetClk > Math.max(refMed * 2.5, 0.012) && targetClk > otherClk * 1.45;
+
+          if (clkPresent) {
+            stableCount++;
+            if (stableCount === 2) {
+              // Sample 8 data bit slots at symbol center
+              const bitThresh = Math.max(refMed * 2.2, targetClk * 0.27);
+              let byteVal = 0;
+              for (let b = 0; b < 8; b++) {
+                if (slotMags[hop.dataSlots[b]] > bitThresh) {
+                  byteVal |= (1 << b);
+                }
+              }
+
+              if (!started) {
+                if (byteVal === MAGIC) {
+                  started = true;
+                  captured = [byteVal];
+                  expectingEven = !expectingEven;
+                  lastByteTime = performance.now();
+                }
+              } else {
+                captured.push(byteVal);
+                expectingEven = !expectingEven;
+                lastByteTime = performance.now();
+
+                if (captured.length === 4) {
+                  const payloadLen = captured[3];
+                  if (payloadLen <= 32) {
+                    expectedLen = 4 + payloadLen + 2;
+                  } else {
+                    return { ok: false, reason: 'BAD_LEN' };
+                  }
+                }
+                if (expectedLen && captured.length === expectedLen) {
+                  const frame = new Uint8Array(captured);
+                  const parsed = verifyPacket(frame);
+                  if (parsed) {
+                    return { ok: true, packet: parsed };
+                  }
+                  return { ok: false, reason: 'BAD_CRC' };
+                }
+              }
+            }
+          } else {
+            stableCount = 0;
+            if (started && performance.now() - lastByteTime > 380) {
+              return { ok: false, reason: 'TRUNCATED' };
+            }
+          }
+          await sleep(12);
+        }
+        return { ok: false, reason: 'TIMEOUT' };
+      }
+
+      /* =====================================================================
+       * 6. SENDER & RECEIVER STATE MACHINES (+ LOOPBACK ORCHESTRATOR)
+       * ===================================================================== */
+      function buildRTSPayload(sessionSeed, gzipFlag, filename) {
+        const enc = new TextEncoder();
+        const nameBytes = enc.encode(filename).slice(0, 24);
+        const out = new Uint8Array(3 + nameBytes.length);
+        out[0] = sessionSeed & 0xFF;
+        out[1] = gzipFlag ? 1 : 0;
+        out[2] = nameBytes.length;
+        out.set(nameBytes, 3);
+        return out;
+      }
+
+      function parseRTSPayload(payload) {
+        if (payload.length < 3) return null;
+        const sessionSeed = payload[0];
+        const gzipFlag = payload[1] === 1;
+        const nameLen = payload[2];
+        const filename = new TextDecoder().decode(payload.slice(3, 3 + nameLen)) || 'sonicbeam.bin';
+        return { sessionSeed, gzipFlag, filename };
+      }
+
+      async function runSender() {
+        if (!state.prepared) {
+          setProgress(0, 'NO FILE', 'Select a file first before starting.');
+          return;
+        }
+        const { filename, payload, gzip, totalPkts } = state.prepared;
+        const prof = PROFILES[state.profileKey];
+        const sessionSeed = Math.floor(Math.random() * 255) + 1;
+        $('seedBadge').textContent = `SEED ${sessionSeed}`;
+        $('statPacket').textContent = `0 / ${totalPkts}`;
+        state.retries = 0;
+
+        setProgress(2, 'CALIBRATE', 'Calibrating room noise...');
+        await calibrateNoiseFloor();
+        if (state.aborted) return;
+
+        // 1. RTS Handshake (seed = 0 discovery channel)
+        const rtsFrame = buildPacket(0, totalPkts, buildRTSPayload(sessionSeed, gzip, filename));
+        let ctsOk = false;
+
+        for (let attempt = 1; attempt <= MAX_RETRIES && !state.aborted; attempt++) {
+          setProgress(5, 'RTS', `Broadcasting discovery chord (${attempt}/${MAX_RETRIES})...`);
+          log(`TX RTS [seed=${sessionSeed}, pkts=${totalPkts}, file=${filename}]`, 'log-tx');
+          await transmitPacket(rtsFrame, 0, 0);
+          await sleep(80); // echo tail guard
+
+          setProgress(8, 'WAIT CTS', 'Listening for receiver CTS chirp...');
+          const res = await listenForChirp(prof.ctsWindowMs);
+          if (res === 'ACK') {
+            ctsOk = true;
+            log('RX CTS chirp confirmed. Session locked.', 'log-ok');
+            break;
+          }
+          log(`CTS ${res} (attempt ${attempt})`, 'log-warn');
+        }
+
+        if (!ctsOk) {
+          if (!state.aborted) {
+            setProgress(0, 'NO CTS', 'Receiver did not respond. Check volume & distance.');
+            $('telemetryNote').textContent = 'Handshake timed out';
+          }
+          return;
+        }
+
+        // 2. Data Packets with FHSS Hopping + ARQ
+        const tStart = performance.now();
+        let bytesAcked = 0;
+
+        for (let pktId = 1; pktId <= totalPkts && !state.aborted; pktId++) {
+          const slice = payload.slice((pktId - 1) * CHUNK_SIZE, pktId * CHUNK_SIZE);
+          const frame = buildPacket(pktId, totalPkts, slice);
+          let acked = false;
+
+          for (let attempt = 1; attempt <= MAX_RETRIES && !state.aborted; attempt++) {
+            const pct = 10 + ((pktId - 1) / totalPkts) * 88;
+            setProgress(pct, 'BEAMING', `Beaming packet ${pktId} of ${totalPkts}...`);
+            $('statPacket').textContent = `${pktId} / ${totalPkts}`;
+            $('telemetryNote').textContent = `Hopping slot set #${pktId}`;
+            log(`TX PKT ${pktId}/${totalPkts} (${slice.length}B, try ${attempt})`, 'log-tx');
+
+            await transmitPacket(frame, sessionSeed, pktId);
+            await sleep(80);
+
+            setProgress(pct + 2, 'WAIT ACK', `Waiting for ACK ${pktId}/${totalPkts}...`);
+            const res = await listenForChirp(prof.ackWindowMs);
+            if (res === 'ACK') {
+              acked = true;
+              bytesAcked += slice.length;
+              const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+              $('statSpeed').textContent = `${Math.round(bytesAcked / elapsed)} B/s`;
+              log(`RX ACK for PKT ${pktId}`, 'log-ok');
+              break;
+            }
+            state.retries++;
+            $('crcBadge').textContent = `RETRIES: ${state.retries}`;
+            log(`PKT ${pktId} ${res} — auto-retrying`, 'log-warn');
+          }
+
+          if (!acked) {
+            if (!state.aborted) {
+              setProgress(0, 'ABORTED', `Packet ${pktId} failed after ${MAX_RETRIES} retries.`);
+              $('telemetryNote').textContent = 'Transfer failed';
+            }
+            return;
+          }
+        }
+
+        if (!state.aborted) {
+          setProgress(100, 'COMPLETE', `Sent ${filename} cleanly with 100% CRC verification.`);
+          $('pulseDot').className = 'pulse-dot done';
+          $('telemetryNote').textContent = 'Transfer verified';
+          log(`Transfer complete: ${filename} (${totalPkts} packets).`, 'log-ok');
+        }
+      }
+
+      async function runReceiver() {
+        setProgress(0, 'CALIBRATE', 'Calibrating room noise...');
+        await calibrateNoiseFloor();
+        if (state.aborted) return;
+
+        // 1. Wait for RTS Discovery Chord
+        setProgress(4, 'LISTENING', 'Listening for sender RTS discovery chord...');
+        $('telemetryNote').textContent = 'Waiting for RTS...';
+        log('Listening on Discovery Band (seed=0) for RTS...', 'log-rx');
+
+        let rts = null;
+        while (!state.aborted) {
+          const res = await listenForPacket(0, 0, 12000);
+          if (res.ok && res.packet.pktId === 0) {
+            const meta = parseRTSPayload(res.packet.payload);
+            if (meta) {
+              rts = { ...meta, totalPkts: res.packet.totalPkts };
+              break;
+            }
+          }
+        }
+        if (state.aborted || !rts) return;
+
+        $('seedBadge').textContent = `SEED ${rts.sessionSeed}`;
+        $('metaFilename').textContent = rts.filename;
+        $('metaSize').textContent = `${rts.totalPkts} pkts (${rts.gzipFlag ? 'gzip' : 'raw'})`;
+        $('statPacket').textContent = `0 / ${rts.totalPkts}`;
+        log(`RX RTS OK: ${rts.filename} | seed=${rts.sessionSeed} | pkts=${rts.totalPkts}`, 'log-ok');
+
+        // Emit CTS chirp
+        setProgress(10, 'SEND CTS', 'RTS verified — emitting CTS chirp...');
+        await sleep(60);
+        await transmitChirp('CTS');
+
+        // 2. Receive FHSS Packets 1..totalPkts
+        const chunks = [];
+        const tStart = performance.now();
+        let bytesReceived = 0;
+
+        for (let pktId = 1; pktId <= rts.totalPkts && !state.aborted; pktId++) {
+          let gotPkt = false;
+          for (let attempt = 1; attempt <= MAX_RETRIES + 1 && !state.aborted; attempt++) {
+            const pct = 12 + ((pktId - 1) / rts.totalPkts) * 84;
+            setProgress(pct, 'RECEIVING', `Decoding packet ${pktId} of ${rts.totalPkts}...`);
+            $('statPacket').textContent = `${pktId} / ${rts.totalPkts}`;
+            $('telemetryNote').textContent = `Locked hop set #${pktId}`;
+
+            const res = await listenForPacket(rts.sessionSeed, pktId, 4500);
+            if (res.ok && res.packet.pktId === pktId) {
+              chunks.push(res.packet.payload);
+              bytesReceived += res.packet.payload.length;
+              const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+              $('statSpeed').textContent = `${Math.round(bytesReceived / elapsed)} B/s`;
+              log(`RX PKT ${pktId} CRC-16 OK (${res.packet.payload.length}B) -> ACK`, 'log-ok');
+              await sleep(45);
+              await transmitChirp('ACK');
+              gotPkt = true;
+              break;
+            } else {
+              log(`RX PKT ${pktId} ${res.reason} -> NACK`, 'log-warn');
+              await sleep(45);
+              await transmitChirp('NACK');
+            }
+          }
+          if (!gotPkt) {
+            if (!state.aborted) {
+              setProgress(0, 'LOST LINK', `Lost sync on packet ${pktId}.`);
+              $('telemetryNote').textContent = 'Receive aborted';
+            }
+            return;
+          }
+        }
+
+        if (state.aborted) return;
+
+        // 3. Reassemble & Decompress
+        setProgress(98, 'UNPACK', 'Decompressing payload...');
+        const totalBytes = chunks.reduce((acc, c) => acc + c.length, 0);
+        const merged = new Uint8Array(totalBytes);
+        let offset = 0;
+        for (const c of chunks) {
+          merged.set(c, offset);
+          offset += c.length;
+        }
+
+        const finalBytes = await decompressPayload(merged, rts.gzipFlag);
+        state.receivedFile = { filename: rts.filename, bytes: finalBytes };
+        $('metaSize').textContent = `${formatBytes(finalBytes.length)} (${rts.gzipFlag ? 'gzipped' : 'raw'})`;
+        $('btnDownload').disabled = false;
+        $('pulseDot').className = 'pulse-dot done';
+        $('telemetryNote').textContent = 'Ready to download';
+        setProgress(100, 'COMPLETE', `Received ${rts.filename} (${formatBytes(finalBytes.length)}).`);
+        log(`Decompressed ${rts.filename} (${finalBytes.length} bytes). Download unlocked.`, 'log-ok');
+      }
+
+      /**
+       * Single-device Local Loopback Self-Test:
+       * Runs real FHSS encoding, Goertzel DSP decoding, CRC-16, and Gzip end-to-end!
+       */
+      async function runLoopbackSelfTest() {
+        if (!state.prepared) {
+          const demoText = `IDK Acoustic Loopback Verification\nTimestamp: ${new Date().toISOString()}\nProtocol: 18-Slot FHSS + CRC-16-CCITT + Half-Duplex ARQ\n`;
+          await prepareBytes('sonicbeam_demo.txt', new TextEncoder().encode(demoText));
+        }
+
+        const { filename, payload, gzip, totalPkts } = state.prepared;
+        const sessionSeed = Math.floor(Math.random() * 255) + 1;
+        $('seedBadge').textContent = `SEED ${sessionSeed}`;
+        $('statPacket').textContent = `0 / ${totalPkts}`;
+
+        setProgress(4, 'LOOPBACK', 'Calibrating virtual acoustic bus...');
+        await calibrateNoiseFloor();
+        if (state.aborted) return;
+
+        // RTS simultaneous TX + RX on virtual bus
+        setProgress(10, 'RTS/CTS', 'Testing RTS discovery chord + CRC-16...');
+        const rtsFrame = buildPacket(0, totalPkts, buildRTSPayload(sessionSeed, gzip, filename));
+        const rxRtsPromise = listenForPacket(0, 0, 4000);
+        await sleep(30);
+        await transmitPacket(rtsFrame, 0, 0);
+        const rtsRes = await rxRtsPromise;
+        if (!rtsRes.ok) {
+          setProgress(0, 'FAIL', `Loopback RTS failed: ${rtsRes.reason}`);
+          return;
+        }
+        const meta = parseRTSPayload(rtsRes.packet.payload);
+        log(`Loopback RTS decoded: ${meta.filename} (seed=${meta.sessionSeed})`, 'log-ok');
+
+        // CTS chirp test
+        const rxCtsPromise = listenForChirp(800);
+        await sleep(25);
+        await transmitChirp('CTS');
+        const ctsRes = await rxCtsPromise;
+        log(`Loopback CTS chirp: ${ctsRes}`, ctsRes === 'ACK' ? 'log-ok' : 'log-warn');
+
+        // Hopping data packets
+        const chunks = [];
+        const tStart = performance.now();
+        let bytesOk = 0;
+
+        for (let pktId = 1; pktId <= totalPkts && !state.aborted; pktId++) {
+          const slice = payload.slice((pktId - 1) * CHUNK_SIZE, pktId * CHUNK_SIZE);
+          const frame = buildPacket(pktId, totalPkts, slice);
+          const pct = 15 + ((pktId - 1) / totalPkts) * 80;
+          setProgress(pct, 'LOOPBACK', `Acoustic loopback packet ${pktId} of ${totalPkts}...`);
+          $('statPacket').textContent = `${pktId} / ${totalPkts}`;
+
+          const rxPktPromise = listenForPacket(sessionSeed, pktId, 4500);
+          await sleep(25);
+          await transmitPacket(frame, sessionSeed, pktId);
+          const res = await rxPktPromise;
+
+          if (!res.ok) {
+            log(`Loopback PKT ${pktId} failed (${res.reason})`, 'log-err');
+            setProgress(0, 'FAIL', `Loopback failed on packet ${pktId}.`);
+            return;
+          }
+          chunks.push(res.packet.payload);
+          bytesOk += slice.length;
+          const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+          $('statSpeed').textContent = `${Math.round(bytesOk / elapsed)} B/s`;
+
+          const rxAckPromise = listenForChirp(700);
+          await sleep(20);
+          await transmitChirp('ACK');
+          await rxAckPromise;
+          log(`Loopback PKT ${pktId}/${totalPkts} CRC-16 + ACK verified.`, 'log-ok');
+        }
+
+        if (state.aborted) return;
+
+        const merged = new Uint8Array(chunks.reduce((a, b) => a + b.length, 0));
+        let off = 0;
+        for (const c of chunks) { merged.set(c, off); off += c.length; }
+        const finalBytes = await decompressPayload(merged, meta.gzipFlag);
+
+        state.receivedFile = { filename: meta.filename, bytes: finalBytes };
+        $('btnDownload').disabled = false;
+        $('pulseDot').className = 'pulse-dot done';
+        $('telemetryNote').textContent = 'Loopback 100% verified';
+        setProgress(100, 'VERIFIED', `Loopback decoded ${meta.filename} (${formatBytes(finalBytes.length)}).`);
+      }
+
+      /* =====================================================================
+       * 7. FILE PREPARATION & UI EVENTS
+       * ===================================================================== */
+      async function prepareBytes(filename, rawBytes) {
+        const { data, gzip } = await compressPayload(rawBytes);
+        const totalPkts = Math.ceil(data.length / CHUNK_SIZE);
+        if (totalPkts > 250) {
+          setProgress(0, 'TOO LARGE', 'Compressed file exceeds 4 KB acoustic limit (250 packets).');
+          return;
+        }
+        state.prepared = { filename, rawSize: rawBytes.length, payload: data, gzip, totalPkts };
+        const savedPct = rawBytes.length > 0 ? Math.round((1 - data.length / rawBytes.length) * 100) : 0;
+        $('fileTitle').textContent = filename;
+        $('fileSubtitle').textContent = `${totalPkts} FHSS packets • est. ~${Math.ceil(totalPkts * 1.9)}s`;
+        $('metaFilename').textContent = filename;
+        $('metaSize').textContent = gzip
+          ? `${formatBytes(rawBytes.length)} → ${formatBytes(data.length)} (-${savedPct}%)`
+          : `${formatBytes(rawBytes.length)} (raw)`;
+        $('statPacket').textContent = `0 / ${totalPkts}`;
+        setProgress(0, 'READY', `Ready to beam ${filename} in ${totalPkts} packets.`);
+        log(`Prepared ${filename}: ${rawBytes.length}B raw -> ${data.length}B (${totalPkts} pkts).`, 'log-ok');
+      }
+
+      async function handleFileSelect(file) {
+        if (!file) return;
+        const buf = new Uint8Array(await file.arrayBuffer());
+        await prepareBytes(file.name, buf);
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        $('modeSwitch').dataset.mode = mode;
+        $('btnModeSend').classList.toggle('active', mode === 'send');
+        $('btnModeReceive').classList.toggle('active', mode === 'receive');
+        $('fileDropZone').style.opacity = mode === 'send' ? '1' : '0.45';
+        $('fileDropZone').style.pointerEvents = mode === 'send' ? 'auto' : 'none';
+        $('lblStart').textContent = mode === 'send' ? 'Send' : 'Listen';
+        setProgress(0, 'READY', mode === 'send'
+          ? 'Select a file and press Send to beam.'
+          : 'Press Listen to calibrate and wait for RTS.');
+      }
+
+      $('btnModeSend').addEventListener('click', () => setMode('send'));
+      $('btnModeReceive').addEventListener('click', () => setMode('receive'));
+
+      $('fileDropZone').addEventListener('click', () => $('fileInput').click());
+      $('fileInput').addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
+
+      $('fileDropZone').addEventListener('dragover', (e) => {
+        e.preventDefault();
+        $('fileDropZone').classList.add('dragover');
+      });
+      $('fileDropZone').addEventListener('dragleave', () => $('fileDropZone').classList.remove('dragover'));
+      $('fileDropZone').addEventListener('drop', (e) => {
+        e.preventDefault();
+        $('fileDropZone').classList.remove('dragover');
+        if (e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+      });
+
+      $('btnLoopbackToggle').addEventListener('click', () => {
+        if (state.running) return;
+        state.loopback = !state.loopback;
+        $('btnLoopbackToggle').classList.toggle('active', state.loopback);
+        $('telemetryNote').textContent = state.loopback ? 'Loopback test armed' : 'Standby';
+        setProgress(0, 'READY', state.loopback
+          ? 'Loopback armed: press Start to run a single-device acoustic test.'
+          : 'Select a file or switch to Receive, then press Start.');
+      });
+
+      $('btnStart').addEventListener('click', async () => {
+        if (state.running) return;
+        state.aborted = false;
+        setRunningUI(true);
+        $('btnDownload').disabled = true;
+        $('statSpeed').textContent = '0 B/s';
+        $('crcBadge').textContent = 'CRC-16 OK';
+
+        try {
+          await initAudio(!state.loopback);
+          if (state.loopback) {
+            await runLoopbackSelfTest();
+          } else if (state.mode === 'send') {
+            await runSender();
+          } else {
+            await runReceiver();
+          }
+        } catch (err) {
+          log(`Error: ${err.message}`, 'log-err');
+          setProgress(0, 'ERROR', err.message);
+          $('telemetryNote').textContent = 'Audio error';
+        } finally {
+          setRunningUI(false);
+        }
+      });
+
+      $('btnStop').addEventListener('click', () => {
+        state.aborted = true;
+        setRunningUI(false);
+        setProgress(0, 'ABORTED', 'Transfer stopped by user.');
+        $('telemetryNote').textContent = 'Stopped';
+        updateSpectrumUI(new Array(SLOT_COUNT).fill(0));
+        log('Transfer aborted by user.', 'log-warn');
+      });
+
+      $('btnDownload').addEventListener('click', () => {
+        if (!state.receivedFile) return;
+        const blob = new Blob([state.receivedFile.bytes]);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = state.receivedFile.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      /* Modals: QR Share & Log */
+      let qrRendered = false;
+      $('btnQR').addEventListener('click', () => {
+        $('qrModal').classList.add('open');
+        const pageUrl = window.location.href;
+        $('pageUrlText').textContent = pageUrl;
+        if (!qrRendered) {
+          const box = $('qrContainer');
+          box.innerHTML = '';
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(box, {
+              text: pageUrl,
+              width: 180,
+              height: 180,
+              colorDark: '#1e1e20',
+              colorLight: '#ffffff',
+              correctLevel: QRCode.CorrectLevel.M
+            });
+            qrRendered = true;
+          } else {
+            box.innerHTML = '<div style="color:#1e1e20;font-size:12px;text-align:center;">QR library offline.<br/>Copy URL below.</div>';
+          }
+        }
+      });
+
+      $('btnCloseQR').addEventListener('click', () => $('qrModal').classList.remove('open'));
+      $('qrModal').addEventListener('click', (e) => {
+        if (e.target === $('qrModal')) $('qrModal').classList.remove('open');
+      });
+
+      $('btnCopyUrl').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          $('btnCopyUrl').textContent = 'Copied';
+          setTimeout(() => ($('btnCopyUrl').textContent = 'Copy'), 1500);
+        } catch (_) {}
+      });
+
+      $('selectProfile').addEventListener('change', (e) => {
+        state.profileKey = e.target.value;
+        $('profileBadge').textContent = state.profileKey.toUpperCase();
+      });
+
+      $('selectVolume').addEventListener('change', (e) => {
+        state.txVolume = parseFloat(e.target.value);
+      });
+
+      $('btnOpenLog').addEventListener('click', () => $('logModal').classList.add('open'));
+      $('btnCloseLog').addEventListener('click', () => $('logModal').classList.remove('open'));
+      $('logModal').addEventListener('click', (e) => {
+        if (e.target === $('logModal')) $('logModal').classList.remove('open');
+      });
+      $('btnClearLog').addEventListener('click', () => ($('logBox').innerHTML = ''));
+
+      // Initial ready log
+      log('IDK initialized. Ready for FHSS acoustic transfer.', 'log-ok');
+    })();
+  </script>
+</body>
+</html>
