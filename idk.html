@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SonicBeam v5 — Open-Air Acoustic Modem</title>
+  <title>SonicBeam v7 — 16-Band 4-Bit Hex Acoustic Modem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       --bg-card: #262629;
       --bg-inset: #1f1f22;
       --border-hairline: #333337;
-      --border-subtle: rgba(255, 255, 255, 0.05);
+      --border-subtle: rgba(255, 255, 255, 0.04);
       --shadow-card: 0 18px 36px rgba(0, 0, 0, 0.45);
       --shadow-btn: 0 10px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       --shadow-btn-active: inset 0 4px 10px rgba(0, 0, 0, 0.55);
@@ -49,20 +49,20 @@
 
     .app-shell {
       width: 100%;
-      max-width: 960px;
-      padding: 20px 16px 32px;
+      max-width: 1040px;
+      padding: 18px 16px 30px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Header Bar */
+    /* Header */
     .app-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       padding: 0 4px;
     }
 
@@ -115,90 +115,57 @@
       margin-top: 2px;
     }
 
-    .header-actions {
+    .header-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .turn-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
+      gap: 6px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--text-secondary);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
     }
 
     .turn-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--text-muted);
     }
 
-    .turn-pill.tx {
-      border-color: rgba(255, 144, 88, 0.55);
-      color: #ff9058;
-      background: rgba(255, 144, 88, 0.09);
-    }
-    .turn-pill.tx .turn-dot {
-      background: #ff9058;
-      box-shadow: 0 0 10px rgba(255, 144, 88, 0.85);
-      animation: pulse 1.1s infinite;
-    }
-
-    .turn-pill.rx {
-      border-color: rgba(138, 66, 246, 0.55);
-      color: #c084fc;
-      background: rgba(138, 66, 246, 0.1);
-    }
-    .turn-pill.rx .turn-dot {
-      background: #c084fc;
-      box-shadow: 0 0 10px rgba(192, 132, 252, 0.85);
-      animation: pulse 1.3s infinite;
-    }
-
-    .turn-pill.wait {
-      border-color: rgba(251, 191, 36, 0.5);
-      color: #fbbf24;
-      background: rgba(251, 191, 36, 0.08);
-    }
-    .turn-pill.wait .turn-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
-    }
-
-    .turn-pill.done {
-      border-color: rgba(74, 222, 128, 0.45);
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.08);
-    }
-    .turn-pill.done .turn-dot {
-      background: #4ade80;
-    }
+    .turn-pill.tx { border-color: rgba(255, 144, 88, 0.55); color: #ff9058; background: rgba(255, 144, 88, 0.1); }
+    .turn-pill.tx .turn-dot { background: #ff9058; box-shadow: 0 0 8px #ff9058; animation: pulse 1.1s infinite; }
+    .turn-pill.rx { border-color: rgba(138, 66, 246, 0.55); color: #c084fc; background: rgba(138, 66, 246, 0.1); }
+    .turn-pill.rx .turn-dot { background: #c084fc; box-shadow: 0 0 8px #c084fc; animation: pulse 1.3s infinite; }
+    .turn-pill.wait { border-color: rgba(251, 191, 36, 0.5); color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+    .turn-pill.wait .turn-dot { background: #fbbf24; }
+    .turn-pill.done { border-color: rgba(74, 222, 128, 0.45); color: #4ade80; background: rgba(74, 222, 128, 0.08); }
+    .turn-pill.done .turn-dot { background: #4ade80; }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.32); opacity: 0.65; }
+      50% { transform: scale(1.3); opacity: 0.65; }
     }
 
     .chip-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -210,7 +177,13 @@
 
     .chip-btn:hover {
       color: var(--text-primary);
-      border-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .chip-btn.active {
+      border-color: rgba(255, 144, 88, 0.6);
+      color: #ff9058;
+      background: rgba(255, 144, 88, 0.1);
     }
 
     .chip-btn:active {
@@ -220,8 +193,8 @@
     /* 4-Card Responsive Grid */
     .grid-main {
       display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
-      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
 
     .card {
@@ -229,7 +202,7 @@
       border-radius: var(--radius-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -255,7 +228,7 @@
       color: var(--text-secondary);
     }
 
-    /* Segmented Pill Switches */
+    /* Mode Segmented Switch */
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -303,24 +276,14 @@
       color: #ffffff;
     }
 
-    .controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
     .sub-switch {
-      display: inline-grid;
+      display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
       border-radius: 11px;
       padding: 3px;
-      flex: 1;
-      min-width: 145px;
+      margin-bottom: 10px;
     }
 
     .sub-btn {
@@ -341,43 +304,63 @@
       color: var(--text-primary);
     }
 
-    .speed-pill {
-      display: inline-flex;
+    .dual-switches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dual-switches .sub-switch {
+      margin-bottom: 0;
+    }
+
+    /* Text Composer & File Drop */
+    .text-composer {
+      display: none;
+      flex-direction: column;
+      margin-bottom: 10px;
+    }
+
+    .text-composer.visible {
+      display: flex;
+    }
+
+    .msg-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
-      border-radius: 11px;
-      padding: 3px;
-    }
-
-    .speed-opt {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
+      border-radius: 14px;
+      padding: 11px 13px;
+      color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+      transition: border-color 0.18s ease;
     }
 
-    .speed-opt.active {
-      background: var(--grad-accent);
-      color: #fff;
+    .msg-textarea:focus {
+      border-color: rgba(239, 62, 134, 0.6);
     }
 
-    /* File Drop & Text Input */
+    .msg-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
     .file-drop {
       border: 1px dashed var(--border-hairline);
       background: rgba(255, 255, 255, 0.015);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -431,41 +414,6 @@
       flex-shrink: 0;
     }
 
-    .text-composer {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .text-composer.visible {
-      display: flex;
-    }
-
-    .msg-textarea {
-      width: 100%;
-      min-height: 86px;
-      resize: vertical;
-      background: var(--bg-inset);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 11px 13px;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 1.45;
-      outline: none;
-      transition: border-color 0.18s ease;
-    }
-
-    .msg-textarea:focus {
-      border-color: rgba(239, 62, 134, 0.6);
-    }
-
-    .msg-textarea::placeholder {
-      color: var(--text-muted);
-    }
-
     .meta-list {
       display: flex;
       flex-direction: column;
@@ -475,7 +423,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 2px;
+      padding: 6px 2px;
       border-top: 1px solid var(--border-hairline);
       font-size: 12px;
       gap: 8px;
@@ -502,8 +450,8 @@
     }
 
     .cache-bar {
-      margin-top: 10px;
-      padding: 8px 11px;
+      margin-top: 8px;
+      padding: 7px 11px;
       background: rgba(138, 66, 246, 0.08);
       border: 1px solid rgba(138, 66, 246, 0.25);
       border-radius: 12px;
@@ -531,7 +479,7 @@
       flex-shrink: 0;
     }
 
-    /* Card 2: Transfer Ring & Output */
+    /* Card 2: Circular Progress Ring & Transport */
     .ring-card {
       align-items: center;
       justify-content: space-between;
@@ -546,15 +494,15 @@
 
     .ring-stage {
       position: relative;
-      width: 172px;
-      height: 172px;
+      width: 164px;
+      height: 164px;
       display: grid;
       place-items: center;
     }
 
     .ring-svg {
-      width: 172px;
-      height: 172px;
+      width: 164px;
+      height: 164px;
       transform: rotate(-90deg);
       filter: drop-shadow(0 8px 20px rgba(239, 62, 134, 0.22));
     }
@@ -585,7 +533,7 @@
 
     .ring-pct {
       font-family: var(--font-mono);
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.04em;
       color: var(--text-primary);
@@ -598,89 +546,26 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     .status-caption {
       font-size: 12.5px;
       color: var(--text-secondary);
       min-height: 18px;
-      max-width: 320px;
+      max-width: 360px;
       line-height: 1.4;
     }
 
-    .pkt-counter {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .received-output {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--bg-inset);
-      border: 1px solid rgba(239, 62, 134, 0.35);
-      border-radius: 14px;
-      padding: 10px 12px;
-      text-align: left;
-    }
-
-    .received-output.visible {
-      display: flex;
-    }
-
-    .received-text-content {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--text-primary);
-      max-height: 82px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .action-pill {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--grad-accent);
-      box-shadow: var(--grad-glow);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.15s ease, opacity 0.18s ease;
-    }
-
-    .action-pill:active {
-      transform: scale(0.98);
-    }
-
-    /* Card 3: Tactile Transport & Signal */
-    .transport-card {
-      gap: 12px;
-      justify-content: space-between;
-    }
-
     .transport-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
     }
 
     .hw-btn {
-      flex: 1;
-      height: 64px;
+      height: 58px;
       border-radius: var(--radius-btn);
       border: 1px solid var(--border-subtle);
       background: #2b2b2f;
@@ -689,15 +574,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       box-shadow: var(--shadow-btn);
       transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.18s ease, background 0.18s ease;
     }
 
     .hw-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
     }
 
     .hw-btn span {
@@ -730,75 +615,135 @@
       color: rgba(255, 255, 255, 0.95);
     }
 
-    /* 5-Bar Tone Visualizer */
-    .band-viz-box {
+    .received-output {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-inset);
+      border: 1px solid rgba(239, 62, 134, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .received-output.visible {
+      display: flex;
+    }
+
+    .received-text-content {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      max-height: 78px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .action-pill {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--grad-accent);
+      box-shadow: var(--grad-glow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease;
+    }
+
+    .action-pill:active {
+      transform: scale(0.98);
+    }
+
+    /* Card 3: 16-Band Spectrum Analyzer & Hex Tone Tester */
+    .spec-card {
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .spectrum-bars {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 4px;
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
-      padding: 11px 12px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .band-bars {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      height: 70px;
+      padding: 10px 8px 8px;
+      height: 92px;
       align-items: end;
     }
 
-    .band-col {
+    .spec-col {
       display: flex;
       flex-direction: column;
       align-items: center;
       height: 100%;
       justify-content: flex-end;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .band-track {
+    .spec-track {
       width: 100%;
       flex: 1;
-      background: #151518;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: #141417;
+      border-radius: 4px;
       display: flex;
       align-items: flex-end;
       overflow: hidden;
-      padding: 2px;
     }
 
-    .band-fill {
+    .spec-fill {
       width: 100%;
-      height: 4%;
-      border-radius: 6px;
+      height: 6%;
       background: #484852;
-      transition: height 0.06s linear, background 0.1s ease;
+      border-radius: 4px;
+      transition: height 0.05s linear, background 0.08s ease;
     }
 
-    .band-col.active .band-fill {
+    .spec-col.anchor .spec-track {
+      border: 1px solid rgba(255, 144, 88, 0.35);
+    }
+
+    .spec-col.detected .spec-fill {
       background: var(--grad-accent);
-      box-shadow: 0 0 12px rgba(239, 62, 134, 0.55);
+      box-shadow: 0 0 8px rgba(239, 62, 134, 0.65);
     }
 
-    .band-lbl {
+    .spec-lbl {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9px;
       color: var(--text-muted);
-      transition: color 0.1s ease;
     }
 
-    .band-col.active .band-lbl {
+    .spec-col.anchor .spec-lbl {
       color: #ff9058;
       font-weight: 700;
     }
 
-    .mic-row {
+    .readouts-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr 0.85fr;
+      gap: 7px;
+    }
+
+    .mic-meter-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 6px 9px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       font-size: 11px;
       color: var(--text-secondary);
     }
@@ -807,7 +752,7 @@
       flex: 1;
       height: 6px;
       border-radius: 999px;
-      background: #151518;
+      background: #141417;
       overflow: hidden;
     }
 
@@ -816,45 +761,103 @@
       height: 100%;
       border-radius: 999px;
       background: var(--grad-accent);
-      transition: width 0.07s linear;
+      transition: width 0.06s linear;
     }
 
-    .mini-stats-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-box {
+    .mini-stat {
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
-      border-radius: 13px;
-      padding: 9px 12px;
+      border-radius: 10px;
+      padding: 6px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 11px;
     }
 
-    .stat-label {
-      font-size: 11px;
+    .mini-stat-lbl {
       color: var(--text-muted);
     }
 
-    .stat-value {
+    .mini-stat-val {
       font-family: var(--font-mono);
-      font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-primary);
     }
 
-    .stat-value.healed {
+    .mini-stat-val.healed {
       color: #4ade80;
     }
 
-    /* Card 4: Live Protocol Diagnostics */
-    .diag-card {
+    .hex-tester-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hex-tester-head {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .preamble-test-btn {
+      border: 1px solid rgba(255, 144, 88, 0.45);
+      background: rgba(255, 144, 88, 0.1);
+      color: #ff9058;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .hex-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+    }
+
+    .hex-pill {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+    }
+
+    .hex-pill:hover {
+      border-color: rgba(239, 62, 134, 0.6);
+      color: var(--text-primary);
+    }
+
+    .hex-pill:active {
+      transform: scale(0.95);
+    }
+
+    /* Card 4: Compact Protocol Log */
+    .log-card {
       gap: 10px;
+    }
+
+    .clear-log-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-inset);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .mini-log {
@@ -862,7 +865,7 @@
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
       padding: 10px 12px;
-      height: 224px;
+      height: 220px;
       overflow-y: auto;
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -986,26 +989,25 @@
       display: none;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 820px) {
       .app-shell {
-        padding: 14px 12px 26px;
+        padding: 12px 12px 24px;
       }
       .grid-main {
         grid-template-columns: 1fr;
       }
-      .ring-stage, .ring-svg {
-        width: 160px;
-        height: 160px;
+      .readouts-grid {
+        grid-template-columns: 1fr 1fr;
       }
-      .mini-log {
-        height: 170px;
+      .mic-meter-box {
+        grid-column: span 2;
       }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Header Bar -->
+    <!-- Header -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -1014,18 +1016,21 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">SonicBeam <span class="ver-pill">v5</span></div>
-          <div class="brand-sub">Sub-Octave 4-FSK • Auto-Equalized Staircase • Hamming(8,4)</div>
+          <div class="brand-title">SonicBeam <span class="ver-pill">v7</span></div>
+          <div class="brand-sub">16-Band 4-Bit Hex • 1.0–4.0 kHz</div>
         </div>
       </div>
 
-      <div class="header-actions">
+      <div class="header-controls">
         <div class="turn-pill" id="turnPill">
           <span class="turn-dot"></span>
           <span id="turnLabel">IDLE</span>
         </div>
+
+        <button class="chip-btn" id="btnLoopback" type="button" aria-pressed="false">Loopback</button>
+
         <button class="chip-btn" id="btnOpenQR" type="button" aria-label="Pair via QR Code">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1" />
             <rect x="14" y="3" width="7" height="7" rx="1" />
             <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -1038,10 +1043,10 @@
 
     <!-- 4-Card Responsive Grid -->
     <main class="grid-main">
-      <!-- Card 1: Mode & Payload -->
+      <!-- Card 1: Mode, Payload & Protocol -->
       <section class="card">
         <div class="card-label">
-          <span>Mode &amp; Payload</span>
+          <span>Mode, Payload &amp; Protocol</span>
           <span class="mono-badge" id="payloadTypeBadge">TEXT MODE</span>
         </div>
 
@@ -1051,23 +1056,26 @@
           <button class="mode-btn" id="btnModeReceive" type="button">Receive</button>
         </div>
 
-        <div class="controls-row" id="sendControlsRow">
-          <div class="sub-switch" id="payloadSwitch">
-            <button class="sub-btn active" id="btnPayloadText" type="button">Text Message</button>
-            <button class="sub-btn" id="btnPayloadFile" type="button">File</button>
+        <div class="sub-switch" id="payloadSwitch">
+          <button class="sub-btn active" id="btnPayloadText" type="button">Text Message</button>
+          <button class="sub-btn" id="btnPayloadFile" type="button">File</button>
+        </div>
+
+        <div class="dual-switches">
+          <div class="sub-switch" role="group" aria-label="Speed Profile">
+            <button class="sub-btn active" id="btnSpeedReliable" type="button">Reliable (90ms)</button>
+            <button class="sub-btn" id="btnSpeedFast" type="button">Fast (55ms)</button>
           </div>
-          <div class="speed-pill" role="group" aria-label="Speed Profile">
-            <button class="speed-opt active" id="btnSpeedReliable" type="button">Reliable (90ms)</button>
-            <button class="speed-opt" id="btnSpeedFast" type="button">Fast (70ms)</button>
+          <div class="sub-switch" role="group" aria-label="Protocol Mode">
+            <button class="sub-btn active" id="btnProto2Way" type="button">2-Way Sync</button>
+            <button class="sub-btn" id="btnProto1Way" type="button">1-Way Loop</button>
           </div>
         </div>
 
-        <!-- Text Message Composer -->
         <div class="text-composer visible" id="textComposer">
-          <textarea class="msg-textarea" id="textInput" placeholder="Type a short message, link, or key to beam over open-air sound..."></textarea>
+          <textarea class="msg-textarea" id="textInput" placeholder="Type a short message, link, or key to beam over 16-band sound..."></textarea>
         </div>
 
-        <!-- File Picker -->
         <div class="file-drop" id="fileDropZone" style="display: none;" role="button" tabindex="0" aria-label="Select file to send">
           <div class="file-drop-left">
             <div class="file-icon-box">
@@ -1087,16 +1095,16 @@
 
         <div class="meta-list">
           <div class="meta-row">
-            <span class="meta-key">Payload</span>
-            <span class="meta-val" id="metaName">—</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">Size &amp; Packets</span>
+            <span class="meta-key">Size</span>
             <span class="meta-val" id="metaSize">—</span>
           </div>
           <div class="meta-row">
-            <span class="meta-key">Sub-Octave 4-FSK</span>
-            <span class="meta-val">1200–1950 Hz (2150 Hz Pilot)</span>
+            <span class="meta-key">Packets</span>
+            <span class="meta-val" id="metaPackets">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Transfer ID</span>
+            <span class="meta-val" id="metaTid">#--</span>
           </div>
         </div>
 
@@ -1106,11 +1114,11 @@
         </div>
       </section>
 
-      <!-- Card 2: Transfer Ring & Completed Output -->
+      <!-- Card 2: Circular Progress Ring & Actions -->
       <section class="card ring-card">
         <div class="card-label">
-          <span>Transfer Progress</span>
-          <span class="mono-badge" id="transferIdBadge">#--</span>
+          <span>Transfer Ring &amp; Actions</span>
+          <span class="mono-badge" id="pktCounter">Packet 0 / 0</span>
         </div>
 
         <div class="ring-stage">
@@ -1134,27 +1142,6 @@
         <div class="status-caption" id="statusCaption">
           Type a message or pick a file, then press Start.
         </div>
-        <div class="pkt-counter" id="pktCounter">Packet 0 / 0</div>
-
-        <!-- Completed Received Output (Text or File) -->
-        <div class="received-output" id="receivedOutputBox">
-          <div class="card-label" style="margin-bottom: 0;">
-            <span id="receivedOutLabel">Decoded Message</span>
-            <span class="mono-badge" id="receivedOutMeta">0 B</span>
-          </div>
-          <div class="received-text-content" id="receivedTextContent"></div>
-          <button class="action-pill" id="btnOutputAction" type="button">
-            <span id="lblOutputAction">Copy Text</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Card 3: Tactile Transport & Signal -->
-      <section class="card transport-card">
-        <div class="card-label">
-          <span>Transport &amp; Signal</span>
-          <span class="mono-badge" id="profileBadge">90ms • 16B</span>
-        </div>
 
         <div class="transport-row">
           <button class="hw-btn" id="btnStart" type="button" aria-label="Start">
@@ -1170,56 +1157,77 @@
             </svg>
             <span>Stop</span>
           </button>
+
+          <button class="hw-btn" id="btnClear" type="button" aria-label="Clear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" />
+            </svg>
+            <span>Clear</span>
+          </button>
         </div>
 
-        <!-- Live 5-Bar Tone Visualizer -->
-        <div class="band-viz-box">
-          <div class="band-bars">
-            <div class="band-col" id="bandCol0">
-              <div class="band-track"><div class="band-fill" id="bandFill0"></div></div>
-              <span class="band-lbl">1.20k</span>
-            </div>
-            <div class="band-col" id="bandCol1">
-              <div class="band-track"><div class="band-fill" id="bandFill1"></div></div>
-              <span class="band-lbl">1.45k</span>
-            </div>
-            <div class="band-col" id="bandCol2">
-              <div class="band-track"><div class="band-fill" id="bandFill2"></div></div>
-              <span class="band-lbl">1.70k</span>
-            </div>
-            <div class="band-col" id="bandCol3">
-              <div class="band-track"><div class="band-fill" id="bandFill3"></div></div>
-              <span class="band-lbl">1.95k</span>
-            </div>
-            <div class="band-col" id="bandCol4">
-              <div class="band-track"><div class="band-fill" id="bandFill4"></div></div>
-              <span class="band-lbl">2.15k</span>
-            </div>
+        <div class="received-output" id="receivedOutputBox">
+          <div class="card-label" style="margin-bottom: 0;">
+            <span id="receivedOutLabel">Decoded Message</span>
+            <span class="mono-badge" id="receivedOutMeta">0 B</span>
           </div>
-
-          <div class="mic-row">
-            <span>Mic</span>
-            <div class="meter-track"><div class="meter-fill" id="micMeterFill"></div></div>
-          </div>
-        </div>
-
-        <div class="mini-stats-row">
-          <div class="stat-box">
-            <span class="stat-label">FEC Healed</span>
-            <span class="stat-value healed" id="statFec">0 bits</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Speed</span>
-            <span class="stat-value" id="statSpeed">0 B/s</span>
-          </div>
+          <div class="received-text-content" id="receivedTextContent"></div>
+          <button class="action-pill" id="btnOutputAction" type="button">
+            <span id="lblOutputAction">Copy Text</span>
+          </button>
         </div>
       </section>
 
-      <!-- Card 4: Live Protocol Diagnostics -->
-      <section class="card diag-card">
+      <!-- Card 3: 16-Band Spectrum Analyzer & Hex Tone Tester -->
+      <section class="card spec-card">
         <div class="card-label">
-          <span>Live Protocol Diagnostics</span>
-          <span class="mono-badge" id="audioStateBadge">AUDIO IDLE</span>
+          <span>16-Band Spectrum &amp; Hex Tester</span>
+          <span class="mono-badge" id="audioBadge">Audio: Idle</span>
+        </div>
+
+        <div class="spectrum-bars" id="spectrumBars"></div>
+
+        <div class="readouts-grid">
+          <div class="mic-meter-box">
+            <span>Mic</span>
+            <div class="meter-track"><div class="meter-fill" id="micMeterFill"></div></div>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-lbl">Hex</span>
+            <span class="mini-stat-val" id="statHex">--</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-lbl">Freq</span>
+            <span class="mini-stat-val" id="statFreq">-- Hz</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-lbl">FEC Healed</span>
+            <span class="mini-stat-val healed" id="statFec">0</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-lbl">Rate</span>
+            <span class="mini-stat-val" id="statRate">--</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-lbl">Preamble</span>
+            <span class="mini-stat-val">[0,F,0,F]</span>
+          </div>
+        </div>
+
+        <div class="hex-tester-wrap">
+          <div class="hex-tester-head">
+            <span>Tap any hex band (0x0–0xF) to play 350ms test tone</span>
+            <button class="preamble-test-btn" id="btnTestPreamble" type="button">Play [0,F,0,F]</button>
+          </div>
+          <div class="hex-pills-grid" id="hexPillsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Card 4: Compact Protocol Log -->
+      <section class="card log-card">
+        <div class="card-label">
+          <span>Protocol Log</span>
+          <button class="clear-log-btn" id="btnClearLog" type="button">Clear Log</button>
         </div>
         <div class="mini-log" id="miniLog" aria-live="polite"></div>
       </section>
@@ -1478,38 +1486,94 @@
       })();
 
       /* =====================================================================
-       * 2. SUB-OCTAVE 4-FSK CONSTANTS & GRAY-CODE MAPPING
+       * 2. EXACT 16-BAND WIDE-RANGE CONSTANTS & ANALYZER (4-Bit Hex Mode)
        * ===================================================================== */
-      const FREQ_DATA  = [1200, 1450, 1700, 1950]; // F0, F1, F2, F3
-      const FREQ_PILOT = 2150;                     // FP
-      const FREQ_NOISE = 920;                      // FN
-      const ALL_FREQS  = [1200, 1450, 1700, 1950, 2150, 920];
+      // 16 Bands spaced 200Hz apart from 1000Hz to 4000Hz
+      const BAND_CENTERS = [];
+      for (let i = 0; i < 16; i++) {
+          BAND_CENTERS.push(1000 + (i * 200));
+      }
 
-      // Gray coding: F0=00(0), F1=01(1), F2=11(3), F3=10(2)
-      const BITS_TO_TONE = [0, 1, 3, 2]; // index = 2-bit value (0..3) -> tone index (0..3)
-      const TONE_TO_BITS = [0, 1, 3, 2]; // index = tone index (0..3) -> 2-bit value (0..3)
+      // Preamble uses the extremes to be easily recognizable
+      const PREAMBLE_BANDS = [0, 15, 0, 15];
 
-      const PILOT_MS     = 280;
-      const SILENCE_MS   = 60;
-      const RAMP_SEC     = 0.007;
-      const TX_AMPLITUDE = 0.72;
-      const ECHO_GUARD_S = 0.38;
-      const TURN_WAIT_MS = 420;
-      const LBT_CHECK_MS = 220;
-      const LBT_MAX_MS   = 1500;
-      const ACK_WAIT_MS  = 5500;
+      const hannCache = new Map();
+      function getHann(N) {
+        let w = hannCache.get(N);
+        if (!w) {
+          w = new Float32Array(N);
+          for (let i = 0; i < N; i++) w[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+          hannCache.set(N, w);
+        }
+        return w;
+      }
 
-      const TYPE_HELLO = 1;
-      const TYPE_ACK   = 2;
-      const TYPE_DATA  = 3;
+      // Normalized Hann-windowed Goertzel power: unit sine waves produce ~0.25-0.5 power, silence < 1e-6
+      function goertzelPower(samples, targetFreq, sampleRate) {
+        const N = samples.length;
+        const win = getHann(N);
+        const omega = (2 * Math.PI * targetFreq) / sampleRate;
+        const coeff = 2 * Math.cos(omega);
+        let q0 = 0, q1 = 0, q2 = 0;
+        for (let i = 0; i < N; i++) {
+          q0 = coeff * q1 - q2 + samples[i] * win[i];
+          q2 = q1;
+          q1 = q0;
+        }
+        const power = Math.max(0, q1 * q1 + q2 * q2 - q1 * q2 * coeff);
+        return power / (N * N);
+      }
 
-      const MAX_FILE_BYTES = 15360; // 15 KB
-      const STORAGE_PREFIX = 'sonicbeam_v5_rx_';
+      /**
+       * 16-Band Analyzer
+       * Checks all 16 buckets and returns the index of the loudest one.
+       */
+      function analyzeWidebandFrame(samples, sampleRate) {
+          const energies = new Float64Array(16);
+
+          // Calculate energy for each of the 16 buckets
+          for (let b = 0; b < 16; b++) {
+              energies[b] = goertzelPower(samples, BAND_CENTERS[b], sampleRate);
+          }
+
+          // Find the loudest band
+          let maxIdx = 0;
+          let maxVal = -1;
+          for (let b = 0; b < 16; b++) {
+              if (energies[b] > maxVal) {
+                  maxVal = energies[b];
+                  maxIdx = b;
+              }
+          }
+
+          // Threshold to ignore silence/background noise
+          const noiseFloor = 1e-6;
+          const detectedBand = (maxVal > noiseFloor) ? maxIdx : -1;
+
+          return { energies, detectedBand };
+      }
 
       /* =====================================================================
-       * 3. HAMMING(8,4) SECDED TABLES & CRC-8 / CRC-16-CCITT
+       * 3. PROTOCOL, WHITENING & HAMMING(8,4) SECDED CONSTANTS
        * ===================================================================== */
-      // Bit layout: [p1, p2, d3, p3, d2, d1, d0, p4] (MSB to LSB)
+      const WHITEN_PATTERN = [0x5A, 0xA5, 0x3C, 0xC3];
+      const WAKEUP_MS      = 160;
+      const SILENCE_MS     = 50;
+      const TX_AMPLITUDE   = 0.72;
+      const ECHO_GUARD_MS  = 380;
+      const LBT_CHECK_MS   = 240;
+      const LBT_MAX_MS     = 1800;
+      const ACK_WAIT_MS    = 5000;
+
+      const TYPE_SYNC_REQ = 1;
+      const TYPE_SYNC_RES = 2;
+      const TYPE_DATA     = 3;
+      const TYPE_ACK_NUM  = 4;
+      const TYPE_NACK     = 5;
+
+      const MAX_FILE_BYTES = 15360;
+      const STORAGE_PREFIX = 'sonicbeam_v7_rx_';
+
       const HAMMING_ENCODE = new Uint8Array(16);
       for (let nib = 0; nib < 16; nib++) {
         const d3 = (nib >> 3) & 1;
@@ -1523,28 +1587,17 @@
         HAMMING_ENCODE[nib] = (p1 << 7) | (p2 << 6) | (d3 << 5) | (p3 << 4) | (d2 << 3) | (d1 << 2) | (d0 << 1) | p4;
       }
 
-      // 256-entry min-distance decode table: { nib, err (0=clean, 1=healed, 2=double) }
       const HAMMING_DECODE = new Array(256);
       for (let cw = 0; cw < 256; cw++) {
-        let bestNib = 0;
-        let minDist = 9;
-        let ties = 0;
+        let bestNib = 0, minDist = 9, ties = 0;
         for (let nib = 0; nib < 16; nib++) {
           let diff = cw ^ HAMMING_ENCODE[nib];
           let dist = 0;
           while (diff) { dist += diff & 1; diff >>= 1; }
-          if (dist < minDist) {
-            minDist = dist;
-            bestNib = nib;
-            ties = 1;
-          } else if (dist === minDist) {
-            ties++;
-          }
+          if (dist < minDist) { minDist = dist; bestNib = nib; ties = 1; }
+          else if (dist === minDist) { ties++; }
         }
-        HAMMING_DECODE[cw] = {
-          nib: bestNib,
-          err: minDist === 0 ? 0 : (minDist === 1 && ties === 1 ? 1 : 2)
-        };
+        HAMMING_DECODE[cw] = { nib: bestNib, err: minDist === 0 ? 0 : (minDist === 1 && ties === 1 ? 1 : 2) };
       }
 
       function crc8(bytes) {
@@ -1584,56 +1637,57 @@
       /* =====================================================================
        * 4. FRAME BUILDERS & PARSERS
        * ===================================================================== */
-      function buildHelloFrame(tid, totalPkts, fastMode) {
-        const b0 = (TYPE_HELLO << 4) | (fastMode ? 1 : 0);
+      function buildSyncReqFrame(tid, totalPkts, fastMode) {
+        const b0 = (TYPE_SYNC_REQ << 4) | (fastMode ? 1 : 0);
         const b1 = tid & 0xFF;
         const b2 = totalPkts & 0xFF;
         const b3 = crc8([b0, b1, b2]);
         return new Uint8Array([b0, b1, b2, b3]);
       }
 
-      function buildAckFrame(tid, nextNeededPkt, completeFlag) {
-        const b0 = (TYPE_ACK << 4) | (completeFlag ? 1 : 0);
+      function buildCtrlFrame(type, tid, pktArg, completeFlag) {
+        const b0 = (type << 4) | (completeFlag ? 1 : 0);
         const b1 = tid & 0xFF;
-        const b2 = nextNeededPkt & 0xFF;
+        const b2 = pktArg & 0xFF;
         const b3 = crc8([b0, b1, b2]);
         return new Uint8Array([b0, b1, b2, b3]);
       }
 
       function buildDataFrame(tid, pktId, chunk) {
-        const len = chunk.length; // 1..16
-        const body = new Uint8Array(3 + len);
-        body[0] = (TYPE_DATA << 4) | ((len - 1) & 0x0F);
-        body[1] = tid & 0xFF;
-        body[2] = pktId & 0xFF;
-        body.set(chunk, 3);
-        const crc = crc16CCITT(body);
-        const out = new Uint8Array(body.length + 2);
-        out.set(body);
-        out[body.length] = (crc >> 8) & 0xFF;
-        out[body.length + 1] = crc & 0xFF;
+        const len = chunk.length;
+        const hdrBody = new Uint8Array(4 + len);
+        hdrBody[0] = (TYPE_DATA << 4);
+        hdrBody[1] = tid & 0xFF;
+        hdrBody[2] = pktId & 0xFF;
+        hdrBody[3] = len & 0xFF;
+        hdrBody.set(chunk, 4);
+        const crc = crc16CCITT(hdrBody);
+        const out = new Uint8Array(hdrBody.length + 2);
+        out.set(hdrBody);
+        out[hdrBody.length] = (crc >> 8) & 0xFF;
+        out[hdrBody.length + 1] = crc & 0xFF;
         return out;
       }
 
       function parseFrame(bytes) {
         if (!bytes || bytes.length < 4) return null;
         const type = (bytes[0] >> 4) & 0x0F;
-        const flagsOrLen = bytes[0] & 0x0F;
-        if (type === TYPE_HELLO && bytes.length === 4) {
+        const flags = bytes[0] & 0x0F;
+        if (type === TYPE_SYNC_REQ && bytes.length === 4) {
           if (crc8(bytes.subarray(0, 3)) !== bytes[3]) return null;
-          return { type, fastMode: (flagsOrLen & 1) !== 0, tid: bytes[1], totalPkts: bytes[2] };
+          return { type, fastMode: (flags & 1) !== 0, tid: bytes[1], totalPkts: bytes[2] };
         }
-        if (type === TYPE_ACK && bytes.length === 4) {
+        if ((type === TYPE_SYNC_RES || type === TYPE_ACK_NUM || type === TYPE_NACK) && bytes.length === 4) {
           if (crc8(bytes.subarray(0, 3)) !== bytes[3]) return null;
-          return { type, complete: (flagsOrLen & 1) !== 0, tid: bytes[1], nextNeededPkt: bytes[2] };
+          return { type, complete: (flags & 1) !== 0, tid: bytes[1], pktArg: bytes[2] };
         }
-        if (type === TYPE_DATA && bytes.length >= 6) {
-          const rawLen = flagsOrLen + 1;
-          if (bytes.length !== 3 + rawLen + 2) return null;
-          const body = bytes.subarray(0, 3 + rawLen);
-          const rxCrc = (bytes[3 + rawLen] << 8) | bytes[3 + rawLen + 1];
+        if (type === TYPE_DATA && bytes.length >= 7) {
+          const len = bytes[3];
+          if (len < 1 || len > 24 || bytes.length !== 4 + len + 2) return null;
+          const body = bytes.subarray(0, 4 + len);
+          const rxCrc = (bytes[4 + len] << 8) | bytes[4 + len + 1];
           if (crc16CCITT(body) !== rxCrc) return null;
-          return { type, tid: bytes[1], pktId: bytes[2], data: bytes.slice(3, 3 + rawLen) };
+          return { type, tid: bytes[1], pktId: bytes[2], data: bytes.slice(4, 4 + len) };
         }
         return null;
       }
@@ -1680,7 +1734,6 @@
 
       const RxStore = {
         sessions: new Map(),
-
         load(tid) {
           if (this.sessions.has(tid)) return this.sessions.get(tid);
           try {
@@ -1694,39 +1747,30 @@
             const sess = { ...obj, packets };
             this.sessions.set(tid, sess);
             return sess;
-          } catch (_) {
-            return null;
-          }
+          } catch (_) { return null; }
         },
-
         save(sess) {
           this.sessions.set(sess.tid, sess);
           try {
             const pktsObj = {};
             for (const [k, v] of sess.packets.entries()) pktsObj[k] = bytesToB64(v);
             localStorage.setItem(STORAGE_PREFIX + sess.tid, JSON.stringify({
-              tid: sess.tid,
-              totalPkts: sess.totalPkts,
-              fastMode: sess.fastMode,
-              packets: pktsObj
+              tid: sess.tid, totalPkts: sess.totalPkts, fastMode: sess.fastMode, packets: pktsObj
             }));
           } catch (_) {}
           refreshCacheUI();
         },
-
         nextNeeded(sess) {
           for (let i = 0; i < sess.totalPkts; i++) {
             if (!sess.packets.has(i)) return i;
           }
           return sess.totalPkts;
         },
-
         remove(tid) {
           this.sessions.delete(tid);
           try { localStorage.removeItem(STORAGE_PREFIX + tid); } catch (_) {}
           refreshCacheUI();
         },
-
         clearAll() {
           this.sessions.clear();
           try {
@@ -1739,7 +1783,6 @@
           } catch (_) {}
           refreshCacheUI();
         },
-
         stats() {
           let sessions = 0, packets = 0;
           try {
@@ -1757,35 +1800,9 @@
       };
 
       /* =====================================================================
-       * 6. GOERTZEL DSP & SLIDING-WINDOW STAIRCASE DECODER
+       * 6. 16-BAND SLIDING-WINDOW HEX DECODER
        * ===================================================================== */
-      const hannCache = new Map();
-      function getHann(N) {
-        let w = hannCache.get(N);
-        if (!w) {
-          w = new Float32Array(N);
-          for (let i = 0; i < N; i++) w[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
-          hannCache.set(N, w);
-        }
-        return w;
-      }
-
-      function goertzelMag(samples, freq, sampleRate) {
-        const N = samples.length;
-        const win = getHann(N);
-        const omega = (2 * Math.PI * freq) / sampleRate;
-        const coeff = 2 * Math.cos(omega);
-        let q0 = 0, q1 = 0, q2 = 0;
-        for (let i = 0; i < N; i++) {
-          q0 = coeff * q1 - q2 + samples[i] * win[i];
-          q2 = q1;
-          q1 = q0;
-        }
-        const power = Math.max(0, q1 * q1 + q2 * q2 - q1 * q2 * coeff);
-        return Math.sqrt(power) / (N * 0.5);
-      }
-
-      class SlidingDecoder {
+      class Hex16Decoder {
         constructor(tSymMs = 90) {
           this.setSymbolMs(tSymMs);
           this.reset();
@@ -1793,122 +1810,83 @@
 
         setSymbolMs(tSymMs) {
           this.tSymMs = tSymMs;
-          this.S = Math.round(tSymMs / 10); // 9 for 90ms, 7 for 70ms
-          this.winMs = tSymMs === 70 ? 46 : 56;
+          this.S = tSymMs / 10; // 9.0 for 90ms, 5.5 for 55ms
         }
 
         reset() {
-          this.state = 'HUNTING'; // 'HUNTING' | 'DECODING'
-          this.history = [];      // rolling 10ms frames: { e: [e0,e1,e2,e3,eP,eN] }
+          this.state = 'HUNTING';
+          this.history = [];
           this.frameIdx = 0;
-          this.peakArmed = false;
-          this.peakBestScore = 0;
-          this.peakBestFrame = null;
-          this.peakCountdown = 0;
-
-          this.gains = [1, 1, 1, 1];
-          this.nextSymFrameIdx = 0;
+          this.nextSymCenter = 0;
           this.symBuf = [];
           this.byteBuf = [];
           this.expectedBytes = null;
           this.healedBits = 0;
         }
 
-        /**
-         * Feed one 10ms Goertzel magnitude vector [e0, e1, e2, e3, eP, eN].
-         * Returns null, or { done: true, ok: boolean, packet?, reason?, healed }
-         */
-        feedFrame(mags) {
+        feedFrame(res) {
           const idx = this.frameIdx++;
-          this.history.push({ idx, e: mags });
-          if (this.history.length > 70) this.history.shift();
+          this.history.push({ idx, detectedBand: res.detectedBand, energies: res.energies });
+          if (this.history.length > 64) this.history.shift();
 
           if (this.state === 'HUNTING') {
-            return this.huntStaircase(idx);
+            return this.huntPreamble(idx);
           } else {
-            return this.decodeSymbolAt(idx, mags);
+            return this.decodeSymbol(idx, res);
           }
         }
 
         getHist(targetIdx) {
           if (this.history.length === 0) return null;
-          const firstIdx = this.history[0].idx;
-          const pos = targetIdx - firstIdx;
+          const pos = Math.round(targetIdx) - this.history[0].idx;
           if (pos < 0 || pos >= this.history.length) return null;
-          return this.history[pos].e;
+          return this.history[pos];
         }
 
-        huntStaircase(t) {
+        huntPreamble(t) {
           const S = this.S;
-          const e0 = this.getHist(t - 3 * S);
-          const e1 = this.getHist(t - 2 * S);
-          const e2 = this.getHist(t - S);
-          const e3 = this.getHist(t);
-          if (!e0 || !e1 || !e2 || !e3) return null;
+          const f0 = this.getHist(t - 3 * S);
+          const f1 = this.getHist(t - 2 * S);
+          const f2 = this.getHist(t - S);
+          const f3 = this.getHist(t);
+          if (!f0 || !f1 || !f2 || !f3) return null;
 
-          const G0 = e0[0], off0 = (e1[0] + e2[0] + e3[0]) / 3 + 1e-6, snr0 = G0 / off0;
-          const G1 = e1[1], off1 = (e0[1] + e2[1] + e3[1]) / 3 + 1e-6, snr1 = G1 / off1;
-          const G2 = e2[2], off2 = (e0[2] + e1[2] + e3[2]) / 3 + 1e-6, snr2 = G2 / off2;
-          const G3 = e3[3], off3 = (e0[3] + e1[3] + e2[3]) / 3 + 1e-6, snr3 = G3 / off3;
-
-          const avgG = (G0 + G1 + G2 + G3) / 4;
-          const avgN = (e0[5] + e1[5] + e2[5] + e3[5]) / 4 + 1e-6;
-          const minSnr = Math.min(snr0, snr1, snr2, snr3);
-          const geoSnr = Math.pow(snr0 * snr1 * snr2 * snr3, 0.25);
-          const score = minSnr * geoSnr;
-
-          const valid = minSnr > 1.55 && geoSnr > 2.2 && avgG > 1.8 * avgN;
-
-          if (!this.peakArmed) {
-            if (valid) {
-              this.peakArmed = true;
-              this.peakBestScore = score;
-              this.peakBestFrame = { idx: t, gains: [G0, G1, G2, G3], geoSnr };
-              this.peakCountdown = 2; // 20ms peak-finder window
-            }
-          } else {
-            if (valid && score > this.peakBestScore) {
-              this.peakBestScore = score;
-              this.peakBestFrame = { idx: t, gains: [G0, G1, G2, G3], geoSnr };
-            }
-            this.peakCountdown--;
-            if (this.peakCountdown <= 0) {
-              const best = this.peakBestFrame;
-              this.peakArmed = false;
-              this.state = 'DECODING';
-              this.gains = best.gains;
-              this.nextSymFrameIdx = best.idx + this.S;
-              this.symBuf = [];
-              this.byteBuf = [];
-              this.expectedBytes = null;
-              this.healedBits = 0;
-              log(`[RX] Staircase locked (SNR ${best.geoSnr.toFixed(1)}, gains [${best.gains.map(g => g.toFixed(3)).join(', ')}])`, 'log-rx');
-            }
+          if (
+            f0.detectedBand === PREAMBLE_BANDS[0] &&
+            f1.detectedBand === PREAMBLE_BANDS[1] &&
+            f2.detectedBand === PREAMBLE_BANDS[2] &&
+            f3.detectedBand === PREAMBLE_BANDS[3]
+          ) {
+            this.state = 'DECODING';
+            this.nextSymCenter = t + S;
+            this.symBuf = [];
+            this.byteBuf = [];
+            this.expectedBytes = null;
+            this.healedBits = 0;
+            log(`[RX] Preamble [0,F,0,F] locked!`, 'log-rx');
           }
           return null;
         }
 
-        decodeSymbolAt(idx, mags) {
-          if (idx < this.nextSymFrameIdx) return null;
-          this.nextSymFrameIdx += this.S;
+        decodeSymbol(idx, res) {
+          if (idx < Math.round(this.nextSymCenter)) return null;
 
-          // Speaker-equalized argmax
-          let bestTone = 0;
-          let bestVal = -1;
-          for (let i = 0; i < 4; i++) {
-            const v = mags[i] / Math.max(1e-6, this.gains[i]);
-            if (v > bestVal) {
-              bestVal = v;
-              bestTone = i;
+          let nib = res.detectedBand;
+          if (nib < 0) {
+            // Fallback to argmax if slightly below noiseFloor
+            let maxV = -1;
+            for (let b = 0; b < 16; b++) {
+              if (res.energies[b] > maxV) { maxV = res.energies[b]; nib = b; }
             }
           }
 
-          this.symBuf.push(TONE_TO_BITS[bestTone]);
+          this.nextSymCenter += this.S;
+          this.symBuf.push(nib & 0x0F);
 
-          // 4 symbols = 1 Hamming(8,4) nibble; 8 symbols = 1 raw byte
-          if (this.symBuf.length === 8) {
-            const cwHi = (this.symBuf[0] << 6) | (this.symBuf[1] << 4) | (this.symBuf[2] << 2) | this.symBuf[3];
-            const cwLo = (this.symBuf[4] << 6) | (this.symBuf[5] << 4) | (this.symBuf[6] << 2) | this.symBuf[7];
+          // 4 hex symbols = 2 Hamming(8,4) codewords (16 bits) = 1 byte
+          if (this.symBuf.length === 4) {
+            const cwHi = (this.symBuf[0] << 4) | this.symBuf[1];
+            const cwLo = (this.symBuf[2] << 4) | this.symBuf[3];
             this.symBuf = [];
 
             const dHi = HAMMING_DECODE[cwHi];
@@ -1916,19 +1894,26 @@
             if (dHi.err === 1) this.healedBits++;
             if (dLo.err === 1) this.healedBits++;
 
-            const rawByte = (dHi.nib << 4) | dLo.nib;
+            const whitenedByte = (dHi.nib << 4) | dLo.nib;
+            const rawByte = whitenedByte ^ WHITEN_PATTERN[this.byteBuf.length % 4];
             this.byteBuf.push(rawByte);
 
-            // Immediate Byte 0 Header Validation
+            // Fast early-abort on invalid Byte 0 frame type
             if (this.byteBuf.length === 1) {
               const type = (rawByte >> 4) & 0x0F;
-              const flagsOrLen = rawByte & 0x0F;
-              if (type !== TYPE_HELLO && type !== TYPE_ACK && type !== TYPE_DATA) {
+              if (type < TYPE_SYNC_REQ || type > TYPE_NACK) {
                 log(`[RX] Header reject (type=${type})`, 'log-warn');
                 this.reset();
                 return { done: true, ok: false, reason: 'BAD_HDR', healed: this.healedBits };
               }
-              this.expectedBytes = (type === TYPE_DATA) ? (3 + flagsOrLen + 1 + 2) : 4;
+              if (type !== TYPE_DATA) this.expectedBytes = 4;
+            } else if (this.byteBuf.length === 4 && this.expectedBytes === null) {
+              const len = this.byteBuf[3];
+              if (len < 1 || len > 24) {
+                this.reset();
+                return { done: true, ok: false, reason: 'BAD_LEN', healed: this.healedBits };
+              }
+              this.expectedBytes = 4 + len + 2;
             }
 
             if (this.expectedBytes !== null && this.byteBuf.length === this.expectedBytes) {
@@ -1945,15 +1930,17 @@
       }
 
       /* =====================================================================
-       * 7. AUDIO ENGINE (MOBILE-HARDENED SCRIPTPROCESSOR + SCHEDULER)
+       * 7. MOBILE-HARDENED AUDIO ENGINE + SPECTRUM UI
        * ===================================================================== */
       const $ = (id) => document.getElementById(id);
       const RING_CIRC = 2 * Math.PI * 82;
 
       const state = {
-        mode: 'send',          // 'send' | 'receive'
-        payloadMode: 'text',   // 'text' | 'file'
-        fastMode: false,       // false=90ms, true=70ms
+        mode: 'send',
+        payloadMode: 'text',
+        protoMode: '2way',
+        fastMode: false,
+        loopback: false,
         running: false,
         aborted: false,
         rxActive: false,
@@ -1966,11 +1953,12 @@
         micSource: null,
         processor: null,
         muteGain: null,
+        loopbackGain: null,
 
-        sampleBuf: [],         // continuous float32 chunks pushed by ScriptProcessorNode
+        sampleBuf: [],
         sampleBufLen: 0,
-        decoder: new SlidingDecoder(90),
-        latestMags: [0, 0, 0, 0, 0, 0],
+        decoder: new Hex16Decoder(90),
+        latestBand: -1,
         latestRms: 0,
         onFrameCallback: null
       };
@@ -1982,7 +1970,7 @@
         el.className = `log-line ${cls}`;
         el.textContent = `[${ts}] ${msg}`;
         box.appendChild(el);
-        while (box.children.length > 60) box.removeChild(box.firstChild);
+        while (box.children.length > 80) box.removeChild(box.firstChild);
         box.scrollTop = box.scrollHeight;
       }
 
@@ -2012,24 +2000,50 @@
         if (caption !== undefined) $('statusCaption').textContent = caption;
       }
 
-      function updateVisualizer(mags, rms) {
-        const maxM = Math.max(1e-4, mags[0], mags[1], mags[2], mags[3], mags[4]);
-        let bestIdx = -1;
-        let bestVal = 0;
-        for (let i = 0; i < 5; i++) {
-          if (mags[i] > bestVal) { bestVal = mags[i]; bestIdx = i; }
-          const pct = Math.min(100, Math.max(4, Math.round((mags[i] / maxM) * 90 * Math.min(1, maxM * 25))));
-          $(`bandFill${i}`).style.height = `${pct}%`;
-          $(`bandCol${i}`).classList.toggle('active', i === bestIdx && bestVal > mags[5] * 1.6);
+      function buildSpectrumUI() {
+        const bars = $('spectrumBars');
+        const pills = $('hexPillsGrid');
+        for (let b = 0; b < 16; b++) {
+          const hex = b.toString(16).toUpperCase();
+          const col = document.createElement('div');
+          col.className = 'spec-col' + (b === 0 || b === 15 ? ' anchor' : '');
+          col.id = `specCol${b}`;
+          col.innerHTML = `<div class="spec-track"><div class="spec-fill" id="specFill${b}"></div></div><span class="spec-lbl">${hex}</span>`;
+          bars.appendChild(col);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hex-pill';
+          btn.textContent = `0x${hex}`;
+          btn.title = `${BAND_CENTERS[b]} Hz`;
+          btn.addEventListener('click', () => playTestTone(b));
+          pills.appendChild(btn);
         }
+      }
+
+      function updateVisualizer(res, rms) {
+        const { energies, detectedBand } = res;
+        let maxE = 1e-6;
+        for (let b = 0; b < 16; b++) {
+          if (energies[b] > maxE) maxE = energies[b];
+        }
+        for (let b = 0; b < 16; b++) {
+          const pct = Math.min(100, Math.max(6, Math.round((energies[b] / maxE) * 95 * Math.min(1, maxE * 4000))));
+          $(`specFill${b}`).style.height = `${pct}%`;
+          $(`specCol${b}`).classList.toggle('detected', b === detectedBand);
+        }
+        $('statHex').textContent = detectedBand >= 0 ? `0x${detectedBand.toString(16).toUpperCase()}` : '--';
+        $('statFreq').textContent = detectedBand >= 0 ? `${BAND_CENTERS[detectedBand]} Hz` : '-- Hz';
         $('micMeterFill').style.width = `${Math.min(100, Math.round(rms * 420))}%`;
       }
 
       function clearVisualizer() {
-        for (let i = 0; i < 5; i++) {
-          $(`bandFill${i}`).style.height = '4%';
-          $(`bandCol${i}`).classList.remove('active');
+        for (let b = 0; b < 16; b++) {
+          $(`specFill${b}`).style.height = '6%';
+          $(`specCol${b}`).classList.remove('detected');
         }
+        $('statHex').textContent = '--';
+        $('statFreq').textContent = '-- Hz';
         $('micMeterFill').style.width = '0%';
       }
 
@@ -2042,22 +2056,18 @@
       function processAudioChunk(inputFloat32) {
         if (!state.rxActive || !state.audioCtx) return;
 
-        // Compute RMS
         let sumSq = 0;
         for (let i = 0; i < inputFloat32.length; i++) sumSq += inputFloat32[i] * inputFloat32[i];
         state.latestRms = Math.sqrt(sumSq / inputFloat32.length);
 
-        // Append copy to continuous buffer
-        const copy = new Float32Array(inputFloat32);
-        state.sampleBuf.push(copy);
-        state.sampleBufLen += copy.length;
+        state.sampleBuf.push(new Float32Array(inputFloat32));
+        state.sampleBufLen += inputFloat32.length;
 
         const sr = state.audioCtx.sampleRate;
-        const stepN = Math.round(sr * 0.010);
-        const winN = Math.round(sr * (state.decoder.winMs / 1000));
+        const stepN = Math.round(sr * 0.010); // 10 ms step
+        const winN = Math.round(sr * 0.028);  // 28 ms Hann-windowed Goertzel
 
         while (state.sampleBufLen >= winN) {
-          // Flatten first winN samples
           const win = new Float32Array(winN);
           let filled = 0;
           for (let b = 0; b < state.sampleBuf.length && filled < winN; b++) {
@@ -2067,30 +2077,19 @@
             filled += take;
           }
 
-          // Compute exact-frequency Goertzel magnitudes
-          const mags = [
-            goertzelMag(win, FREQ_DATA[0], sr),
-            goertzelMag(win, FREQ_DATA[1], sr),
-            goertzelMag(win, FREQ_DATA[2], sr),
-            goertzelMag(win, FREQ_DATA[3], sr),
-            goertzelMag(win, FREQ_PILOT, sr),
-            goertzelMag(win, FREQ_NOISE, sr)
-          ];
-          state.latestMags = mags;
-          updateVisualizer(mags, state.latestRms);
+          const res = analyzeWidebandFrame(win, sr);
+          state.latestBand = res.detectedBand;
+          updateVisualizer(res, state.latestRms);
 
-          const out = state.decoder.feedFrame(mags);
+          const out = state.decoder.feedFrame(res);
           if (out && out.done) {
             if (out.healed > 0) {
               state.fecHealedTotal += out.healed;
-              $('statFec').textContent = `${state.fecHealedTotal} bits`;
+              $('statFec').textContent = `${state.fecHealedTotal}`;
             }
-            if (state.onFrameCallback) {
-              state.onFrameCallback(out);
-            }
+            if (state.onFrameCallback) state.onFrameCallback(out);
           }
 
-          // Advance buffer by stepN samples
           let toDrop = stepN;
           while (toDrop > 0 && state.sampleBuf.length > 0) {
             const head = state.sampleBuf[0];
@@ -2107,14 +2106,7 @@
         }
       }
 
-      /**
-       * Mobile-Hardened Audio Init:
-       * 1) Synchronous AudioContext create/resume inside click handler
-       * 2) getUserMedia with raw mic constraints
-       * 3) Second await audioCtx.resume() after permission popup resolves
-       * 4) ScriptProcessorNode(2048, 1, 1) -> GainNode(0) -> destination
-       */
-      async function initAudioOnStart() {
+      async function initAudioOnStart(needMic = true) {
         if (!state.audioCtx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           state.audioCtx = new AudioCtx();
@@ -2123,76 +2115,98 @@
           state.audioCtx.resume().catch(() => {});
         }
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error('Microphone requires HTTPS (GitHub Pages) or localhost.');
+        if (needMic && !state.loopback) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('Microphone requires HTTPS (GitHub Pages) or localhost.');
+          }
+          if (!state.micStream) {
+            state.micStream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false,
+                channelCount: 1
+              }
+            });
+          }
         }
 
-        if (!state.micStream) {
-          state.micStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false,
-              channelCount: 1
-            }
-          });
-        }
-
-        // Critical for mobile browsers where permission popup suspends AudioContext
         await state.audioCtx.resume();
-        $('audioStateBadge').textContent = `${state.audioCtx.sampleRate} Hz • ${state.audioCtx.state.toUpperCase()}`;
-
-        const track = state.micStream.getAudioTracks()[0];
-        const s = track.getSettings ? track.getSettings() : {};
-        log(`AudioCtx=${state.audioCtx.state} @ ${state.audioCtx.sampleRate}Hz`, 'log-ok');
-        log(`Mic: sr=${s.sampleRate || '?'} ec=${s.echoCancellation} ns=${s.noiseSuppression} agc=${s.autoGainControl}`, 'log-ok');
 
         if (!state.processor) {
-          state.micSource = state.audioCtx.createMediaStreamSource(state.micStream);
           state.processor = state.audioCtx.createScriptProcessor(2048, 1, 1);
           state.muteGain = state.audioCtx.createGain();
           state.muteGain.gain.value = 0;
+          state.loopbackGain = state.audioCtx.createGain();
+          state.loopbackGain.gain.value = 1;
 
           state.processor.onaudioprocess = (e) => {
             processAudioChunk(e.inputBuffer.getChannelData(0));
           };
 
-          state.micSource.connect(state.processor);
+          if (state.micStream) {
+            state.micSource = state.audioCtx.createMediaStreamSource(state.micStream);
+            state.micSource.connect(state.processor);
+          }
+          state.loopbackGain.connect(state.processor);
           state.processor.connect(state.muteGain);
           state.muteGain.connect(state.audioCtx.destination);
+        } else if (state.micStream && !state.micSource) {
+          state.micSource = state.audioCtx.createMediaStreamSource(state.micStream);
+          state.micSource.connect(state.processor);
+        }
+
+        $('audioBadge').textContent = `${state.audioCtx.state} • ${state.audioCtx.sampleRate}Hz`;
+        $('statRate').textContent = `${(state.audioCtx.sampleRate / 1000).toFixed(1)}k`;
+
+        if (state.micStream) {
+          const track = state.micStream.getAudioTracks()[0];
+          const s = track.getSettings ? track.getSettings() : {};
+          log(`AudioCtx=${state.audioCtx.state} @ ${state.audioCtx.sampleRate}Hz | ec=${s.echoCancellation} ns=${s.noiseSuppression} agc=${s.autoGainControl}`, 'log-ok');
         }
       }
 
-      /**
-       * Schedule clean raised-cosine oscillator tones using audioCtx.currentTime
-       */
-      function scheduleTone(ctx, freq, startTime, durSec) {
+      function scheduleTone(ctx, freq, startTime, durSec, rampSec) {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, startTime);
 
-        const ramp = Math.min(RAMP_SEC, durSec * 0.4);
+        const ramp = Math.min(rampSec, durSec * 0.4);
         gain.gain.setValueAtTime(0.0001, startTime);
         gain.gain.linearRampToValueAtTime(TX_AMPLITUDE, startTime + ramp);
         gain.gain.setValueAtTime(TX_AMPLITUDE, startTime + durSec - ramp);
         gain.gain.linearRampToValueAtTime(0.0001, startTime + durSec);
 
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        if (state.loopback && state.loopbackGain) {
+          gain.connect(state.loopbackGain);
+        } else {
+          gain.connect(ctx.destination);
+        }
         osc.start(startTime);
         osc.stop(startTime + durSec + 0.005);
       }
 
+      async function playTestTone(bandIdx) {
+        if (!state.audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioCtx();
+        }
+        await state.audioCtx.resume();
+        const freq = BAND_CENTERS[bandIdx];
+        scheduleTone(state.audioCtx, freq, state.audioCtx.currentTime + 0.02, 0.35, 0.01);
+        log(`[TEST] Band 0x${bandIdx.toString(16).toUpperCase()} (${freq} Hz, 350ms)`, 'log-tx');
+      }
+
       async function waitForClearChannel() {
-        setTurnState('wait', 'LBT SILENCE');
+        if (state.loopback) return;
+        setTurnState('wait', 'WAITING SILENCE');
         const start = performance.now();
         let quietSince = performance.now();
 
         while (performance.now() - start < LBT_MAX_MS && !state.aborted) {
-          const m = state.latestMags;
-          const sigMax = Math.max(m[0], m[1], m[2], m[3], m[4]);
-          if (sigMax > m[5] * 2.2) {
+          if (state.latestBand !== -1) {
             quietSince = performance.now();
           } else if (performance.now() - quietSince >= LBT_CHECK_MS) {
             break;
@@ -2201,47 +2215,42 @@
         }
       }
 
-      /**
-       * Transmit a frame:
-       * LBT -> rxActive=false -> Pilot(280ms) + Gap(60ms) + Staircase + Gray 4-FSK -> Echo Guard(380ms) -> reset RX -> rxActive=true
-       */
       async function transmitFrame(rawBytes, tSymMs) {
         if (state.aborted) return;
-        await waitForClearChannel();
+        if (state.protoMode === '2way') await waitForClearChannel();
         if (state.aborted) return;
 
-        state.rxActive = false;
+        if (!state.loopback) state.rxActive = false;
         setTurnState('tx', 'TX SPEAKING');
-        clearVisualizer();
+        if (!state.loopback) clearVisualizer();
 
         const ctx = state.audioCtx;
         const symSec = tSymMs / 1000;
+        const rampSec = tSymMs <= 60 ? 0.006 : 0.010;
         let t = ctx.currentTime + 0.03;
 
-        // 1. Wake-up Pilot: 280 ms at 2150 Hz
-        scheduleTone(ctx, FREQ_PILOT, t, PILOT_MS / 1000);
-        t += (PILOT_MS + SILENCE_MS) / 1000;
+        // 1. 160 ms wake-up burst at 4000 Hz (Band 15) + 50 ms silence
+        scheduleTone(ctx, BAND_CENTERS[15], t, WAKEUP_MS / 1000, 0.01);
+        t += (WAKEUP_MS + SILENCE_MS) / 1000;
 
-        // 2. Ascending Staircase Sync & Equalizer Preamble: [F0, F1, F2, F3]
-        for (let i = 0; i < 4; i++) {
-          scheduleTone(ctx, FREQ_DATA[i], t, symSec);
+        // 2. Preamble [0, 15, 0, 15]
+        for (const b of PREAMBLE_BANDS) {
+          scheduleTone(ctx, BAND_CENTERS[b], t, symSec, rampSec);
           t += symSec;
         }
 
-        // 3. Gray-coded 4-FSK Hamming(8,4) symbols (MSB first)
-        for (let b = 0; b < rawBytes.length; b++) {
-          const byte = rawBytes[b];
+        // 3. Whitened + Hamming(8,4) 16-Band Hex symbols (2 hex symbols per codeword, 4 per byte)
+        for (let i = 0; i < rawBytes.length; i++) {
+          const whitened = rawBytes[i] ^ WHITEN_PATTERN[i % 4];
           const cws = [
-            HAMMING_ENCODE[(byte >> 4) & 0x0F],
-            HAMMING_ENCODE[byte & 0x0F]
+            HAMMING_ENCODE[(whitened >> 4) & 0x0F],
+            HAMMING_ENCODE[whitened & 0x0F]
           ];
           for (const cw of cws) {
-            for (let shift = 6; shift >= 0; shift -= 2) {
-              const bits = (cw >> shift) & 0x03;
-              const toneIdx = BITS_TO_TONE[bits];
-              scheduleTone(ctx, FREQ_DATA[toneIdx], t, symSec);
-              t += symSec;
-            }
+            scheduleTone(ctx, BAND_CENTERS[(cw >> 4) & 0x0F], t, symSec, rampSec);
+            t += symSec;
+            scheduleTone(ctx, BAND_CENTERS[cw & 0x0F], t, symSec, rampSec);
+            t += symSec;
           }
         }
 
@@ -2249,10 +2258,12 @@
         await sleep(totalWaitMs);
         if (state.aborted) return;
 
-        setTurnState('wait', 'ECHO GUARD');
-        await sleep(ECHO_GUARD_S * 1000);
-        resetRxBuffer();
-        state.rxActive = true;
+        if (!state.loopback && state.protoMode === '2way') {
+          setTurnState('wait', 'ECHO GUARD');
+          await sleep(ECHO_GUARD_MS);
+          resetRxBuffer();
+          state.rxActive = true;
+        }
       }
 
       function listenForFrame(tSymMs, timeoutMs) {
@@ -2278,14 +2289,14 @@
               state.onFrameCallback = null;
               resolve(out);
             } else if (!out.ok) {
-              log(`[RX] Frame error (${out.reason}) — hunting`, 'log-warn');
+              log(`[RX] Frame error (${out.reason})`, 'log-warn');
             }
           };
         });
       }
 
       /* =====================================================================
-       * 8. STATEFUL TURN-TAKING & RESUMABLE PROTOCOL
+       * 8. DUAL PROTOCOLS: 2-WAY SYNC & 1-WAY LOOP
        * ===================================================================== */
       async function runSender() {
         await prepareCurrentPayload();
@@ -2296,27 +2307,46 @@
 
         const { tid, isText, filename, packets } = state.prepared;
         const totalPkts = packets.length;
-        const dataSymMs = state.fastMode ? 70 : 90;
+        const dataSymMs = state.fastMode ? 55 : 90;
 
-        $('transferIdBadge').textContent = formatId(tid);
+        $('metaTid').textContent = formatId(tid);
         $('pktCounter').textContent = `Packet 0 / ${totalPkts}`;
-        const tStart = performance.now();
-        let bytesAcked = 0;
+
+        if (state.protoMode === '1way') {
+          let pass = 1;
+          while (!state.aborted) {
+            setProgress(0, `PASS ${pass}`, `1-Way Broadcast Pass #${pass} (SYNC_REQ)...`);
+            log(`[TX] 1-Way Pass #${pass}: SYNC_REQ ${formatId(tid)}`, 'log-tx');
+            await transmitFrame(buildSyncReqFrame(tid, totalPkts, state.fastMode), 90);
+            await sleep(220);
+
+            for (let i = 0; i < totalPkts && !state.aborted; i++) {
+              setProgress(((i + 1) / totalPkts) * 100, `PASS ${pass}`, `Broadcasting packet ${i + 1} / ${totalPkts}...`);
+              $('pktCounter').textContent = `Packet ${i + 1} / ${totalPkts}`;
+              log(`[TX] PKT #${i} (${packets[i].length}B)`, 'log-tx');
+              await transmitFrame(buildDataFrame(tid, i, packets[i]), dataSymMs);
+              await sleep(180);
+            }
+            pass++;
+            await sleep(500);
+          }
+          return;
+        }
+
+        // 2-Way Sync Mode
         let nextPkt = 0;
-
-        // 1. HELLO / SYNC Handshake (up to 10 tries)
         let synced = false;
-        const helloBytes = buildHelloFrame(tid, totalPkts, state.fastMode);
-        for (let attempt = 1; attempt <= 10 && !state.aborted; attempt++) {
-          setProgress(2, 'HELLO', `Beaming HELLO ${formatId(tid)} (${attempt}/10)...`);
-          log(`[TX] HELLO ${formatId(tid)} pkts=${totalPkts} (${attempt}/10)`, 'log-tx');
-          await transmitFrame(helloBytes, 90); // Control frames ALWAYS 90ms
+        const syncReqBytes = buildSyncReqFrame(tid, totalPkts, state.fastMode);
 
-          setTurnState('wait', 'WAITING ACK');
+        for (let attempt = 1; attempt <= 8 && !state.aborted; attempt++) {
+          setProgress(2, 'SYNC_REQ', `Beaming SYNC_REQ ${formatId(tid)} (${attempt}/8)...`);
+          log(`[TX] SYNC_REQ ${formatId(tid)} pkts=${totalPkts} (${attempt}/8)`, 'log-tx');
+          await transmitFrame(syncReqBytes, 90);
+
           const res = await listenForFrame(90, ACK_WAIT_MS);
-          if (res.ok && res.packet.type === TYPE_ACK && res.packet.tid === tid) {
-            nextPkt = res.packet.nextNeededPkt;
-            log(`[RX] ACK ${formatId(tid)} next=${nextPkt}/${totalPkts}`, 'log-ok');
+          if (res.ok && res.packet.type === TYPE_SYNC_RES && res.packet.tid === tid) {
+            nextPkt = res.packet.pktArg;
+            log(`[RX] SYNC_RES next=${nextPkt}/${totalPkts}`, 'log-ok');
             synced = true;
             if (res.packet.complete || nextPkt >= totalPkts) {
               setProgress(100, 'COMPLETE', `Receiver already has 100% of ${isText ? 'message' : filename}!`);
@@ -2326,56 +2356,45 @@
             }
             break;
           }
-          log(`[TX] HELLO timeout — retrying`, 'log-warn');
+          log(`[TX] SYNC_RES timeout — retrying`, 'log-warn');
         }
 
         if (!synced || state.aborted) {
           if (!state.aborted) {
-            setProgress(0, 'NO REPLY', 'Receiver did not reply. Check volume (~70%) & mic.');
+            setProgress(0, 'NO REPLY', 'No SYNC_RES. Try 1-Way Loop if phone mic is ducked.');
             setTurnState('', 'IDLE');
           }
           return;
         }
 
-        // 2. Packet-by-Packet Transfer Loop
         while (nextPkt < totalPkts && !state.aborted) {
           const chunk = packets[nextPkt];
           const dataBytes = buildDataFrame(tid, nextPkt, chunk);
           let pktAcked = false;
 
           for (let attempt = 1; attempt <= 6 && !state.aborted; attempt++) {
-            const pct = (nextPkt / totalPkts) * 100;
-            setProgress(pct, 'BEAMING', `Sending packet ${nextPkt + 1} of ${totalPkts} (try ${attempt}/6)...`);
+            setProgress((nextPkt / totalPkts) * 100, 'BEAMING', `Sending packet ${nextPkt + 1} / ${totalPkts} (try ${attempt}/6)...`);
             $('pktCounter').textContent = `Packet ${nextPkt} / ${totalPkts}`;
-            await sleep(TURN_WAIT_MS);
+            await sleep(220);
             if (state.aborted) return;
 
             log(`[TX] PKT #${nextPkt} (${chunk.length}B, ${dataSymMs}ms)`, 'log-tx');
             await transmitFrame(dataBytes, dataSymMs);
 
-            setTurnState('wait', 'WAITING ACK');
             const res = await listenForFrame(90, ACK_WAIT_MS);
-            if (res.ok && res.packet.type === TYPE_ACK && res.packet.tid === tid) {
-              log(`[RX] ACK next=${res.packet.nextNeededPkt}/${totalPkts}`, 'log-ok');
-              if (res.packet.nextNeededPkt > nextPkt) {
-                bytesAcked += chunk.length;
-                const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
-                $('statSpeed').textContent = `${Math.round(bytesAcked / elapsed)} B/s`;
-              }
-              nextPkt = res.packet.nextNeededPkt;
+            if (res.ok && res.packet.type === TYPE_ACK_NUM && res.packet.tid === tid) {
+              nextPkt = res.packet.pktArg;
+              log(`[RX] ACK_NUM(${nextPkt})`, 'log-ok');
               setProgress((nextPkt / totalPkts) * 100, 'BEAMING', `Verified packet ${nextPkt} / ${totalPkts}`);
               $('pktCounter').textContent = `Packet ${nextPkt} / ${totalPkts}`;
               pktAcked = true;
-
               if (res.packet.complete || nextPkt >= totalPkts) {
                 setProgress(100, 'COMPLETE', `Sent ${isText ? 'message' : filename} 100%!`);
                 setTurnState('done', 'COMPLETE');
-                log(`[TX] Transfer ${formatId(tid)} COMPLETE!`, 'log-ok');
                 return;
               }
               break;
             }
-            log(`[TX] ACK timeout on PKT #${nextPkt} (${attempt}/6)`, 'log-warn');
           }
 
           if (!pktAcked && !state.aborted) {
@@ -2394,9 +2413,7 @@
         const filename = new TextDecoder().decode(meta.slice(3)) || 'received.bin';
 
         const dataChunks = [];
-        for (let i = 1; i < sess.totalPkts; i++) {
-          dataChunks.push(sess.packets.get(i));
-        }
+        for (let i = 1; i < sess.totalPkts; i++) dataChunks.push(sess.packets.get(i));
         const merged = new Uint8Array(dataChunks.reduce((a, c) => a + c.length, 0));
         let off = 0;
         for (const c of dataChunks) { merged.set(c, off); off += c.length; }
@@ -2432,11 +2449,8 @@
       async function runReceiver() {
         let activeSess = null;
         let expectedSymMs = 90;
-        let tStart = 0;
-        let bytesRx = 0;
-
-        setProgress(0, 'LISTENING', 'Listening for 90ms HELLO staircase...');
-        log('[RX] Listening for HELLO (1200–1950 Hz)...', 'log-rx');
+        setProgress(0, 'LISTENING', `Listening (${state.protoMode === '1way' ? '1-Way Pure RX' : '2-Way Sync'})...`);
+        log(`[RX] Listening for [0,F,0,F] preamble...`, 'log-rx');
 
         while (!state.aborted) {
           const listenSymMs = activeSess ? expectedSymMs : 90;
@@ -2444,26 +2458,25 @@
           if (!res.ok) continue;
 
           const p = res.packet;
-          if (p.type === TYPE_HELLO) {
+          if (p.type === TYPE_SYNC_REQ) {
             let sess = RxStore.load(p.tid);
             if (!sess) {
               sess = { tid: p.tid, totalPkts: p.totalPkts, fastMode: p.fastMode, packets: new Map() };
               RxStore.save(sess);
             }
             activeSess = sess;
-            expectedSymMs = p.fastMode ? 70 : 90;
-            if (!tStart) tStart = performance.now();
-
+            expectedSymMs = p.fastMode ? 55 : 90;
             const nextNeeded = RxStore.nextNeeded(sess);
             const complete = nextNeeded >= sess.totalPkts;
-            $('transferIdBadge').textContent = formatId(sess.tid);
+            $('metaTid').textContent = formatId(sess.tid);
             $('pktCounter').textContent = `Packet ${sess.packets.size} / ${sess.totalPkts}`;
-            log(`[RX] HELLO ${formatId(sess.tid)} pkts=${sess.totalPkts} -> next=${nextNeeded}`, 'log-ok');
+            log(`[RX] SYNC_REQ ${formatId(sess.tid)} pkts=${sess.totalPkts} next=${nextNeeded}`, 'log-ok');
 
-            await sleep(TURN_WAIT_MS);
-            if (state.aborted) return;
-            await transmitFrame(buildAckFrame(sess.tid, nextNeeded, complete), 90);
-
+            if (state.protoMode === '2way') {
+              await sleep(220);
+              if (state.aborted) return;
+              await transmitFrame(buildCtrlFrame(TYPE_SYNC_RES, sess.tid, nextNeeded, complete), 90);
+            }
             if (complete) {
               await finalizeReceivedSession(sess);
               return;
@@ -2471,21 +2484,17 @@
           } else if (p.type === TYPE_DATA && activeSess && p.tid === activeSess.tid) {
             activeSess.packets.set(p.pktId, p.data);
             RxStore.save(activeSess);
-            bytesRx += p.data.length;
-            const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
-            $('statSpeed').textContent = `${Math.round(bytesRx / elapsed)} B/s`;
-
             const nextNeeded = RxStore.nextNeeded(activeSess);
             const complete = nextNeeded >= activeSess.totalPkts;
-            const pct = (activeSess.packets.size / activeSess.totalPkts) * 100;
-            setProgress(pct, 'RECEIVING', `Saved PKT #${p.pktId} -> ACK(${nextNeeded})`);
+            setProgress((activeSess.packets.size / activeSess.totalPkts) * 100, 'RECEIVING', `Saved PKT #${p.pktId} (${activeSess.packets.size}/${activeSess.totalPkts})`);
             $('pktCounter').textContent = `Packet ${activeSess.packets.size} / ${activeSess.totalPkts}`;
-            log(`[RX] PKT #${p.pktId} OK -> TX ACK(${nextNeeded})`, 'log-ok');
+            log(`[RX] PKT #${p.pktId} OK`, 'log-ok');
 
-            await sleep(TURN_WAIT_MS);
-            if (state.aborted) return;
-            await transmitFrame(buildAckFrame(activeSess.tid, nextNeeded, complete), 90);
-
+            if (state.protoMode === '2way') {
+              await sleep(220);
+              if (state.aborted) return;
+              await transmitFrame(buildCtrlFrame(TYPE_ACK_NUM, activeSess.tid, nextNeeded, complete), 90);
+            }
             if (complete) {
               await finalizeReceivedSession(activeSess);
               return;
@@ -2503,6 +2512,7 @@
           state.prepared = null;
           return;
         }
+        const chunkBytes = state.fastMode ? 24 : 16;
         const { data, gzip } = await compressPayload(rawBytes);
         const nameBytes = new TextEncoder().encode(filename).slice(0, 13);
         const pkt0 = new Uint8Array(3 + nameBytes.length);
@@ -2512,16 +2522,16 @@
         pkt0.set(nameBytes, 3);
 
         const packets = [pkt0];
-        for (let i = 0; i < data.length; i += 16) {
-          packets.push(data.slice(i, i + 16));
+        for (let i = 0; i < data.length; i += chunkBytes) {
+          packets.push(data.slice(i, i + chunkBytes));
         }
 
         const tid = computeTransferId(isText, filename, rawBytes);
         state.prepared = { tid, isText, filename, rawBytes, packets };
 
-        $('transferIdBadge').textContent = formatId(tid);
-        $('metaName').textContent = isText ? 'Text Message' : filename;
-        $('metaSize').textContent = `${formatBytes(data.length)} • ${packets.length} pkt${packets.length === 1 ? '' : 's'}${gzip ? ' (gzip)' : ''}`;
+        $('metaTid').textContent = formatId(tid);
+        $('metaSize').textContent = `${formatBytes(data.length)}${gzip ? ' (gzip)' : ''}`;
+        $('metaPackets').textContent = `${packets.length} pkt${packets.length === 1 ? '' : 's'}`;
         $('pktCounter').textContent = `Packet 0 / ${packets.length}`;
         if (!isText) {
           $('fileTitle').textContent = filename;
@@ -2534,11 +2544,10 @@
         if (state.mode !== 'send') return;
         if (state.payloadMode === 'text') {
           const val = $('textInput').value;
-          if (!val.trim()) {
-            state.prepared = null;
-            return;
-          }
+          if (!val.trim()) { state.prepared = null; return; }
           await prepareBytes(true, 'msg.txt', new TextEncoder().encode(val));
+        } else if (state.prepared) {
+          await prepareBytes(false, state.prepared.filename, state.prepared.rawBytes);
         }
       }
 
@@ -2548,8 +2557,6 @@
         $('btnStop').disabled = !isRunning;
         $('btnModeSend').disabled = isRunning;
         $('btnModeReceive').disabled = isRunning;
-        $('btnPayloadText').disabled = isRunning;
-        $('btnPayloadFile').disabled = isRunning;
         if (!isRunning) clearVisualizer();
       }
 
@@ -2569,7 +2576,7 @@
         $('modeSwitch').dataset.state = mode === 'send' ? 'left' : 'right';
         $('btnModeSend').classList.toggle('active', mode === 'send');
         $('btnModeReceive').classList.toggle('active', mode === 'receive');
-        $('sendControlsRow').style.display = mode === 'send' ? 'flex' : 'none';
+        $('payloadSwitch').style.display = mode === 'send' ? 'grid' : 'none';
         $('textComposer').classList.toggle('visible', mode === 'send' && state.payloadMode === 'text');
         $('fileDropZone').style.display = (mode === 'send' && state.payloadMode === 'file') ? 'flex' : 'none';
         $('payloadTypeBadge').textContent = mode === 'receive' ? 'RECEIVE MODE' : (state.payloadMode === 'text' ? 'TEXT MODE' : 'FILE MODE');
@@ -2577,7 +2584,7 @@
         setTurnState('', 'IDLE');
         setProgress(0, 'READY', mode === 'send'
           ? 'Type a message or pick a file, then press Start.'
-          : 'Press Listen to wait for 90ms HELLO staircase.');
+          : 'Press Listen to wait for [0,F,0,F] preamble.');
       }
 
       function setPayloadMode(pm) {
@@ -2590,34 +2597,56 @@
         if (pm === 'text') prepareCurrentPayload();
       }
 
-      function setSpeed(fast) {
+      $('btnProto2Way').addEventListener('click', () => {
         if (state.running) return;
-        state.fastMode = fast;
-        $('btnSpeedReliable').classList.toggle('active', !fast);
-        $('btnSpeedFast').classList.toggle('active', fast);
-        $('profileBadge').textContent = fast ? '70ms • 16B' : '90ms • 16B';
-      }
+        state.protoMode = '2way';
+        $('btnProto2Way').classList.add('active');
+        $('btnProto1Way').classList.remove('active');
+      });
+
+      $('btnProto1Way').addEventListener('click', () => {
+        if (state.running) return;
+        state.protoMode = '1way';
+        $('btnProto1Way').classList.add('active');
+        $('btnProto2Way').classList.remove('active');
+      });
+
+      $('btnSpeedReliable').addEventListener('click', () => {
+        if (state.running) return;
+        state.fastMode = false;
+        $('btnSpeedReliable').classList.add('active');
+        $('btnSpeedFast').classList.remove('active');
+        prepareCurrentPayload();
+      });
+
+      $('btnSpeedFast').addEventListener('click', () => {
+        if (state.running) return;
+        state.fastMode = true;
+        $('btnSpeedFast').classList.add('active');
+        $('btnSpeedReliable').classList.remove('active');
+        prepareCurrentPayload();
+      });
+
+      $('btnLoopback').addEventListener('click', () => {
+        if (state.running) return;
+        state.loopback = !state.loopback;
+        $('btnLoopback').classList.toggle('active', state.loopback);
+        $('btnLoopback').setAttribute('aria-pressed', String(state.loopback));
+      });
 
       $('btnModeSend').addEventListener('click', () => setMode('send'));
       $('btnModeReceive').addEventListener('click', () => setMode('receive'));
       $('btnPayloadText').addEventListener('click', () => setPayloadMode('text'));
       $('btnPayloadFile').addEventListener('click', () => setPayloadMode('file'));
-      $('btnSpeedReliable').addEventListener('click', () => setSpeed(false));
-      $('btnSpeedFast').addEventListener('click', () => setSpeed(true));
 
       $('fileDropZone').addEventListener('click', () => $('fileInput').click());
       $('fileInput').addEventListener('change', async (e) => {
         const f = e.target.files[0];
         if (!f) return;
-        const buf = new Uint8Array(await f.arrayBuffer());
-        await prepareBytes(false, f.name, buf);
-        log(`Loaded file: ${f.name} (${formatBytes(buf.length)})`, 'log-ok');
+        await prepareBytes(false, f.name, new Uint8Array(await f.arrayBuffer()));
       });
 
-      $('fileDropZone').addEventListener('dragover', (e) => {
-        e.preventDefault();
-        $('fileDropZone').classList.add('dragover');
-      });
+      $('fileDropZone').addEventListener('dragover', (e) => { e.preventDefault(); $('fileDropZone').classList.add('dragover'); });
       $('fileDropZone').addEventListener('dragleave', () => $('fileDropZone').classList.remove('dragover'));
       $('fileDropZone').addEventListener('drop', async (e) => {
         e.preventDefault();
@@ -2635,19 +2664,58 @@
         log('Cleared saved resumable packets.', 'log-warn');
       });
 
+      $('btnClear').addEventListener('click', () => {
+        if (state.running) return;
+        $('textInput').value = '';
+        state.prepared = null;
+        $('receivedOutputBox').classList.remove('visible');
+        $('metaSize').textContent = '—';
+        $('metaPackets').textContent = '—';
+        $('metaTid').textContent = '#--';
+        setProgress(0, 'READY', 'Cleared.');
+      });
+
+      $('btnClearLog').addEventListener('click', () => {
+        $('miniLog').innerHTML = '';
+      });
+
+      $('btnTestPreamble').addEventListener('click', async () => {
+        if (!state.audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioCtx();
+        }
+        await state.audioCtx.resume();
+        let t = state.audioCtx.currentTime + 0.02;
+        for (const b of PREAMBLE_BANDS) {
+          scheduleTone(state.audioCtx, BAND_CENTERS[b], t, 0.14, 0.01);
+          t += 0.14;
+        }
+        log('[TEST] Playing Preamble [0,F,0,F] (1000Hz <-> 4000Hz)', 'log-tx');
+      });
+
       $('btnStart').addEventListener('click', async () => {
         if (state.running) return;
         state.aborted = false;
         state.fecHealedTotal = 0;
-        $('statFec').textContent = '0 bits';
-        $('statSpeed').textContent = '0 B/s';
+        $('statFec').textContent = '0';
         $('receivedOutputBox').classList.remove('visible');
         setRunningUI(true);
 
         try {
-          await initAudioOnStart();
-          if (state.mode === 'send') await runSender();
-          else await runReceiver();
+          const needMic = !(state.mode === 'send' && state.protoMode === '1way');
+          await initAudioOnStart(needMic);
+
+          if (state.loopback) {
+            state.rxActive = true;
+            const rxPromise = runReceiver();
+            await sleep(80);
+            const txPromise = runSender();
+            await Promise.all([rxPromise, txPromise]);
+          } else if (state.mode === 'send') {
+            await runSender();
+          } else {
+            await runReceiver();
+          }
         } catch (err) {
           log(`ERR: ${err.message}`, 'log-err');
           setProgress(0, 'ERROR', err.message);
@@ -2697,7 +2765,6 @@
         }
       });
 
-      /* Zero-Dependency QR Modal */
       $('btnOpenQR').addEventListener('click', () => {
         const url = window.location.href;
         $('pageUrlText').textContent = url;
@@ -2725,8 +2792,9 @@
         ta.remove();
       });
 
+      buildSpectrumUI();
       refreshCacheUI();
-      log('SonicBeam v5 ready. Press Start/Listen to initialize audio.', 'log-ok');
+      log('SonicBeam v7 ready (16-Band 4-Bit Hex • 1.0–4.0 kHz).', 'log-ok');
     })();
   </script>
 </body>
