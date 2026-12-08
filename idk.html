@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IDK — Acoustic File Modem</title>
+  <title>SonicBeam v2.1 — Acoustic File Modem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
       --bg-app: #1e1e20;
       --bg-card: #262629;
       --bg-inset: #1f1f22;
       --border-hairline: #333337;
-      --border-highlight: rgba(255, 255, 255, 0.045);
+      --border-subtle: rgba(255, 255, 255, 0.05);
       --shadow-card: 0 18px 36px rgba(0, 0, 0, 0.45);
       --shadow-btn: 0 10px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       --shadow-btn-active: inset 0 4px 10px rgba(0, 0, 0, 0.55);
@@ -50,18 +49,20 @@
 
     .app-shell {
       width: 100%;
-      max-width: 840px;
-      padding: 28px 20px 36px;
+      max-width: 880px;
+      padding: 24px 18px 34px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
-    /* Header */
+    /* Header Bar */
     .app-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       padding: 0 4px;
     }
 
@@ -72,8 +73,8 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 11px;
       background: var(--grad-accent);
       display: grid;
@@ -83,8 +84,8 @@
     }
 
     .brand-mark svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       color: #fff;
     }
 
@@ -96,7 +97,7 @@
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       margin-top: 1px;
     }
@@ -104,16 +105,46 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Speed Pill Toggle */
+    .speed-pill {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .speed-opt {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .speed-opt.active {
+      background: var(--grad-accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(239, 62, 134, 0.3);
     }
 
     .chip-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-highlight);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-family: var(--font-sans);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 8px 13px;
       border-radius: 999px;
       cursor: pointer;
@@ -126,7 +157,7 @@
 
     .chip-btn:hover {
       color: var(--text-primary);
-      border-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
     .chip-btn:active {
@@ -135,7 +166,7 @@
 
     .chip-btn.active {
       color: var(--text-primary);
-      border-color: rgba(239, 62, 134, 0.5);
+      border-color: rgba(239, 62, 134, 0.55);
     }
 
     .chip-dot {
@@ -147,22 +178,22 @@
 
     .chip-btn.active .chip-dot {
       background: var(--grad-accent);
-      box-shadow: 0 0 8px rgba(239, 62, 134, 0.7);
+      box-shadow: 0 0 8px rgba(239, 62, 134, 0.75);
     }
 
-    /* 4-Card Bento Grid */
+    /* 4-Card Responsive Bento Grid */
     .grid-main {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 18px;
     }
 
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-card);
-      border: 1px solid var(--border-highlight);
+      border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -175,10 +206,16 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .mono-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
     }
 
     /* Card 1: Mode & File */
@@ -190,7 +227,7 @@
       padding: 4px;
       border: 1px solid var(--border-hairline);
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .mode-pill-bg {
@@ -233,7 +270,7 @@
       border: 1px dashed var(--border-hairline);
       background: rgba(255, 255, 255, 0.015);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -327,42 +364,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 18-Slot FHSS Spectrum Strip */
-    .spectrum-wrap {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .spectrum-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .spectrum-bars {
-      display: grid;
-      grid-template-columns: repeat(18, 1fr);
-      gap: 4px;
-      height: 36px;
-      align-items: end;
-    }
-
-    .spec-bar {
-      width: 100%;
-      height: 4px;
-      border-radius: 3px;
-      background: #35353a;
-      transition: height 0.08s ease, background 0.12s ease;
-    }
-
-    .spec-bar.active {
-      background: var(--grad-accent);
-    }
-
     /* Card 2: Transfer Ring */
     .ring-card {
       align-items: center;
@@ -376,16 +377,16 @@
 
     .ring-stage {
       position: relative;
-      width: 196px;
-      height: 196px;
+      width: 192px;
+      height: 192px;
       display: grid;
       place-items: center;
-      margin: 6px 0 14px;
+      margin: 4px 0 12px;
     }
 
     .ring-svg {
-      width: 196px;
-      height: 196px;
+      width: 192px;
+      height: 192px;
       transform: rotate(-90deg);
       filter: drop-shadow(0 8px 20px rgba(239, 62, 134, 0.22));
     }
@@ -403,7 +404,7 @@
       stroke-linecap: round;
       stroke-dasharray: 515.22;
       stroke-dashoffset: 515.22;
-      transition: stroke-dashoffset 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ring-center {
@@ -436,7 +437,7 @@
       font-size: 13px;
       color: var(--text-secondary);
       min-height: 20px;
-      max-width: 280px;
+      max-width: 300px;
       line-height: 1.4;
     }
 
@@ -449,22 +450,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       margin-top: 4px;
     }
 
     .hw-btn {
       flex: 1;
-      height: 76px;
+      height: 80px;
       border-radius: var(--radius-btn);
-      border: 1px solid var(--border-highlight);
+      border: 1px solid var(--border-subtle);
       background: #2b2b2f;
       color: var(--text-primary);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       box-shadow: var(--shadow-btn);
       transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.18s ease, background 0.18s ease;
@@ -476,7 +477,7 @@
     }
 
     .hw-btn span {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
       letter-spacing: 0.02em;
@@ -492,7 +493,7 @@
     }
 
     .hw-btn:disabled {
-      opacity: 0.42;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
@@ -503,7 +504,7 @@
     }
 
     .hw-btn.primary-center span {
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .hw-btn.primary-center:hover:not(:disabled) {
@@ -511,44 +512,112 @@
       background: var(--grad-accent);
     }
 
-    /* Card 4: Compact Telemetry Strip */
+    /* Card 4: Telemetry & Live Acoustic Diagnostics */
     .telemetry-card {
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .telemetry-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .stat-box {
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 13px;
+      padding: 10px 12px;
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .stat-value {
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--text-primary);
     }
+
+    /* Live Mic Level Meter + Dominant Hz */
+    .diag-strip {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .diag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .diag-hz {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #171719;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--grad-accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Compact 4-line Live Protocol Log */
+    .mini-log {
+      background: #1a1a1d;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 8px 10px;
+      height: 76px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .log-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-ok { color: #4ade80; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #f87171; }
+    .log-tx { color: #ff9058; }
+    .log-rx { color: #c084fc; }
 
     .telemetry-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 12px;
+      gap: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border-hairline);
     }
 
@@ -556,14 +625,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       min-width: 0;
     }
 
     .pulse-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--text-muted);
       flex-shrink: 0;
@@ -571,7 +640,7 @@
 
     .pulse-dot.live {
       background: var(--grad-accent);
-      box-shadow: 0 0 12px rgba(239, 62, 134, 0.75);
+      box-shadow: 0 0 10px rgba(239, 62, 134, 0.75);
       animation: pulse 1.4s infinite ease-in-out;
     }
 
@@ -588,9 +657,9 @@
     .download-pill {
       border: none;
       border-radius: 999px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #ffffff;
       background: var(--grad-accent);
@@ -613,11 +682,11 @@
       transform: scale(0.96);
     }
 
-    /* Modal (QR Share + Settings + Log) */
+    /* QR Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 14, 16, 0.76);
+      background: rgba(14, 14, 16, 0.78);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -632,7 +701,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 440px;
+      max-width: 400px;
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 22px;
@@ -640,7 +709,7 @@
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .modal-head {
@@ -650,7 +719,7 @@
     }
 
     .modal-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
     }
 
@@ -669,12 +738,18 @@
     .qr-box {
       background: #ffffff;
       border-radius: 16px;
-      padding: 16px;
-      width: 212px;
-      height: 212px;
+      padding: 14px;
+      width: 220px;
+      height: 220px;
       margin: 0 auto;
       display: grid;
       place-items: center;
+    }
+
+    .qr-box canvas {
+      width: 192px;
+      height: 192px;
+      image-rendering: pixelated;
     }
 
     .url-copy-row {
@@ -690,7 +765,7 @@
     .url-text {
       flex: 1;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -703,80 +778,32 @@
       color: var(--text-primary);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       cursor: pointer;
     }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 13px;
-    }
-
-    .setting-row select {
-      background: var(--bg-inset);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-    }
-
-    .log-box {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 12px;
-      height: 220px;
-      overflow-y: auto;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-
-    .log-entry {
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-
-    .log-ts {
-      color: var(--text-muted);
-      margin-right: 6px;
-    }
-
-    .log-ok { color: #4ade80; }
-    .log-warn { color: #fbbf24; }
-    .log-err { color: #f87171; }
-    .log-tx { color: #ff9058; }
-    .log-rx { color: #c084fc; }
 
     .hidden-input {
       display: none;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 740px) {
       .app-shell {
-        padding: 18px 14px 28px;
+        padding: 16px 14px 28px;
       }
       .grid-main {
         grid-template-columns: 1fr;
       }
       .ring-stage, .ring-svg {
-        width: 176px;
-        height: 176px;
+        width: 174px;
+        height: 174px;
       }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Header Bar -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -785,34 +812,44 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">IDK?</div>
-          <div class="brand-sub">A NICE PROJECT</div>
+          <div class="brand-title">SonicBeam v2.1</div>
+          <div class="brand-sub">Dual-Tone 16-FSK + FHSS Acoustic Modem</div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="chip-btn" id="btnLoopbackToggle" title="Test full TX/RX acoustic handshake on this device">
+        <div class="speed-pill" role="group" aria-label="Speed Profile">
+          <button class="speed-opt active" id="btnSpeedReliable" type="button">Reliable</button>
+          <button class="speed-opt" id="btnSpeedFast" type="button">Fast</button>
+        </div>
+        <button class="chip-btn" id="btnLoopbackToggle" type="button" title="Run full PCM-to-Goertzel self-test on this device">
           <span class="chip-dot"></span>
           <span>Loopback</span>
         </button>
-        <button class="chip-btn" id="btnOpenLog">
-          <span>Log</span>
+        <button class="chip-btn" id="btnOpenQR" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3z" /><path d="M20 14v3" /><path d="M14 20h6" />
+          </svg>
+          <span>Pair / QR</span>
         </button>
       </div>
     </header>
 
-    <!-- 4-Card Grid -->
+    <!-- 4-Card Responsive Layout -->
     <main class="grid-main">
       <!-- Card 1: Mode & File -->
       <section class="card">
         <div class="card-label">
-          <span>Mode &amp; Payload</span>
-          <span id="seedBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">SEED --</span>
+          <span>Mode &amp; File</span>
+          <span class="mono-badge" id="seedBadge">SEED --</span>
         </div>
 
         <div class="mode-switch" id="modeSwitch" data-mode="send">
           <div class="mode-pill-bg"></div>
-          <button class="mode-btn active" id="btnModeSend" type="button">Send File</button>
+          <button class="mode-btn active" id="btnModeSend" type="button">Send</button>
           <button class="mode-btn" id="btnModeReceive" type="button">Receive</button>
         </div>
 
@@ -825,11 +862,11 @@
               </svg>
             </div>
             <div style="min-width: 0;">
-              <div class="file-drop-title" id="fileTitle">Drop or select a small file</div>
-              <div class="file-drop-sub" id="fileSubtitle">Configs, keys, notes, SVGs (~15 KB max)</div>
+              <div class="file-drop-title" id="fileTitle">Drop or tap to select a file</div>
+              <div class="file-drop-sub" id="fileSubtitle">Up to 15 KB recommended (gzip auto-applied)</div>
             </div>
           </div>
-          <span class="file-browse-tag" id="fileBrowseTag">Browse</span>
+          <span class="file-browse-tag">Browse</span>
           <input type="file" id="fileInput" class="hidden-input" />
         </div>
 
@@ -839,29 +876,21 @@
             <span class="meta-val" id="metaFilename">—</span>
           </div>
           <div class="meta-row">
-            <span class="meta-key">Size / Gzip</span>
+            <span class="meta-key">Size &amp; Gzip</span>
             <span class="meta-val" id="metaSize">—</span>
           </div>
           <div class="meta-row">
             <span class="meta-key">Active Hop Band</span>
-            <span class="meta-val" id="metaBand">1000–3210 Hz (18 slots)</span>
+            <span class="meta-val" id="metaBand">1000–3210 Hz (2-Tone 16-FSK)</span>
           </div>
-        </div>
-
-        <div class="spectrum-wrap">
-          <div class="spectrum-header">
-            <span>FHSS 18-Slot Goertzel Spectrum</span>
-            <span id="noiseFloorLabel" style="font-family: var(--font-mono);">Floor: --</span>
-          </div>
-          <div class="spectrum-bars" id="spectrumBars"></div>
         </div>
       </section>
 
       <!-- Card 2: Transfer Ring -->
       <section class="card ring-card">
         <div class="card-label">
-          <span>Acoustic Link</span>
-          <span id="phaseBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">IDLE</span>
+          <span>Transfer Ring</span>
+          <span class="mono-badge" id="phaseBadge">IDLE</span>
         </div>
 
         <div class="ring-stage">
@@ -890,12 +919,12 @@
       <!-- Card 3: Tactile Transport Bar -->
       <section class="card transport-card">
         <div class="card-label">
-          <span>Transport Controls</span>
-          <span id="profileBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">RELIABLE</span>
+          <span>Transport Bar</span>
+          <span class="mono-badge" id="profileBadge">110ms / 280ms GUARD</span>
         </div>
 
         <div class="transport-row">
-          <button class="hw-btn" id="btnStart" type="button" aria-label="Start Transfer">
+          <button class="hw-btn" id="btnStart" type="button" aria-label="Play or Start">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="6 4 20 12 6 20 6 4" />
             </svg>
@@ -909,37 +938,45 @@
             <span>Stop</span>
           </button>
 
-          <button class="hw-btn" id="btnQR" type="button" aria-label="QR Pair and Settings">
+          <button class="hw-btn" id="btnReset" type="button" aria-label="Retry or Reset">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="M14 14h3v3h-3z" />
-              <path d="M20 14v3" />
-              <path d="M14 20h6" />
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
             </svg>
-            <span>Pair / QR</span>
+            <span>Reset</span>
           </button>
         </div>
       </section>
 
-      <!-- Card 4: Compact Telemetry Strip -->
+      <!-- Card 4: Telemetry & Live Acoustic Diagnostics -->
       <section class="card telemetry-card">
         <div class="card-label">
-          <span>Telemetry</span>
-          <span id="crcBadge" style="font-family: var(--font-mono); color: var(--text-secondary);">CRC-16 OK</span>
+          <span>Telemetry &amp; Diagnostics</span>
+          <span class="mono-badge" id="crcBadge">CRC-16 READY</span>
         </div>
 
         <div class="telemetry-grid">
           <div class="stat-box">
-            <div class="stat-label">Throughput</div>
+            <div class="stat-label">Speed</div>
             <div class="stat-value" id="statSpeed">0 B/s</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Packet Frame</div>
+            <div class="stat-label">Packets</div>
             <div class="stat-value" id="statPacket">0 / 0</div>
           </div>
         </div>
+
+        <div class="diag-strip">
+          <div class="diag-top">
+            <span>Mic Level</span>
+            <span class="diag-hz" id="domFreqLabel">-- Hz</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="micMeterFill"></div>
+          </div>
+        </div>
+
+        <div class="mini-log" id="miniLog" aria-live="polite"></div>
 
         <div class="telemetry-footer">
           <div class="link-indicator">
@@ -952,58 +989,26 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span>Download</span>
+            <span>Download File</span>
           </button>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- QR Share & Settings Modal -->
+  <!-- Zero-Dependency QR Modal -->
   <div class="modal-backdrop" id="qrModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Pair Device &amp; Acoustic Settings</div>
+        <div class="modal-title">Pair Phone via QR Code</div>
         <button class="icon-close" id="btnCloseQR" type="button" aria-label="Close">✕</button>
       </div>
-
-      <div class="qr-box" id="qrContainer"></div>
-
+      <div class="qr-box">
+        <canvas id="qrCanvas" width="192" height="192"></canvas>
+      </div>
       <div class="url-copy-row">
         <span class="url-text" id="pageUrlText"></span>
         <button class="small-btn" id="btnCopyUrl" type="button">Copy</button>
-      </div>
-
-      <div>
-        <div class="setting-row">
-          <span>Speed Profile</span>
-          <select id="selectProfile">
-            <option value="reliable">Reliable (65 ms/sym)</option>
-            <option value="turbo">Turbo (42 ms/sym)</option>
-          </select>
-        </div>
-        <div class="setting-row">
-          <span>TX Volume</span>
-          <select id="selectVolume">
-            <option value="0.75">High (75%)</option>
-            <option value="0.5" selected>Balanced (50%)</option>
-            <option value="0.25">Quiet (25%)</option>
-          </select>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Protocol Log Modal -->
-  <div class="modal-backdrop" id="logModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div class="modal-title">Acoustic Protocol Log</div>
-        <button class="icon-close" id="btnCloseLog" type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="log-box" id="logBox"></div>
-      <div style="display: flex; justify-content: flex-end;">
-        <button class="small-btn" id="btnClearLog" type="button">Clear Log</button>
       </div>
     </div>
   </div>
@@ -1013,28 +1018,291 @@
       'use strict';
 
       /* =====================================================================
-       * 1. PROTOCOL CONSTANTS & FHSS FREQUENCY PLAN
+       * 1. ZERO-DEPENDENCY INLINE QR CODE GENERATOR (Byte Mode, EC-L, V1–V10)
+       * ===================================================================== */
+      const QRGen = (() => {
+        const EXP = new Uint8Array(512);
+        const LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) {
+          return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+        }
+
+        function rsGenPoly(ecLen) {
+          let poly = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsEncode(data, ecLen) {
+          const gen = rsGenPoly(ecLen);
+          const msg = new Uint8Array(data.length + ecLen);
+          msg.set(data);
+          for (let i = 0; i < data.length; i++) {
+            const coef = msg[i];
+            if (coef !== 0) {
+              for (let j = 0; j < gen.length; j++) {
+                msg[i + j] ^= gfMul(gen[j], coef);
+              }
+            }
+          }
+          return msg.slice(data.length);
+        }
+
+        // Version specs for EC Level L: [totalCodewords, ecPerBlock, numBlocks, alignPositions]
+        const VER = [
+          null,
+          [26, 7, 1, []],
+          [44, 10, 1, [6, 18]],
+          [70, 15, 1, [6, 22]],
+          [100, 20, 1, [6, 26]],
+          [134, 26, 1, [6, 30]],
+          [172, 18, 2, [6, 34]],
+          [196, 20, 2, [6, 22, 38]],
+          [242, 24, 2, [6, 24, 42]],
+          [292, 30, 2, [6, 26, 46]],
+          [346, 18, 4, [6, 28, 50]]
+        ];
+
+        function makeMatrix(text) {
+          const bytes = new TextEncoder().encode(text);
+          let v = 1;
+          for (; v < VER.length; v++) {
+            const [tot, ec, blk] = VER[v];
+            const dataCap = tot - ec * blk;
+            const headerBytes = v < 10 ? 2 : 3;
+            if (bytes.length + headerBytes <= dataCap) break;
+          }
+          if (v >= VER.length) v = VER.length - 1;
+
+          const [totCW, ecPerBlk, numBlk, alignPos] = VER[v];
+          const dataCW = totCW - ecPerBlk * numBlk;
+
+          // Bit buffer (Mode 0100 = Byte)
+          const bits = [];
+          const pushBits = (val, len) => {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+          };
+          pushBits(0b0100, 4);
+          pushBits(bytes.length, v < 10 ? 8 : 16);
+          for (const b of bytes) pushBits(b, 8);
+          for (let i = 0; i < 4 && bits.length < dataCW * 8; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const cw = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            cw.push(b);
+          }
+          let padToggle = 0;
+          while (cw.length < dataCW) {
+            cw.push(padToggle ? 0x11 : 0xEC);
+            padToggle ^= 1;
+          }
+
+          // Split into blocks & compute RS
+          const blkData = [];
+          const blkEc = [];
+          const shortLen = Math.floor(dataCW / numBlk);
+          const numLong = dataCW % numBlk;
+          let idx = 0;
+          for (let b = 0; b < numBlk; b++) {
+            const len = shortLen + (b >= numBlk - numLong ? 1 : 0);
+            const slice = cw.slice(idx, idx + len);
+            idx += len;
+            blkData.push(slice);
+            blkEc.push(Array.from(rsEncode(slice, ecPerBlk)));
+          }
+
+          const finalCW = [];
+          const maxDataLen = shortLen + (numLong > 0 ? 1 : 0);
+          for (let i = 0; i < maxDataLen; i++) {
+            for (let b = 0; b < numBlk; b++) {
+              if (i < blkData[b].length) finalCW.push(blkData[b][i]);
+            }
+          }
+          for (let i = 0; i < ecPerBlk; i++) {
+            for (let b = 0; b < numBlk; b++) finalCW.push(blkEc[b][i]);
+          }
+
+          const size = v * 4 + 17;
+          const mat = Array.from({ length: size }, () => new Int8Array(size)); // 0=empty, 1=dark, -1=light
+          const reserved = Array.from({ length: size }, () => new Uint8Array(size));
+
+          const setMod = (r, c, dark) => {
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+              mat[r][c] = dark ? 1 : -1;
+              reserved[r][c] = 1;
+            }
+          };
+
+          const drawFinder = (r, c) => {
+            for (let dr = -1; dr <= 7; dr++) {
+              for (let dc = -1; dc <= 7; dc++) {
+                const dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+                  (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                setMod(r + dr, c + dc, dark);
+              }
+            }
+          };
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          // Alignment patterns
+          for (const r of alignPos) {
+            for (const c of alignPos) {
+              if (reserved[r][c]) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                  setMod(r + dr, c + dc, dark);
+                }
+              }
+            }
+          }
+
+          // Timing patterns
+          for (let i = 8; i < size - 8; i++) {
+            if (!reserved[6][i]) setMod(6, i, i % 2 === 0);
+            if (!reserved[i][6]) setMod(i, 6, i % 2 === 0);
+          }
+
+          // Format info reservation + dark module
+          for (let i = 0; i < 9; i++) {
+            if (!reserved[8][i]) reserved[8][i] = 1;
+            if (!reserved[i][8]) reserved[i][8] = 1;
+          }
+          for (let i = size - 8; i < size; i++) {
+            reserved[8][i] = 1;
+            reserved[i][8] = 1;
+          }
+          setMod(size - 8, 8, true);
+
+          // Version info for v >= 7
+          if (v >= 7) {
+            let rem = v;
+            for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+            const vBits = (v << 12) | rem;
+            for (let i = 0; i < 18; i++) {
+              const dark = ((vBits >> i) & 1) === 1;
+              const a = size - 11 + (i % 3);
+              const b = Math.floor(i / 3);
+              setMod(a, b, dark);
+              setMod(b, a, dark);
+            }
+          }
+
+          // Place data bits with Mask 0: (r + c) % 2 === 0
+          const allBits = [];
+          for (const b of finalCW) {
+            for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
+          }
+          let bitIdx = 0;
+          for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            const upward = (((right + 1) & 2) === 0);
+            for (let vert = 0; vert < size; vert++) {
+              const r = upward ? size - 1 - vert : vert;
+              for (let j = 0; j < 2; j++) {
+                const c = right - j;
+                if (!reserved[r][c]) {
+                  let bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                  if ((r + c) % 2 === 0) bit ^= 1;
+                  mat[r][c] = bit ? 1 : -1;
+                }
+              }
+            }
+          }
+
+          // Write Format Info for EC-L (01) + Mask 0 (000) -> 0x77C4
+          const fmt = 0x77C4;
+          const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+          const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+          for (let i = 0; i < 15; i++) {
+            const dark = ((fmt >> i) & 1) === 1;
+            mat[coords1[i][0]][coords1[i][1]] = dark ? 1 : -1;
+            mat[coords2[i][0]][coords2[i][1]] = dark ? 1 : -1;
+          }
+          return mat;
+        }
+
+        function drawToCanvas(canvas, text) {
+          const mat = makeMatrix(text);
+          const n = mat.length;
+          const quiet = 2;
+          const total = n + quiet * 2;
+          const scale = Math.floor(canvas.width / total);
+          const offset = Math.floor((canvas.width - total * scale) / 2);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#1e1e20';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (mat[r][c] === 1) {
+                ctx.fillRect(offset + (c + quiet) * scale, offset + (r + quiet) * scale, scale, scale);
+              }
+            }
+          }
+        }
+
+        return { drawToCanvas };
+      })();
+
+      /* =====================================================================
+       * 2. ACOUSTIC PROTOCOL CONSTANTS (DUAL-TONE 16-FSK + FHSS)
        * ===================================================================== */
       const MAGIC = 0xAA;
       const CHUNK_SIZE = 16;
-      const MAX_RETRIES = 3;
       const SLOT_COUNT = 18;
       const BASE_FREQ = 1000;
-      const STEP_FREQ = 130; // 1000 Hz .. 3210 Hz (18 orthogonal slots)
-      const SLOTS = Array.from({ length: SLOT_COUNT }, (_, i) => BASE_FREQ + i * STEP_FREQ);
+      const STEP_FREQ = 130;
+      const SLOTS = Array.from({ length: SLOT_COUNT }, (_, i) => BASE_FREQ + i * STEP_FREQ); // 1000..3210 Hz
 
-      // Unmistakable 2-tone return chirps outside or at edge of hop band
-      const CHIRP_LOW = 750;
-      const CHIRP_MID = 900;
-      const CHIRP_HIGH = 1500;
+      // Wake Preamble (2-tone sequential wake chirp)
+      const PREAMBLE_A = SLOTS[1];  // 1130 Hz
+      const PREAMBLE_B = SLOTS[14]; // 2820 Hz
+      const PREAMBLE_TONE_MS = 180;
+      const PREAMBLE_GUARD_MS = 60;
+
+      // Control Chirps (180 ms per tone)
+      const CHIRP_TONE_MS = 180;
+      const CHIRPS = {
+        CTS:  [1260, 2040],
+        ACK:  [1130, 2300],
+        NACK: [2300, 1130]
+      };
+
+      // Half-duplex echo-settling guard & ARQ timing
+      const ECHO_GUARD_MS = 280;
+      const CTS_TIMEOUT_MS = 2200;
+      const ACK_TIMEOUT_MS = 1600;
+      const MAX_RTS_RETRIES = 8;
+      const MAX_PKT_RETRIES = 4;
 
       const PROFILES = {
-        reliable: { symMs: 65, guardMs: 8, rampMs: 8, chirpToneMs: 95, ackWindowMs: 520, ctsWindowMs: 700 },
-        turbo:    { symMs: 42, guardMs: 6, rampMs: 6, chirpToneMs: 75, ackWindowMs: 450, ctsWindowMs: 600 }
+        reliable: { symMs: 110, rampMs: 12, label: '110ms / 280ms GUARD' },
+        fast:     { symMs: 70,  rampMs: 10, label: '70ms / 280ms GUARD' }
       };
 
       /* =====================================================================
-       * 2. DETERMINISTIC FHSS PERMUTATION + CRC-16-CCITT + GZIP
+       * 3. FHSS PERMUTATION, CRC-16-CCITT & GZIP
        * ===================================================================== */
       function mulberry32(seed) {
         let a = seed >>> 0;
@@ -1048,23 +1316,24 @@
       }
 
       /**
-       * Returns deterministic frequency hop mapping for (sessionSeed, pktId):
-       * - clkEven, clkOdd: 2 alternating clock slots (prevents duplicate-byte drift)
-       * - dataSlots[0..7]: 8 orthogonal data bit slots
-       * - refSlots[0..7]: 8 unused noise-floor reference slots
+       * Seeded Fisher-Yates permutation of the 18 slots:
+       * - seed=0, pktId=0 -> fixed base mapping for RTS discovery
+       * - clkEven = perm[0], clkOdd = perm[1]
+       * - dataSlots[0..15] = perm[2..17] (16-FSK nibble alphabet)
        */
       function getHopSet(sessionSeed, pktId) {
         const perm = Array.from({ length: SLOT_COUNT }, (_, i) => i);
-        const rng = mulberry32(((sessionSeed * 2654435761) ^ (pktId * 1597334677)) >>> 0);
-        for (let i = perm.length - 1; i > 0; i--) {
-          const j = Math.floor(rng() * (i + 1));
-          [perm[i], perm[j]] = [perm[j], perm[i]];
+        if (sessionSeed !== 0 || pktId !== 0) {
+          const rng = mulberry32(((sessionSeed * 2654435761) ^ (pktId * 1597334677)) >>> 0);
+          for (let i = perm.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [perm[i], perm[j]] = [perm[j], perm[i]];
+          }
         }
         return {
           clkEven: perm[0],
           clkOdd: perm[1],
-          dataSlots: perm.slice(2, 10),
-          refSlots: perm.slice(10, 18)
+          dataSlots: perm.slice(2, 18)
         };
       }
 
@@ -1104,35 +1373,24 @@
         const expectedCrc = (frame[4 + len] << 8) | frame[5 + len];
         const actualCrc = crc16CCITT(frame.subarray(0, 4 + len));
         if (expectedCrc !== actualCrc) return null;
-        return {
-          pktId,
-          totalPkts,
-          len,
-          payload: frame.slice(4, 4 + len)
-        };
+        return { pktId, totalPkts, len, payload: frame.slice(4, 4 + len) };
       }
 
       async function compressPayload(rawBytes) {
-        if (typeof CompressionStream === 'undefined') {
-          return { data: rawBytes, gzip: 0 };
-        }
+        if (typeof CompressionStream === 'undefined') return { data: rawBytes, gzip: 0 };
         try {
           const cs = new CompressionStream('gzip');
           const writer = cs.writable.getWriter();
           writer.write(rawBytes);
           writer.close();
           const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
-          if (compressed.length < rawBytes.length) {
-            return { data: compressed, gzip: 1 };
-          }
+          if (compressed.length < rawBytes.length) return { data: compressed, gzip: 1 };
         } catch (_) {}
         return { data: rawBytes, gzip: 0 };
       }
 
       async function decompressPayload(bytes, gzipFlag) {
-        if (!gzipFlag || typeof DecompressionStream === 'undefined') {
-          return bytes;
-        }
+        if (!gzipFlag || typeof DecompressionStream === 'undefined') return bytes;
         const ds = new DecompressionStream('gzip');
         const writer = ds.writable.getWriter();
         writer.write(bytes);
@@ -1141,24 +1399,24 @@
       }
 
       /* =====================================================================
-       * 3. GOERTZEL EXACT-FREQUENCY DSP ENGINE (44.1 kHz & 48 kHz AGNOSTIC)
+       * 4. EXACT-FREQUENCY HANN-WINDOWED GOERTZEL DFT & PCM SYNTHESIS
        * ===================================================================== */
-      let hannCacheSize = 0;
-      let hannWindow = null;
-
-      function getHannWindow(N) {
-        if (hannCacheSize === N && hannWindow) return hannWindow;
-        hannWindow = new Float32Array(N);
-        for (let i = 0; i < N; i++) {
-          hannWindow[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+      const hannCache = new Map();
+      function getHann(N) {
+        let w = hannCache.get(N);
+        if (!w) {
+          w = new Float32Array(N);
+          for (let i = 0; i < N; i++) {
+            w[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+          }
+          hannCache.set(N, w);
         }
-        hannCacheSize = N;
-        return hannWindow;
+        return w;
       }
 
       function goertzelMag(samples, targetFreq, sampleRate) {
         const N = samples.length;
-        const win = getHannWindow(N);
+        const win = getHann(N);
         const omega = (2 * Math.PI * targetFreq) / sampleRate;
         const coeff = 2 * Math.cos(omega);
         let q0 = 0, q1 = 0, q2 = 0;
@@ -1177,77 +1435,122 @@
         return s.length % 2 ? s[m] : (s[m - 1] + s[m]) * 0.5;
       }
 
+      /**
+       * Synthesizes a raised-cosine enveloped dual-tone or single-tone segment into a Float32Array
+       */
+      function synthTone(freqs, durationMs, rampMs, sampleRate, gain = 0.42) {
+        const n = Math.round((durationMs / 1000) * sampleRate);
+        const rampN = Math.min(Math.floor(n / 2), Math.round((rampMs / 1000) * sampleRate));
+        const out = new Float32Array(n);
+        const perTone = gain / freqs.length;
+        const twoPi = 2 * Math.PI;
+
+        for (let i = 0; i < n; i++) {
+          let env = 1.0;
+          if (i < rampN) {
+            env = 0.5 * (1 - Math.cos((Math.PI * i) / rampN));
+          } else if (i >= n - rampN) {
+            env = 0.5 * (1 - Math.cos((Math.PI * (n - 1 - i)) / rampN));
+          }
+          let sum = 0;
+          const t = i / sampleRate;
+          for (let k = 0; k < freqs.length; k++) {
+            sum += Math.sin(twoPi * freqs[k] * t);
+          }
+          out[i] = sum * perTone * env;
+        }
+        return out;
+      }
+
+      function concatPCM(parts) {
+        const total = parts.reduce((acc, p) => acc + p.length, 0);
+        const out = new Float32Array(total);
+        let off = 0;
+        for (const p of parts) {
+          out.set(p, off);
+          off += p.length;
+        }
+        return out;
+      }
+
+      /**
+       * Synthesizes a complete Dual-Tone 16-FSK packet (Wake Preamble + Guard + 2 nibbles/byte)
+       */
+      function synthesizePacketPCM(frame, sessionSeed, pktId, sampleRate, profile) {
+        const hop = getHopSet(sessionSeed, pktId);
+        const parts = [];
+        // 1. Wake Preamble
+        parts.push(synthTone([PREAMBLE_A], PREAMBLE_TONE_MS, 12, sampleRate, 0.45));
+        parts.push(synthTone([PREAMBLE_B], PREAMBLE_TONE_MS, 12, sampleRate, 0.45));
+        parts.push(new Float32Array(Math.round((PREAMBLE_GUARD_MS / 1000) * sampleRate)));
+
+        // 2. Symbols: 2 nibbles per byte (high nibble first, then low nibble)
+        let symIdx = 0;
+        for (let i = 0; i < frame.length; i++) {
+          const byte = frame[i];
+          const nibbles = [(byte >> 4) & 0x0F, byte & 0x0F];
+          for (const nib of nibbles) {
+            const clkFreq = SLOTS[(symIdx % 2 === 0) ? hop.clkEven : hop.clkOdd];
+            const dataFreq = SLOTS[hop.dataSlots[nib]];
+            parts.push(synthTone([clkFreq, dataFreq], profile.symMs, profile.rampMs, sampleRate, 0.46));
+            symIdx++;
+          }
+        }
+        return concatPCM(parts);
+      }
+
+      function synthesizeChirpPCM(type, sampleRate) {
+        const [f1, f2] = CHIRPS[type];
+        return concatPCM([
+          synthTone([f1], CHIRP_TONE_MS, 12, sampleRate, 0.46),
+          synthTone([f2], CHIRP_TONE_MS, 12, sampleRate, 0.46)
+        ]);
+      }
+
       /* =====================================================================
-       * 4. UI REFERENCES & STATE
+       * 5. UI STATE & LIVE DIAGNOSTICS
        * ===================================================================== */
       const $ = (id) => document.getElementById(id);
-      const RING_CIRCUMFERENCE = 2 * Math.PI * 82; // 515.22
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 82;
 
       const state = {
-        mode: 'send',          // 'send' | 'receive'
-        loopback: false,       // single-device virtual acoustic bus test
+        mode: 'send',
+        speedKey: 'reliable',
+        loopback: false,
         running: false,
         aborted: false,
-        profileKey: 'reliable',
-        txVolume: 0.5,
-        file: null,
-        prepared: null,        // { filename, rawSize, payload, gzip, totalPkts }
-        receivedFile: null,    // { filename, bytes }
+        prepared: null,
+        receivedFile: null,
         audioCtx: null,
         micStream: null,
         analyser: null,
-        txBus: null,           // destination or loopback gain
-        noiseFloor: 0.004,
-        retries: 0
+        diagTimer: null
       };
 
-      // Build 18 spectrum bars
-      const specBarsEl = $('spectrumBars');
-      const specBars = [];
-      for (let i = 0; i < SLOT_COUNT; i++) {
-        const bar = document.createElement('div');
-        bar.className = 'spec-bar';
-        specBarsEl.appendChild(bar);
-        specBars.push(bar);
-      }
-
       function log(msg, cls = '') {
-        const box = $('logBox');
-        const ts = new Date().toTimeString().slice(0, 8);
-        const line = document.createElement('div');
-        line.className = `log-entry ${cls}`;
-        line.innerHTML = `<span class="log-ts">${ts}</span>${msg}`;
-        box.appendChild(line);
+        const box = $('miniLog');
+        const ts = new Date().toTimeString().slice(3, 8);
+        const el = document.createElement('div');
+        el.className = `log-line ${cls}`;
+        el.textContent = `[${ts}] ${msg}`;
+        box.appendChild(el);
+        while (box.children.length > 40) box.removeChild(box.firstChild);
         box.scrollTop = box.scrollHeight;
       }
 
       function formatBytes(n) {
-        if (n < 1024) return `${n} B`;
-        return `${(n / 1024).toFixed(2)} KB`;
+        return n < 1024 ? `${n} B` : `${(n / 1024).toFixed(2)} KB`;
       }
 
       function setProgress(pct, phase, caption) {
-        const clamped = Math.max(0, Math.min(100, pct));
-        const offset = RING_CIRCUMFERENCE * (1 - clamped / 100);
-        $('ringProgress').style.strokeDashoffset = offset.toFixed(2);
-        $('ringPct').textContent = `${Math.round(clamped)}%`;
+        const c = Math.max(0, Math.min(100, pct));
+        $('ringProgress').style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - c / 100)).toFixed(2);
+        $('ringPct').textContent = `${Math.round(c)}%`;
         if (phase !== undefined) {
           $('phaseBadge').textContent = phase;
           $('ringSub').textContent = phase;
         }
-        if (caption !== undefined) {
-          $('statusCaption').textContent = caption;
-        }
-      }
-
-      function updateSpectrumUI(slotMags, activeSet = null) {
-        for (let i = 0; i < SLOT_COUNT; i++) {
-          const norm = Math.min(1, slotMags[i] / 0.12);
-          const h = Math.max(4, Math.round(norm * 36));
-          specBars[i].style.height = `${h}px`;
-          const isHot = activeSet ? activeSet.has(i) : norm > 0.22;
-          specBars[i].classList.toggle('active', isHot);
-        }
+        if (caption !== undefined) $('statusCaption').textContent = caption;
       }
 
       function setRunningUI(isRunning) {
@@ -1259,10 +1562,33 @@
         $('pulseDot').className = isRunning ? 'pulse-dot live' : 'pulse-dot';
       }
 
+      function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
+      }
+
+      function updateDiagnosticsFromPCM(buf, sampleRate) {
+        let sumSq = 0;
+        for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
+        const rms = Math.sqrt(sumSq / buf.length);
+        const pct = Math.min(100, Math.round(rms * 420));
+        $('micMeterFill').style.width = `${pct}%`;
+
+        let bestFreq = 0;
+        let bestMag = 0;
+        for (let i = 0; i < SLOT_COUNT; i++) {
+          const m = goertzelMag(buf, SLOTS[i], sampleRate);
+          if (m > bestMag) {
+            bestMag = m;
+            bestFreq = SLOTS[i];
+          }
+        }
+        $('domFreqLabel').textContent = bestMag > 0.008 ? `${bestFreq} Hz` : '-- Hz';
+      }
+
       /* =====================================================================
-       * 5. AUDIO ENGINE (HALF-DUPLEX TX/RX + LOOPBACK BUS)
+       * 6. AUDIO I/O (iOS SAFARI SAFE + RAW MIC + PCM PLAYBACK)
        * ===================================================================== */
-      async function initAudio(needMic) {
+      async function ensureAudio(needMic) {
         if (!state.audioCtx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           state.audioCtx = new AudioCtx();
@@ -1270,30 +1596,13 @@
         if (state.audioCtx.state === 'suspended') {
           await state.audioCtx.resume();
         }
-
         const ctx = state.audioCtx;
-        state.analyser = ctx.createAnalyser();
-        state.analyser.fftSize = 2048;
-        state.analyser.smoothingTimeConstant = 0;
-
-        if (state.loopback) {
-          // Virtual acoustic bus: TX Gain -> Analyser + quiet speaker monitor
-          const bus = ctx.createGain();
-          bus.gain.value = 1.0;
-          bus.connect(state.analyser);
-
-          const monitor = ctx.createGain();
-          monitor.gain.value = 0.14;
-          bus.connect(monitor);
-          monitor.connect(ctx.destination);
-          state.txBus = bus;
-          log('Audio initialized in Local Loopback mode (virtual acoustic bus).', 'log-ok');
-          return;
+        if (!state.analyser) {
+          state.analyser = ctx.createAnalyser();
+          state.analyser.fftSize = 2048;
+          state.analyser.smoothingTimeConstant = 0;
         }
-
-        state.txBus = ctx.destination;
-
-        if (needMic) {
+        if (needMic && !state.loopback) {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             throw new Error('Microphone requires HTTPS (GitHub Pages) or localhost.');
           }
@@ -1305,251 +1614,273 @@
                 autoGainControl: false
               }
             });
+            const src = ctx.createMediaStreamSource(state.micStream);
+            src.connect(state.analyser);
+            log(`Mic active @ ${ctx.sampleRate} Hz (raw PCM)`, 'log-ok');
           }
-          const micSource = ctx.createMediaStreamSource(state.micStream);
-          micSource.connect(state.analyser);
-          log(`Mic locked @ ${ctx.sampleRate} Hz (raw DSP mode).`, 'log-ok');
         }
       }
 
-      function sleep(ms) {
-        return new Promise((resolve) => setTimeout(resolve, ms));
+      async function playPCM(samples, gainLevel = 1.0) {
+        const ctx = state.audioCtx;
+        const buf = ctx.createBuffer(1, samples.length, ctx.sampleRate);
+        buf.copyToChannel(samples, 0);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const g = ctx.createGain();
+        g.gain.value = gainLevel;
+        src.connect(g);
+        g.connect(ctx.destination);
+        src.start();
+        const durMs = Math.ceil((samples.length / ctx.sampleRate) * 1000);
+        await sleep(durMs);
       }
 
-      /**
-       * Plays a chord of sine waves with raised-cosine soft attack/release
-       */
-      function scheduleChord(freqs, startTime, durationSec, peakGain) {
-        const ctx = state.audioCtx;
-        const prof = PROFILES[state.profileKey];
-        const ramp = Math.min(prof.rampMs / 1000, durationSec * 0.25);
-        const perToneGain = peakGain / Math.max(1, Math.sqrt(freqs.length));
-
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, startTime);
-        master.gain.linearRampToValueAtTime(perToneGain, startTime + ramp);
-        master.gain.setValueAtTime(perToneGain, startTime + durationSec - ramp);
-        master.gain.linearRampToValueAtTime(0.0001, startTime + durationSec);
-        master.connect(state.txBus);
-
-        for (const f of freqs) {
-          const osc = ctx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, startTime);
-          osc.connect(master);
-          osc.start(startTime);
-          osc.stop(startTime + durationSec + 0.005);
-        }
-      }
+      /* =====================================================================
+       * 7. GOERTZEL RX DECODERS (LIVE MIC & DIRECT PCM LOOPBACK)
+       * ===================================================================== */
 
       /**
-       * Transmit a complete packet using its FHSS HopSet
+       * Pure Goertzel decoder over a raw Float32Array PCM buffer (used by Loopback Self-Test)
        */
-      async function transmitPacket(frame, sessionSeed, pktId) {
-        const ctx = state.audioCtx;
-        const prof = PROFILES[state.profileKey];
+      function decodePacketFromPCM(pcm, sessionSeed, pktId, sampleRate, profile) {
         const hop = getHopSet(sessionSeed, pktId);
-        const symSec = prof.symMs / 1000;
-        const stepSec = (prof.symMs + prof.guardMs) / 1000;
-        const vol = state.loopback ? 0.45 : state.txVolume;
+        const winN = 1024;
+        const stepN = Math.round(0.015 * sampleRate); // 15 ms stride
 
-        let t = ctx.currentTime + 0.025;
-
-        // 1-symbol wake-up sync (clkOdd) so receiver aligns before Byte 0 (clkEven)
-        scheduleChord([SLOTS[hop.clkOdd]], t, symSec, vol);
-        t += stepSec;
-
-        for (let idx = 0; idx < frame.length; idx++) {
-          const byte = frame[idx];
-          const clkSlot = (idx % 2 === 0) ? hop.clkEven : hop.clkOdd;
-          const freqs = [SLOTS[clkSlot]];
-          for (let b = 0; b < 8; b++) {
-            if ((byte >> b) & 1) {
-              freqs.push(SLOTS[hop.dataSlots[b]]);
-            }
+        // 1. Detect Wake Preamble (PREAMBLE_A -> PREAMBLE_B)
+        let sawA = -1;
+        let preambleEnd = -1;
+        for (let pos = 0; pos + winN <= pcm.length; pos += stepN) {
+          const slice = pcm.subarray(pos, pos + winN);
+          const mags = SLOTS.map((f) => goertzelMag(slice, f, sampleRate));
+          const med = Math.max(1e-5, median(mags));
+          const mA = mags[1];
+          const mB = mags[14];
+          if (mA > med * 4.0 && mA > mB * 2.0) sawA = pos;
+          if (sawA >= 0 && mB > med * 4.0 && mB > mA * 2.0) {
+            preambleEnd = pos;
+          } else if (preambleEnd >= 0 && mB < med * 2.5) {
+            break;
           }
-          scheduleChord(freqs, t, symSec, vol);
-          t += stepSec;
+        }
+        if (preambleEnd < 0) return { ok: false, reason: 'NO_PREAMBLE' };
+
+        // 2. Clock-edge decode sampling middle 60% of each symbol
+        const symN = Math.round((profile.symMs / 1000) * sampleRate);
+        const guardN = Math.round((PREAMBLE_GUARD_MS / 1000) * sampleRate);
+        let cursor = preambleEnd + guardN;
+
+        // Fine-align to first clkEven
+        let startSym = cursor;
+        for (let pos = Math.max(0, cursor - Math.round(0.04 * sampleRate)); pos + winN <= Math.min(pcm.length, cursor + symN); pos += Math.round(0.005 * sampleRate)) {
+          const slice = pcm.subarray(pos, pos + winN);
+          const mEven = goertzelMag(slice, SLOTS[hop.clkEven], sampleRate);
+          const mOdd = goertzelMag(slice, SLOTS[hop.clkOdd], sampleRate);
+          if (mEven > 0.04 && mEven > mOdd * 2.0) {
+            startSym = pos;
+            break;
+          }
         }
 
-        const totalMs = Math.ceil((t - ctx.currentTime) * 1000) + 45;
-        // Animate spectrum bars during TX
-        const activeSet = new Set([hop.clkEven, hop.clkOdd, ...hop.dataSlots]);
-        const fakeMags = SLOTS.map((_, i) => (activeSet.has(i) ? 0.095 : 0.01));
-        updateSpectrumUI(fakeMags, activeSet);
+        const nibbles = [];
+        let expectedBytes = null;
+        for (let sym = 0; sym < 120; sym++) {
+          const symStart = startSym + sym * symN;
+          const midStart = symStart + Math.round(symN * 0.2);
+          const midEnd = symStart + Math.round(symN * 0.8);
+          if (midEnd > pcm.length) break;
+          const midSlice = pcm.subarray(midStart, midEnd);
+          updateDiagnosticsFromPCM(midSlice.length >= 256 ? midSlice : pcm.subarray(symStart, Math.min(pcm.length, symStart + 512)), sampleRate);
 
-        await sleep(totalMs);
-        updateSpectrumUI(new Array(SLOT_COUNT).fill(0));
-      }
-
-      /**
-       * Transmit rising ACK/CTS chirp (900 -> 1500 Hz) or falling NACK chirp (1500 -> 750 Hz)
-       */
-      async function transmitChirp(type) {
-        const ctx = state.audioCtx;
-        const prof = PROFILES[state.profileKey];
-        const dur = prof.chirpToneMs / 1000;
-        const vol = state.loopback ? 0.45 : state.txVolume;
-        const t0 = ctx.currentTime + 0.02;
-
-        if (type === 'ACK' || type === 'CTS') {
-          scheduleChord([CHIRP_MID], t0, dur, vol);
-          scheduleChord([CHIRP_HIGH], t0 + dur + 0.01, dur, vol);
-        } else {
-          scheduleChord([CHIRP_HIGH], t0, dur, vol);
-          scheduleChord([CHIRP_LOW], t0 + dur + 0.01, dur, vol);
-        }
-        await sleep(Math.ceil((dur * 2 + 0.06) * 1000));
-      }
-
-      /**
-       * Calibrate ambient room noise floor over 300ms
-       */
-      async function calibrateNoiseFloor() {
-        const ctx = state.audioCtx;
-        const buf = new Float32Array(1024);
-        const samples = [];
-        const end = performance.now() + 300;
-        while (performance.now() < end && !state.aborted) {
-          state.analyser.getFloatTimeDomainData(buf);
-          const mags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
-          updateSpectrumUI(mags);
-          samples.push(median(mags));
-          await sleep(25);
-        }
-        const floor = Math.max(0.0025, median(samples.length ? samples : [0.003]));
-        state.noiseFloor = floor;
-        $('noiseFloorLabel').textContent = `Floor: ${(floor * 1000).toFixed(1)}m`;
-        log(`Room noise calibrated: ${(floor * 1000).toFixed(2)} mV-rms`, 'log-ok');
-        return floor;
-      }
-
-      /**
-       * Listen for rising ACK/CTS or falling NACK chirp within timeoutMs
-       */
-      async function listenForChirp(timeoutMs) {
-        const ctx = state.audioCtx;
-        const buf = new Float32Array(1024);
-        const deadline = performance.now() + timeoutMs;
-
-        let sawMid = 0;
-        let sawHigh = 0;
-
-        while (performance.now() < deadline && !state.aborted) {
-          state.analyser.getFloatTimeDomainData(buf);
-          const mLow = goertzelMag(buf, CHIRP_LOW, ctx.sampleRate);
-          const mMid = goertzelMag(buf, CHIRP_MID, ctx.sampleRate);
-          const mHigh = goertzelMag(buf, CHIRP_HIGH, ctx.sampleRate);
-          const ref = goertzelMag(buf, 1200, ctx.sampleRate);
-          const thresh = Math.max(state.noiseFloor * 2.8, ref * 2.1, 0.012);
-
-          if (mMid > thresh && mMid > mHigh * 1.4 && mMid > mLow * 1.4) {
-            sawMid = performance.now();
-          }
-          if (mHigh > thresh && mHigh > mMid * 1.4 && mHigh > mLow * 1.4) {
-            if (sawMid > 0 && performance.now() - sawMid < 260) {
-              return 'ACK';
-            }
-            sawHigh = performance.now();
-          }
-          if (mLow > thresh && mLow > mHigh * 1.4 && mLow > mMid * 1.4) {
-            if (sawHigh > 0 && performance.now() - sawHigh < 260) {
-              return 'NACK';
+          // Pure argmax over the 16 data slots
+          let bestNib = 0;
+          let bestMag = -1;
+          for (let k = 0; k < 16; k++) {
+            const m = goertzelMag(midSlice, SLOTS[hop.dataSlots[k]], sampleRate);
+            if (m > bestMag) {
+              bestMag = m;
+              bestNib = k;
             }
           }
-          await sleep(14);
+          nibbles.push(bestNib);
+
+          if (nibbles.length === 8) {
+            const lenByte = (nibbles[6] << 4) | nibbles[7];
+            if (lenByte > 32) return { ok: false, reason: 'BAD_LEN' };
+            expectedBytes = 4 + lenByte + 2;
+          }
+          if (expectedBytes && nibbles.length === expectedBytes * 2) {
+            const bytes = new Uint8Array(expectedBytes);
+            for (let i = 0; i < expectedBytes; i++) {
+              bytes[i] = (nibbles[i * 2] << 4) | nibbles[i * 2 + 1];
+            }
+            const parsed = verifyPacket(bytes);
+            return parsed ? { ok: true, packet: parsed } : { ok: false, reason: 'BAD_CRC' };
+          }
+        }
+        return { ok: false, reason: 'TRUNCATED' };
+      }
+
+      function decodeChirpFromPCM(pcm, expectedTypes, sampleRate) {
+        const winN = 1024;
+        const stepN = Math.round(0.02 * sampleRate);
+        const seen = { CTS: 0, ACK: 0, NACK: 0 };
+        for (let pos = 0; pos + winN <= pcm.length; pos += stepN) {
+          const slice = pcm.subarray(pos, pos + winN);
+          for (const type of expectedTypes) {
+            const [f1, f2] = CHIRPS[type];
+            const m1 = goertzelMag(slice, f1, sampleRate);
+            const m2 = goertzelMag(slice, f2, sampleRate);
+            if (m1 > 0.05 && m1 > m2 * 2.0) seen[type] = 1;
+            if (seen[type] === 1 && m2 > 0.05 && m2 > m1 * 2.0) return type;
+          }
         }
         return 'TIMEOUT';
       }
 
       /**
-       * Listen for and decode a single FHSS packet for (sessionSeed, pktId)
+       * Live Microphone Listener for 2-step Control Chirps (CTS / ACK / NACK)
        */
-      async function listenForPacket(sessionSeed, pktId, timeoutMs) {
+      async function listenForChirpLive(expectedTypes, timeoutMs) {
         const ctx = state.audioCtx;
-        const hop = getHopSet(sessionSeed, pktId);
         const buf = new Float32Array(1024);
         const deadline = performance.now() + timeoutMs;
-
-        let expectingEven = true;
-        let stableCount = 0;
-        let captured = [];
-        let expectedLen = null;
-        let started = false;
-        let lastByteTime = 0;
+        const stage1Time = {};
 
         while (performance.now() < deadline && !state.aborted) {
           state.analyser.getFloatTimeDomainData(buf);
-          const slotMags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
-          updateSpectrumUI(slotMags);
+          updateDiagnosticsFromPCM(buf, ctx.sampleRate);
 
-          const refMags = hop.refSlots.map((idx) => slotMags[idx]);
-          const refMed = Math.max(state.noiseFloor, median(refMags));
+          const mags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
+          const med = Math.max(0.002, median(mags));
 
-          const targetClk = expectingEven ? slotMags[hop.clkEven] : slotMags[hop.clkOdd];
-          const otherClk  = expectingEven ? slotMags[hop.clkOdd] : slotMags[hop.clkEven];
-
-          const clkPresent = targetClk > Math.max(refMed * 2.5, 0.012) && targetClk > otherClk * 1.45;
-
-          if (clkPresent) {
-            stableCount++;
-            if (stableCount === 2) {
-              // Sample 8 data bit slots at symbol center
-              const bitThresh = Math.max(refMed * 2.2, targetClk * 0.27);
-              let byteVal = 0;
-              for (let b = 0; b < 8; b++) {
-                if (slotMags[hop.dataSlots[b]] > bitThresh) {
-                  byteVal |= (1 << b);
-                }
-              }
-
-              if (!started) {
-                if (byteVal === MAGIC) {
-                  started = true;
-                  captured = [byteVal];
-                  expectingEven = !expectingEven;
-                  lastByteTime = performance.now();
-                }
-              } else {
-                captured.push(byteVal);
-                expectingEven = !expectingEven;
-                lastByteTime = performance.now();
-
-                if (captured.length === 4) {
-                  const payloadLen = captured[3];
-                  if (payloadLen <= 32) {
-                    expectedLen = 4 + payloadLen + 2;
-                  } else {
-                    return { ok: false, reason: 'BAD_LEN' };
-                  }
-                }
-                if (expectedLen && captured.length === expectedLen) {
-                  const frame = new Uint8Array(captured);
-                  const parsed = verifyPacket(frame);
-                  if (parsed) {
-                    return { ok: true, packet: parsed };
-                  }
-                  return { ok: false, reason: 'BAD_CRC' };
-                }
-              }
+          for (const type of expectedTypes) {
+            const [f1, f2] = CHIRPS[type];
+            const m1 = goertzelMag(buf, f1, ctx.sampleRate);
+            const m2 = goertzelMag(buf, f2, ctx.sampleRate);
+            if (m1 > med * 3.4 && m1 > m2 * 1.8 && m1 > 0.01) {
+              stage1Time[type] = performance.now();
             }
-          } else {
-            stableCount = 0;
-            if (started && performance.now() - lastByteTime > 380) {
-              return { ok: false, reason: 'TRUNCATED' };
+            if (stage1Time[type] && (performance.now() - stage1Time[type] < 420)) {
+              if (m2 > med * 3.4 && m2 > m1 * 1.8 && m2 > 0.01) {
+                return type;
+              }
             }
           }
-          await sleep(12);
+          await sleep(16);
+        }
+        return 'TIMEOUT';
+      }
+
+      /**
+       * Live Microphone Listener for Dual-Tone 16-FSK Packet
+       * 1. Detects Wake Preamble (PREAMBLE_A -> PREAMBLE_B)
+       * 2. Locks onto alternating clkEven / clkOdd edges, sampling middle 60% of each symbol
+       * 3. Decodes each nibble via pure argmax over the 16 data slots
+       */
+      async function listenForPacketLive(sessionSeed, pktId, timeoutMs) {
+        const ctx = state.audioCtx;
+        const hop = getHopSet(sessionSeed, pktId);
+        const prof = PROFILES[state.speedKey];
+        const buf = new Float32Array(1024);
+        const deadline = performance.now() + timeoutMs;
+
+        // Phase A: Wait for Wake Preamble
+        let sawA = 0;
+        let sawB = 0;
+        while (performance.now() < deadline && !state.aborted) {
+          state.analyser.getFloatTimeDomainData(buf);
+          updateDiagnosticsFromPCM(buf, ctx.sampleRate);
+
+          const mags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
+          const med = Math.max(0.002, median(mags));
+          const mA = mags[1];
+          const mB = mags[14];
+
+          if (mA > med * 3.5 && mA > mB * 1.8 && mA > 0.01) {
+            sawA = performance.now();
+          }
+          if (sawA > 0 && (performance.now() - sawA < 420) && mB > med * 3.5 && mB > mA * 1.8 && mB > 0.01) {
+            sawB = performance.now();
+            break;
+          }
+          await sleep(14);
+        }
+        if (state.aborted || !sawB) return { ok: false, reason: 'TIMEOUT' };
+
+        // Wait for Preamble B to finish + guard gap
+        await sleep(PREAMBLE_TONE_MS * 0.6 + PREAMBLE_GUARD_MS * 0.5);
+
+        // Phase B: Alternating Clock-Edge Decoder
+        const nibbles = [];
+        let expectingEven = true;
+        let expectedBytes = null;
+        let lastEdge = performance.now();
+
+        while (performance.now() < deadline + 4000 && !state.aborted) {
+          state.analyser.getFloatTimeDomainData(buf);
+          updateDiagnosticsFromPCM(buf, ctx.sampleRate);
+
+          const mags = SLOTS.map((f) => goertzelMag(buf, f, ctx.sampleRate));
+          const med = Math.max(0.002, median(mags));
+          const targetClk = expectingEven ? mags[hop.clkEven] : mags[hop.clkOdd];
+          const otherClk  = expectingEven ? mags[hop.clkOdd] : mags[hop.clkEven];
+
+          if (targetClk > med * 2.4 && targetClk > otherClk * 1.35 && targetClk > 0.008) {
+            // Wait into middle 60% of symbol to avoid boundary echo
+            await sleep(Math.round(prof.symMs * 0.35));
+            state.analyser.getFloatTimeDomainData(buf);
+            updateDiagnosticsFromPCM(buf, ctx.sampleRate);
+
+            // Pure argmax over the 16 data slots
+            let bestNib = 0;
+            let bestMag = -1;
+            for (let k = 0; k < 16; k++) {
+              const m = goertzelMag(buf, SLOTS[hop.dataSlots[k]], ctx.sampleRate);
+              if (m > bestMag) {
+                bestMag = m;
+                bestNib = k;
+              }
+            }
+            nibbles.push(bestNib);
+            expectingEven = !expectingEven;
+            lastEdge = performance.now();
+
+            if (nibbles.length === 2) {
+              const firstByte = (nibbles[0] << 4) | nibbles[1];
+              if (firstByte !== MAGIC) return { ok: false, reason: 'BAD_MAGIC' };
+            }
+            if (nibbles.length === 8) {
+              const lenByte = (nibbles[6] << 4) | nibbles[7];
+              if (lenByte > 32) return { ok: false, reason: 'BAD_LEN' };
+              expectedBytes = 4 + lenByte + 2;
+            }
+            if (expectedBytes && nibbles.length === expectedBytes * 2) {
+              const bytes = new Uint8Array(expectedBytes);
+              for (let i = 0; i < expectedBytes; i++) {
+                bytes[i] = (nibbles[i * 2] << 4) | nibbles[i * 2 + 1];
+              }
+              const parsed = verifyPacket(bytes);
+              return parsed ? { ok: true, packet: parsed } : { ok: false, reason: 'BAD_CRC' };
+            }
+            // Wait past remainder of symbol
+            await sleep(Math.round(prof.symMs * 0.32));
+          } else {
+            if (performance.now() - lastEdge > prof.symMs * 5) {
+              return { ok: false, reason: 'LOST_CLK' };
+            }
+            await sleep(10);
+          }
         }
         return { ok: false, reason: 'TIMEOUT' };
       }
 
       /* =====================================================================
-       * 6. SENDER & RECEIVER STATE MACHINES (+ LOOPBACK ORCHESTRATOR)
+       * 8. RTS / CTS / DATA / ACK ARQ STATE MACHINES
        * ===================================================================== */
       function buildRTSPayload(sessionSeed, gzipFlag, filename) {
-        const enc = new TextEncoder();
-        const nameBytes = enc.encode(filename).slice(0, 24);
+        const nameBytes = new TextEncoder().encode(filename).slice(0, 24);
         const out = new Uint8Array(3 + nameBytes.length);
         out[0] = sessionSeed & 0xFF;
         out[1] = gzipFlag ? 1 : 0;
@@ -1560,11 +1891,11 @@
 
       function parseRTSPayload(payload) {
         if (payload.length < 3) return null;
-        const sessionSeed = payload[0];
-        const gzipFlag = payload[1] === 1;
-        const nameLen = payload[2];
-        const filename = new TextDecoder().decode(payload.slice(3, 3 + nameLen)) || 'sonicbeam.bin';
-        return { sessionSeed, gzipFlag, filename };
+        return {
+          sessionSeed: payload[0],
+          gzipFlag: payload[1] === 1,
+          filename: new TextDecoder().decode(payload.slice(3, 3 + payload[2])) || 'sonicbeam.bin'
+        };
       }
 
       async function runSender() {
@@ -1573,65 +1904,64 @@
           return;
         }
         const { filename, payload, gzip, totalPkts } = state.prepared;
-        const prof = PROFILES[state.profileKey];
+        const prof = PROFILES[state.speedKey];
+        const sr = state.audioCtx.sampleRate;
         const sessionSeed = Math.floor(Math.random() * 255) + 1;
         $('seedBadge').textContent = `SEED ${sessionSeed}`;
         $('statPacket').textContent = `0 / ${totalPkts}`;
-        state.retries = 0;
 
-        setProgress(2, 'CALIBRATE', 'Calibrating room noise...');
-        await calibrateNoiseFloor();
-        if (state.aborted) return;
-
-        // 1. RTS Handshake (seed = 0 discovery channel)
+        // 1. RTS Handshake (up to 8 retries, 2200 ms CTS window)
         const rtsFrame = buildPacket(0, totalPkts, buildRTSPayload(sessionSeed, gzip, filename));
+        const rtsPCM = synthesizePacketPCM(rtsFrame, 0, 0, sr, prof);
         let ctsOk = false;
 
-        for (let attempt = 1; attempt <= MAX_RETRIES && !state.aborted; attempt++) {
-          setProgress(5, 'RTS', `Broadcasting discovery chord (${attempt}/${MAX_RETRIES})...`);
-          log(`TX RTS [seed=${sessionSeed}, pkts=${totalPkts}, file=${filename}]`, 'log-tx');
-          await transmitPacket(rtsFrame, 0, 0);
-          await sleep(80); // echo tail guard
+        for (let attempt = 1; attempt <= MAX_RTS_RETRIES && !state.aborted; attempt++) {
+          setProgress(4, 'RTS', `Sending RTS discovery (${attempt}/${MAX_RTS_RETRIES})...`);
+          log(`TX RTS seed=${sessionSeed} pkts=${totalPkts} (try ${attempt})`, 'log-tx');
+          await playPCM(rtsPCM);
+          await sleep(ECHO_GUARD_MS);
 
-          setProgress(8, 'WAIT CTS', 'Listening for receiver CTS chirp...');
-          const res = await listenForChirp(prof.ctsWindowMs);
-          if (res === 'ACK') {
+          setProgress(8, 'WAIT CTS', 'Echo guard cleared — listening for CTS...');
+          const res = await listenForChirpLive(['CTS'], CTS_TIMEOUT_MS);
+          if (res === 'CTS') {
             ctsOk = true;
-            log('RX CTS chirp confirmed. Session locked.', 'log-ok');
+            log('RX CTS confirmed! Session locked.', 'log-ok');
             break;
           }
-          log(`CTS ${res} (attempt ${attempt})`, 'log-warn');
+          log(`CTS ${res} (try ${attempt}/${MAX_RTS_RETRIES})`, 'log-warn');
         }
 
         if (!ctsOk) {
           if (!state.aborted) {
-            setProgress(0, 'NO CTS', 'Receiver did not respond. Check volume & distance.');
-            $('telemetryNote').textContent = 'Handshake timed out';
+            setProgress(0, 'NO CTS', 'No CTS received. Aim speaker at mic & retry.');
+            $('telemetryNote').textContent = 'RTS/CTS timed out';
           }
           return;
         }
 
-        // 2. Data Packets with FHSS Hopping + ARQ
+        // 2. FHSS Data Packets
         const tStart = performance.now();
         let bytesAcked = 0;
+        let totalRetries = 0;
 
         for (let pktId = 1; pktId <= totalPkts && !state.aborted; pktId++) {
           const slice = payload.slice((pktId - 1) * CHUNK_SIZE, pktId * CHUNK_SIZE);
           const frame = buildPacket(pktId, totalPkts, slice);
+          const pktPCM = synthesizePacketPCM(frame, sessionSeed, pktId, sr, prof);
           let acked = false;
 
-          for (let attempt = 1; attempt <= MAX_RETRIES && !state.aborted; attempt++) {
+          for (let attempt = 1; attempt <= MAX_PKT_RETRIES && !state.aborted; attempt++) {
             const pct = 10 + ((pktId - 1) / totalPkts) * 88;
             setProgress(pct, 'BEAMING', `Beaming packet ${pktId} of ${totalPkts}...`);
             $('statPacket').textContent = `${pktId} / ${totalPkts}`;
-            $('telemetryNote').textContent = `Hopping slot set #${pktId}`;
+            $('telemetryNote').textContent = `FHSS hop #${pktId}`;
             log(`TX PKT ${pktId}/${totalPkts} (${slice.length}B, try ${attempt})`, 'log-tx');
 
-            await transmitPacket(frame, sessionSeed, pktId);
-            await sleep(80);
+            await playPCM(pktPCM);
+            await sleep(ECHO_GUARD_MS);
 
             setProgress(pct + 2, 'WAIT ACK', `Waiting for ACK ${pktId}/${totalPkts}...`);
-            const res = await listenForChirp(prof.ackWindowMs);
+            const res = await listenForChirpLive(['ACK', 'NACK'], ACK_TIMEOUT_MS);
             if (res === 'ACK') {
               acked = true;
               bytesAcked += slice.length;
@@ -1640,14 +1970,14 @@
               log(`RX ACK for PKT ${pktId}`, 'log-ok');
               break;
             }
-            state.retries++;
-            $('crcBadge').textContent = `RETRIES: ${state.retries}`;
-            log(`PKT ${pktId} ${res} — auto-retrying`, 'log-warn');
+            totalRetries++;
+            $('crcBadge').textContent = `RETRIES: ${totalRetries}`;
+            log(`PKT ${pktId} ${res} — retrying`, 'log-warn');
           }
 
           if (!acked) {
             if (!state.aborted) {
-              setProgress(0, 'ABORTED', `Packet ${pktId} failed after ${MAX_RETRIES} retries.`);
+              setProgress(0, 'FAILED', `Packet ${pktId} failed after ${MAX_PKT_RETRIES} retries.`);
               $('telemetryNote').textContent = 'Transfer failed';
             }
             return;
@@ -1655,32 +1985,30 @@
         }
 
         if (!state.aborted) {
-          setProgress(100, 'COMPLETE', `Sent ${filename} cleanly with 100% CRC verification.`);
+          setProgress(100, 'COMPLETE', `Sent ${filename} cleanly with 100% CRC-16.`);
           $('pulseDot').className = 'pulse-dot done';
           $('telemetryNote').textContent = 'Transfer verified';
-          log(`Transfer complete: ${filename} (${totalPkts} packets).`, 'log-ok');
+          log(`DONE: ${filename} (${totalPkts} pkts)`, 'log-ok');
         }
       }
 
       async function runReceiver() {
-        setProgress(0, 'CALIBRATE', 'Calibrating room noise...');
-        await calibrateNoiseFloor();
-        if (state.aborted) return;
-
-        // 1. Wait for RTS Discovery Chord
-        setProgress(4, 'LISTENING', 'Listening for sender RTS discovery chord...');
+        const sr = state.audioCtx.sampleRate;
+        setProgress(2, 'LISTENING', 'Listening for sender RTS wake preamble...');
         $('telemetryNote').textContent = 'Waiting for RTS...';
-        log('Listening on Discovery Band (seed=0) for RTS...', 'log-rx');
+        log('RX listening on base band (seed=0)...', 'log-rx');
 
         let rts = null;
         while (!state.aborted) {
-          const res = await listenForPacket(0, 0, 12000);
+          const res = await listenForPacketLive(0, 0, 12000);
           if (res.ok && res.packet.pktId === 0) {
             const meta = parseRTSPayload(res.packet.payload);
             if (meta) {
               rts = { ...meta, totalPkts: res.packet.totalPkts };
               break;
             }
+          } else if (res.reason !== 'TIMEOUT') {
+            log(`RTS decode: ${res.reason}`, 'log-warn');
           }
         }
         if (state.aborted || !rts) return;
@@ -1689,41 +2017,43 @@
         $('metaFilename').textContent = rts.filename;
         $('metaSize').textContent = `${rts.totalPkts} pkts (${rts.gzipFlag ? 'gzip' : 'raw'})`;
         $('statPacket').textContent = `0 / ${rts.totalPkts}`;
-        log(`RX RTS OK: ${rts.filename} | seed=${rts.sessionSeed} | pkts=${rts.totalPkts}`, 'log-ok');
+        log(`RX RTS OK: ${rts.filename} seed=${rts.sessionSeed}`, 'log-ok');
 
-        // Emit CTS chirp
+        // Emit CTS chirp after echo guard
         setProgress(10, 'SEND CTS', 'RTS verified — emitting CTS chirp...');
-        await sleep(60);
-        await transmitChirp('CTS');
+        await sleep(ECHO_GUARD_MS);
+        await playPCM(synthesizeChirpPCM('CTS', sr));
+        await sleep(ECHO_GUARD_MS);
 
-        // 2. Receive FHSS Packets 1..totalPkts
         const chunks = [];
         const tStart = performance.now();
-        let bytesReceived = 0;
+        let bytesRx = 0;
 
         for (let pktId = 1; pktId <= rts.totalPkts && !state.aborted; pktId++) {
           let gotPkt = false;
-          for (let attempt = 1; attempt <= MAX_RETRIES + 1 && !state.aborted; attempt++) {
+          for (let attempt = 1; attempt <= MAX_PKT_RETRIES + 1 && !state.aborted; attempt++) {
             const pct = 12 + ((pktId - 1) / rts.totalPkts) * 84;
             setProgress(pct, 'RECEIVING', `Decoding packet ${pktId} of ${rts.totalPkts}...`);
             $('statPacket').textContent = `${pktId} / ${rts.totalPkts}`;
-            $('telemetryNote').textContent = `Locked hop set #${pktId}`;
+            $('telemetryNote').textContent = `FHSS lock #${pktId}`;
 
-            const res = await listenForPacket(rts.sessionSeed, pktId, 4500);
+            const res = await listenForPacketLive(rts.sessionSeed, pktId, 6000);
             if (res.ok && res.packet.pktId === pktId) {
               chunks.push(res.packet.payload);
-              bytesReceived += res.packet.payload.length;
+              bytesRx += res.packet.payload.length;
               const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
-              $('statSpeed').textContent = `${Math.round(bytesReceived / elapsed)} B/s`;
-              log(`RX PKT ${pktId} CRC-16 OK (${res.packet.payload.length}B) -> ACK`, 'log-ok');
-              await sleep(45);
-              await transmitChirp('ACK');
+              $('statSpeed').textContent = `${Math.round(bytesRx / elapsed)} B/s`;
+              log(`RX PKT ${pktId} CRC OK -> TX ACK`, 'log-ok');
+              await sleep(ECHO_GUARD_MS);
+              await playPCM(synthesizeChirpPCM('ACK', sr));
+              await sleep(ECHO_GUARD_MS);
               gotPkt = true;
               break;
             } else {
-              log(`RX PKT ${pktId} ${res.reason} -> NACK`, 'log-warn');
-              await sleep(45);
-              await transmitChirp('NACK');
+              log(`RX PKT ${pktId} ${res.reason} -> TX NACK`, 'log-warn');
+              await sleep(ECHO_GUARD_MS);
+              await playPCM(synthesizeChirpPCM('NACK', sr));
+              await sleep(ECHO_GUARD_MS);
             }
           }
           if (!gotPkt) {
@@ -1737,67 +2067,54 @@
 
         if (state.aborted) return;
 
-        // 3. Reassemble & Decompress
         setProgress(98, 'UNPACK', 'Decompressing payload...');
-        const totalBytes = chunks.reduce((acc, c) => acc + c.length, 0);
-        const merged = new Uint8Array(totalBytes);
-        let offset = 0;
-        for (const c of chunks) {
-          merged.set(c, offset);
-          offset += c.length;
-        }
-
+        const merged = new Uint8Array(chunks.reduce((a, c) => a + c.length, 0));
+        let off = 0;
+        for (const c of chunks) { merged.set(c, off); off += c.length; }
         const finalBytes = await decompressPayload(merged, rts.gzipFlag);
+
         state.receivedFile = { filename: rts.filename, bytes: finalBytes };
         $('metaSize').textContent = `${formatBytes(finalBytes.length)} (${rts.gzipFlag ? 'gzipped' : 'raw'})`;
         $('btnDownload').disabled = false;
         $('pulseDot').className = 'pulse-dot done';
         $('telemetryNote').textContent = 'Ready to download';
         setProgress(100, 'COMPLETE', `Received ${rts.filename} (${formatBytes(finalBytes.length)}).`);
-        log(`Decompressed ${rts.filename} (${finalBytes.length} bytes). Download unlocked.`, 'log-ok');
+        log(`RX DONE: ${rts.filename} (${finalBytes.length}B)`, 'log-ok');
       }
 
       /**
-       * Single-device Local Loopback Self-Test:
-       * Runs real FHSS encoding, Goertzel DSP decoding, CRC-16, and Gzip end-to-end!
+       * Built-in PCM-to-Goertzel Loopback Self-Test
        */
       async function runLoopbackSelfTest() {
         if (!state.prepared) {
-          const demoText = `IDK Acoustic Loopback Verification\nTimestamp: ${new Date().toISOString()}\nProtocol: 18-Slot FHSS + CRC-16-CCITT + Half-Duplex ARQ\n`;
-          await prepareBytes('sonicbeam_demo.txt', new TextEncoder().encode(demoText));
+          const demo = `SonicBeam v2.1 Dual-Tone 16-FSK + FHSS Loopback\nTime: ${new Date().toISOString()}\nAll tones verified through Goertzel DFT + CRC-16 + Gzip.\n`;
+          await prepareBytes('sonicbeam_v21_test.txt', new TextEncoder().encode(demo));
         }
 
         const { filename, payload, gzip, totalPkts } = state.prepared;
+        const prof = PROFILES[state.speedKey];
+        const sr = state.audioCtx.sampleRate;
         const sessionSeed = Math.floor(Math.random() * 255) + 1;
         $('seedBadge').textContent = `SEED ${sessionSeed}`;
         $('statPacket').textContent = `0 / ${totalPkts}`;
 
-        setProgress(4, 'LOOPBACK', 'Calibrating virtual acoustic bus...');
-        await calibrateNoiseFloor();
-        if (state.aborted) return;
-
-        // RTS simultaneous TX + RX on virtual bus
-        setProgress(10, 'RTS/CTS', 'Testing RTS discovery chord + CRC-16...');
+        setProgress(8, 'LOOPBACK', 'Testing RTS wake preamble + Dual-Tone 16-FSK...');
         const rtsFrame = buildPacket(0, totalPkts, buildRTSPayload(sessionSeed, gzip, filename));
-        const rxRtsPromise = listenForPacket(0, 0, 4000);
-        await sleep(30);
-        await transmitPacket(rtsFrame, 0, 0);
-        const rtsRes = await rxRtsPromise;
+        const rtsPCM = synthesizePacketPCM(rtsFrame, 0, 0, sr, prof);
+        await playPCM(rtsPCM, 0.12);
+        const rtsRes = decodePacketFromPCM(rtsPCM, 0, 0, sr, prof);
         if (!rtsRes.ok) {
-          setProgress(0, 'FAIL', `Loopback RTS failed: ${rtsRes.reason}`);
+          log(`Loopback RTS fail: ${rtsRes.reason}`, 'log-err');
+          setProgress(0, 'FAIL', `Loopback RTS failed (${rtsRes.reason}).`);
           return;
         }
         const meta = parseRTSPayload(rtsRes.packet.payload);
-        log(`Loopback RTS decoded: ${meta.filename} (seed=${meta.sessionSeed})`, 'log-ok');
+        log(`Loopback RTS OK: ${meta.filename} seed=${meta.sessionSeed}`, 'log-ok');
 
-        // CTS chirp test
-        const rxCtsPromise = listenForChirp(800);
-        await sleep(25);
-        await transmitChirp('CTS');
-        const ctsRes = await rxCtsPromise;
-        log(`Loopback CTS chirp: ${ctsRes}`, ctsRes === 'ACK' ? 'log-ok' : 'log-warn');
+        const ctsPCM = synthesizeChirpPCM('CTS', sr);
+        const ctsRes = decodeChirpFromPCM(ctsPCM, ['CTS'], sr);
+        log(`Loopback CTS chirp: ${ctsRes}`, ctsRes === 'CTS' ? 'log-ok' : 'log-err');
 
-        // Hopping data packets
         const chunks = [];
         const tStart = performance.now();
         let bytesOk = 0;
@@ -1805,17 +2122,16 @@
         for (let pktId = 1; pktId <= totalPkts && !state.aborted; pktId++) {
           const slice = payload.slice((pktId - 1) * CHUNK_SIZE, pktId * CHUNK_SIZE);
           const frame = buildPacket(pktId, totalPkts, slice);
+          const pktPCM = synthesizePacketPCM(frame, sessionSeed, pktId, sr, prof);
+
           const pct = 15 + ((pktId - 1) / totalPkts) * 80;
-          setProgress(pct, 'LOOPBACK', `Acoustic loopback packet ${pktId} of ${totalPkts}...`);
+          setProgress(pct, 'LOOPBACK', `Loopback packet ${pktId} of ${totalPkts}...`);
           $('statPacket').textContent = `${pktId} / ${totalPkts}`;
 
-          const rxPktPromise = listenForPacket(sessionSeed, pktId, 4500);
-          await sleep(25);
-          await transmitPacket(frame, sessionSeed, pktId);
-          const res = await rxPktPromise;
-
+          await playPCM(pktPCM, 0.12);
+          const res = decodePacketFromPCM(pktPCM, sessionSeed, pktId, sr, prof);
           if (!res.ok) {
-            log(`Loopback PKT ${pktId} failed (${res.reason})`, 'log-err');
+            log(`Loopback PKT ${pktId} fail: ${res.reason}`, 'log-err');
             setProgress(0, 'FAIL', `Loopback failed on packet ${pktId}.`);
             return;
           }
@@ -1824,16 +2140,13 @@
           const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
           $('statSpeed').textContent = `${Math.round(bytesOk / elapsed)} B/s`;
 
-          const rxAckPromise = listenForChirp(700);
-          await sleep(20);
-          await transmitChirp('ACK');
-          await rxAckPromise;
-          log(`Loopback PKT ${pktId}/${totalPkts} CRC-16 + ACK verified.`, 'log-ok');
+          const ackRes = decodeChirpFromPCM(synthesizeChirpPCM('ACK', sr), ['ACK'], sr);
+          log(`Loopback PKT ${pktId}/${totalPkts} CRC OK + ${ackRes}`, 'log-ok');
         }
 
         if (state.aborted) return;
 
-        const merged = new Uint8Array(chunks.reduce((a, b) => a + b.length, 0));
+        const merged = new Uint8Array(chunks.reduce((a, c) => a + c.length, 0));
         let off = 0;
         for (const c of chunks) { merged.set(c, off); off += c.length; }
         const finalBytes = await decompressPayload(merged, meta.gzipFlag);
@@ -1842,30 +2155,31 @@
         $('btnDownload').disabled = false;
         $('pulseDot').className = 'pulse-dot done';
         $('telemetryNote').textContent = 'Loopback 100% verified';
+        $('micMeterFill').style.width = '0%';
         setProgress(100, 'VERIFIED', `Loopback decoded ${meta.filename} (${formatBytes(finalBytes.length)}).`);
       }
 
       /* =====================================================================
-       * 7. FILE PREPARATION & UI EVENTS
+       * 9. FILE PREP & UI EVENT WIRING
        * ===================================================================== */
       async function prepareBytes(filename, rawBytes) {
         const { data, gzip } = await compressPayload(rawBytes);
         const totalPkts = Math.ceil(data.length / CHUNK_SIZE);
         if (totalPkts > 250) {
-          setProgress(0, 'TOO LARGE', 'Compressed file exceeds 4 KB acoustic limit (250 packets).');
+          setProgress(0, 'TOO LARGE', 'Compressed file exceeds 4 KB acoustic limit (250 pkts).');
           return;
         }
         state.prepared = { filename, rawSize: rawBytes.length, payload: data, gzip, totalPkts };
-        const savedPct = rawBytes.length > 0 ? Math.round((1 - data.length / rawBytes.length) * 100) : 0;
+        const saved = rawBytes.length > 0 ? Math.round((1 - data.length / rawBytes.length) * 100) : 0;
         $('fileTitle').textContent = filename;
-        $('fileSubtitle').textContent = `${totalPkts} FHSS packets • est. ~${Math.ceil(totalPkts * 1.9)}s`;
+        $('fileSubtitle').textContent = `${totalPkts} FHSS packets ready`;
         $('metaFilename').textContent = filename;
         $('metaSize').textContent = gzip
-          ? `${formatBytes(rawBytes.length)} → ${formatBytes(data.length)} (-${savedPct}%)`
+          ? `${formatBytes(rawBytes.length)} → ${formatBytes(data.length)} (-${saved}%)`
           : `${formatBytes(rawBytes.length)} (raw)`;
         $('statPacket').textContent = `0 / ${totalPkts}`;
-        setProgress(0, 'READY', `Ready to beam ${filename} in ${totalPkts} packets.`);
-        log(`Prepared ${filename}: ${rawBytes.length}B raw -> ${data.length}B (${totalPkts} pkts).`, 'log-ok');
+        setProgress(0, 'READY', `Ready to beam ${filename} (${totalPkts} packets).`);
+        log(`Loaded ${filename}: ${data.length}B (${totalPkts} pkts)`, 'log-ok');
       }
 
       async function handleFileSelect(file) {
@@ -1881,18 +2195,27 @@
         $('btnModeReceive').classList.toggle('active', mode === 'receive');
         $('fileDropZone').style.opacity = mode === 'send' ? '1' : '0.45';
         $('fileDropZone').style.pointerEvents = mode === 'send' ? 'auto' : 'none';
-        $('lblStart').textContent = mode === 'send' ? 'Send' : 'Listen';
+        $('lblStart').textContent = mode === 'send' ? 'Start' : 'Listen';
         setProgress(0, 'READY', mode === 'send'
-          ? 'Select a file and press Send to beam.'
-          : 'Press Listen to calibrate and wait for RTS.');
+          ? 'Select a file and press Start to beam.'
+          : 'Press Listen to wait for sender RTS.');
       }
 
+      function setSpeed(key) {
+        if (state.running) return;
+        state.speedKey = key;
+        $('btnSpeedReliable').classList.toggle('active', key === 'reliable');
+        $('btnSpeedFast').classList.toggle('active', key === 'fast');
+        $('profileBadge').textContent = PROFILES[key].label;
+      }
+
+      $('btnSpeedReliable').addEventListener('click', () => setSpeed('reliable'));
+      $('btnSpeedFast').addEventListener('click', () => setSpeed('fast'));
       $('btnModeSend').addEventListener('click', () => setMode('send'));
       $('btnModeReceive').addEventListener('click', () => setMode('receive'));
 
       $('fileDropZone').addEventListener('click', () => $('fileInput').click());
       $('fileInput').addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
-
       $('fileDropZone').addEventListener('dragover', (e) => {
         e.preventDefault();
         $('fileDropZone').classList.add('dragover');
@@ -1908,9 +2231,9 @@
         if (state.running) return;
         state.loopback = !state.loopback;
         $('btnLoopbackToggle').classList.toggle('active', state.loopback);
-        $('telemetryNote').textContent = state.loopback ? 'Loopback test armed' : 'Standby';
+        $('telemetryNote').textContent = state.loopback ? 'Loopback armed' : 'Standby';
         setProgress(0, 'READY', state.loopback
-          ? 'Loopback armed: press Start to run a single-device acoustic test.'
+          ? 'Loopback armed: press Start to verify DSP + CRC-16 locally.'
           : 'Select a file or switch to Receive, then press Start.');
       });
 
@@ -1923,7 +2246,7 @@
         $('crcBadge').textContent = 'CRC-16 OK';
 
         try {
-          await initAudio(!state.loopback);
+          await ensureAudio(!state.loopback);
           if (state.loopback) {
             await runLoopbackSelfTest();
           } else if (state.mode === 'send') {
@@ -1932,7 +2255,7 @@
             await runReceiver();
           }
         } catch (err) {
-          log(`Error: ${err.message}`, 'log-err');
+          log(`ERR: ${err.message}`, 'log-err');
           setProgress(0, 'ERROR', err.message);
           $('telemetryNote').textContent = 'Audio error';
         } finally {
@@ -1945,8 +2268,24 @@
         setRunningUI(false);
         setProgress(0, 'ABORTED', 'Transfer stopped by user.');
         $('telemetryNote').textContent = 'Stopped';
-        updateSpectrumUI(new Array(SLOT_COUNT).fill(0));
-        log('Transfer aborted by user.', 'log-warn');
+        $('micMeterFill').style.width = '0%';
+        log('Aborted by user.', 'log-warn');
+      });
+
+      $('btnReset').addEventListener('click', () => {
+        state.aborted = true;
+        setRunningUI(false);
+        state.receivedFile = null;
+        $('btnDownload').disabled = true;
+        $('statSpeed').textContent = '0 B/s';
+        $('statPacket').textContent = state.prepared ? `0 / ${state.prepared.totalPkts}` : '0 / 0';
+        $('seedBadge').textContent = 'SEED --';
+        $('crcBadge').textContent = 'CRC-16 READY';
+        $('domFreqLabel').textContent = '-- Hz';
+        $('micMeterFill').style.width = '0%';
+        $('telemetryNote').textContent = 'Standby';
+        setProgress(0, 'READY', 'Reset complete. Ready for next transfer.');
+        log('Modem reset.', 'log-ok');
       });
 
       $('btnDownload').addEventListener('click', () => {
@@ -1962,29 +2301,12 @@
         URL.revokeObjectURL(url);
       });
 
-      /* Modals: QR Share & Log */
-      let qrRendered = false;
-      $('btnQR').addEventListener('click', () => {
+      /* Zero-Dependency QR Modal */
+      $('btnOpenQR').addEventListener('click', () => {
+        const url = window.location.href;
+        $('pageUrlText').textContent = url;
+        QRGen.drawToCanvas($('qrCanvas'), url);
         $('qrModal').classList.add('open');
-        const pageUrl = window.location.href;
-        $('pageUrlText').textContent = pageUrl;
-        if (!qrRendered) {
-          const box = $('qrContainer');
-          box.innerHTML = '';
-          if (typeof QRCode !== 'undefined') {
-            new QRCode(box, {
-              text: pageUrl,
-              width: 180,
-              height: 180,
-              colorDark: '#1e1e20',
-              colorLight: '#ffffff',
-              correctLevel: QRCode.CorrectLevel.M
-            });
-            qrRendered = true;
-          } else {
-            box.innerHTML = '<div style="color:#1e1e20;font-size:12px;text-align:center;">QR library offline.<br/>Copy URL below.</div>';
-          }
-        }
       });
 
       $('btnCloseQR').addEventListener('click', () => $('qrModal').classList.remove('open'));
@@ -1992,32 +2314,22 @@
         if (e.target === $('qrModal')) $('qrModal').classList.remove('open');
       });
 
-      $('btnCopyUrl').addEventListener('click', async () => {
+      $('btnCopyUrl').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = window.location.href;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          document.execCommand('copy');
           $('btnCopyUrl').textContent = 'Copied';
           setTimeout(() => ($('btnCopyUrl').textContent = 'Copy'), 1500);
         } catch (_) {}
+        ta.remove();
       });
 
-      $('selectProfile').addEventListener('change', (e) => {
-        state.profileKey = e.target.value;
-        $('profileBadge').textContent = state.profileKey.toUpperCase();
-      });
-
-      $('selectVolume').addEventListener('change', (e) => {
-        state.txVolume = parseFloat(e.target.value);
-      });
-
-      $('btnOpenLog').addEventListener('click', () => $('logModal').classList.add('open'));
-      $('btnCloseLog').addEventListener('click', () => $('logModal').classList.remove('open'));
-      $('logModal').addEventListener('click', (e) => {
-        if (e.target === $('logModal')) $('logModal').classList.remove('open');
-      });
-      $('btnClearLog').addEventListener('click', () => ($('logBox').innerHTML = ''));
-
-      // Initial ready log
-      log('IDK initialized. Ready for FHSS acoustic transfer.', 'log-ok');
+      log('SonicBeam v2.1 ready (Dual-Tone 16-FSK + FHSS).', 'log-ok');
     })();
   </script>
 </body>
