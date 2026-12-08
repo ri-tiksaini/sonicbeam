@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SonicBeam v4 — Wideband 5-Band + Hamming(8,4) Acoustic Modem</title>
+  <title>SonicBeam v5 — Open-Air Acoustic Modem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -49,7 +49,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 940px;
+      max-width: 960px;
       padding: 20px 16px 32px;
       display: flex;
       flex-direction: column;
@@ -118,8 +118,77 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .turn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .turn-pill.tx {
+      border-color: rgba(255, 144, 88, 0.55);
+      color: #ff9058;
+      background: rgba(255, 144, 88, 0.09);
+    }
+    .turn-pill.tx .turn-dot {
+      background: #ff9058;
+      box-shadow: 0 0 10px rgba(255, 144, 88, 0.85);
+      animation: pulse 1.1s infinite;
+    }
+
+    .turn-pill.rx {
+      border-color: rgba(138, 66, 246, 0.55);
+      color: #c084fc;
+      background: rgba(138, 66, 246, 0.1);
+    }
+    .turn-pill.rx .turn-dot {
+      background: #c084fc;
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.85);
+      animation: pulse 1.3s infinite;
+    }
+
+    .turn-pill.wait {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .turn-pill.wait .turn-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+    }
+
+    .turn-pill.done {
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.08);
+    }
+    .turn-pill.done .turn-dot {
+      background: #4ade80;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.32); opacity: 0.65; }
     }
 
     .chip-btn {
@@ -146,23 +215,6 @@
 
     .chip-btn:active {
       transform: scale(0.97);
-    }
-
-    .chip-btn.active {
-      color: var(--text-primary);
-      border-color: rgba(239, 62, 134, 0.55);
-    }
-
-    .chip-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-muted);
-    }
-
-    .chip-btn.active .chip-dot {
-      background: var(--grad-accent);
-      box-shadow: 0 0 8px rgba(239, 62, 134, 0.75);
     }
 
     /* 4-Card Responsive Grid */
@@ -492,74 +544,6 @@
       margin-bottom: 0;
     }
 
-    .turn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg-inset);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-    }
-
-    .turn-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--text-muted);
-    }
-
-    .turn-pill.tx {
-      border-color: rgba(255, 144, 88, 0.55);
-      color: #ff9058;
-      background: rgba(255, 144, 88, 0.09);
-    }
-    .turn-pill.tx .turn-dot {
-      background: #ff9058;
-      box-shadow: 0 0 10px rgba(255, 144, 88, 0.85);
-      animation: pulse 1.1s infinite;
-    }
-
-    .turn-pill.rx {
-      border-color: rgba(138, 66, 246, 0.55);
-      color: #c084fc;
-      background: rgba(138, 66, 246, 0.1);
-    }
-    .turn-pill.rx .turn-dot {
-      background: #c084fc;
-      box-shadow: 0 0 10px rgba(192, 132, 252, 0.85);
-      animation: pulse 1.3s infinite;
-    }
-
-    .turn-pill.wait {
-      border-color: rgba(251, 191, 36, 0.5);
-      color: #fbbf24;
-      background: rgba(251, 191, 36, 0.08);
-    }
-    .turn-pill.wait .turn-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
-    }
-
-    .turn-pill.done {
-      border-color: rgba(74, 222, 128, 0.45);
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.08);
-    }
-    .turn-pill.done .turn-dot {
-      background: #4ade80;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.32); opacity: 0.65; }
-    }
-
     .ring-stage {
       position: relative;
       width: 172px;
@@ -625,6 +609,12 @@
       line-height: 1.4;
     }
 
+    .pkt-counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
     .received-output {
       width: 100%;
       display: none;
@@ -675,7 +665,7 @@
       transform: scale(0.98);
     }
 
-    /* Card 3: Transport & 5-Band Wide-Range Visualizer */
+    /* Card 3: Tactile Transport & Signal */
     .transport-card {
       gap: 12px;
       justify-content: space-between;
@@ -690,7 +680,7 @@
 
     .hw-btn {
       flex: 1;
-      height: 68px;
+      height: 64px;
       border-radius: var(--radius-btn);
       border: 1px solid var(--border-subtle);
       background: #2b2b2f;
@@ -740,7 +730,7 @@
       color: rgba(255, 255, 255, 0.95);
     }
 
-    /* 5-Band Wide-Range Energy Visualizer */
+    /* 5-Bar Tone Visualizer */
     .band-viz-box {
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
@@ -755,7 +745,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 10px;
-      height: 76px;
+      height: 70px;
       align-items: end;
     }
 
@@ -829,13 +819,7 @@
       transition: width 0.07s linear;
     }
 
-    /* Card 4: Telemetry & Protocol Log */
-    .telemetry-card {
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .telemetry-grid {
+    .mini-stats-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -845,18 +829,20 @@
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
       border-radius: 13px;
-      padding: 10px 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .stat-label {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 3px;
     }
 
     .stat-value {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -865,23 +851,28 @@
       color: #4ade80;
     }
 
+    /* Card 4: Live Protocol Diagnostics */
+    .diag-card {
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .mini-log {
       background: #1a1a1d;
       border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 8px 10px;
-      height: 92px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      height: 224px;
       overflow-y: auto;
       font-family: var(--font-mono);
       font-size: 10.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--text-secondary);
     }
 
     .log-line {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .log-ok { color: #4ade80; }
@@ -1006,6 +997,9 @@
         width: 160px;
         height: 160px;
       }
+      .mini-log {
+        height: 170px;
+      }
     }
   </style>
 </head>
@@ -1020,15 +1014,24 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">SonicBeam <span class="ver-pill">v4</span></div>
-          <div class="brand-sub">Sub-Octave 5-Band Wideband • Hamming(8,4) FEC • LBT Resumable</div>
+          <div class="brand-title">SonicBeam <span class="ver-pill">v5</span></div>
+          <div class="brand-sub">Sub-Octave 4-FSK • Auto-Equalized Staircase • Hamming(8,4)</div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="chip-btn" id="btnLoopbackToggle" type="button" title="Route generated TX PCM directly into RX Goertzel + Hamming(8,4) decoder">
-          <span class="chip-dot"></span>
-          <span>Loopback</span>
+        <div class="turn-pill" id="turnPill">
+          <span class="turn-dot"></span>
+          <span id="turnLabel">IDLE</span>
+        </div>
+        <button class="chip-btn" id="btnOpenQR" type="button" aria-label="Pair via QR Code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3z" /><path d="M20 14v3" /><path d="M14 20h6" />
+          </svg>
+          <span>Pair / QR</span>
         </button>
       </div>
     </header>
@@ -1054,14 +1057,14 @@
             <button class="sub-btn" id="btnPayloadFile" type="button">File</button>
           </div>
           <div class="speed-pill" role="group" aria-label="Speed Profile">
-            <button class="speed-opt active" id="btnSpeedReliable" type="button">Reliable</button>
-            <button class="speed-opt" id="btnSpeedFast" type="button">Fast</button>
+            <button class="speed-opt active" id="btnSpeedReliable" type="button">Reliable (90ms)</button>
+            <button class="speed-opt" id="btnSpeedFast" type="button">Fast (70ms)</button>
           </div>
         </div>
 
         <!-- Text Message Composer -->
         <div class="text-composer visible" id="textComposer">
-          <textarea class="msg-textarea" id="textInput" placeholder="Type a short message, link, or key to beam over wideband sound..."></textarea>
+          <textarea class="msg-textarea" id="textInput" placeholder="Type a short message, link, or key to beam over open-air sound..."></textarea>
         </div>
 
         <!-- File Picker -->
@@ -1075,7 +1078,7 @@
             </div>
             <div style="min-width: 0;">
               <div class="file-drop-title" id="fileTitle">Drop or tap to select a file</div>
-              <div class="file-drop-sub" id="fileSubtitle">Hamming(8,4) FEC + gzip auto-applied</div>
+              <div class="file-drop-sub" id="fileSubtitle">Up to 15 KB • Hamming(8,4) + gzip</div>
             </div>
           </div>
           <span class="file-browse-tag">Browse</span>
@@ -1092,8 +1095,8 @@
             <span class="meta-val" id="metaSize">—</span>
           </div>
           <div class="meta-row">
-            <span class="meta-key">Sub-Octave Band</span>
-            <span class="meta-val">1220–2340 Hz (5-Band 4-FSK)</span>
+            <span class="meta-key">Sub-Octave 4-FSK</span>
+            <span class="meta-val">1200–1950 Hz (2150 Hz Pilot)</span>
           </div>
         </div>
 
@@ -1107,12 +1110,7 @@
       <section class="card ring-card">
         <div class="card-label">
           <span>Transfer Progress</span>
-          <span class="mono-badge" id="transferIdBadge">#----</span>
-        </div>
-
-        <div class="turn-pill" id="turnPill">
-          <span class="turn-dot"></span>
-          <span id="turnLabel">IDLE</span>
+          <span class="mono-badge" id="transferIdBadge">#--</span>
         </div>
 
         <div class="ring-stage">
@@ -1136,6 +1134,7 @@
         <div class="status-caption" id="statusCaption">
           Type a message or pick a file, then press Start.
         </div>
+        <div class="pkt-counter" id="pktCounter">Packet 0 / 0</div>
 
         <!-- Completed Received Output (Text or File) -->
         <div class="received-output" id="receivedOutputBox">
@@ -1150,11 +1149,11 @@
         </div>
       </section>
 
-      <!-- Card 3: Transport & 5-Band Wide-Range Visualizer -->
+      <!-- Card 3: Tactile Transport & Signal -->
       <section class="card transport-card">
         <div class="card-label">
-          <span>Transport &amp; 5-Band Range Meter</span>
-          <span class="mono-badge" id="profileBadge">75ms • 12B</span>
+          <span>Transport &amp; Signal</span>
+          <span class="mono-badge" id="profileBadge">90ms • 16B</span>
         </div>
 
         <div class="transport-row">
@@ -1171,40 +1170,30 @@
             </svg>
             <span>Stop</span>
           </button>
-
-          <button class="hw-btn" id="btnOpenQR" type="button" aria-label="Pair via QR Code">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="M14 14h3v3h-3z" /><path d="M20 14v3" /><path d="M14 20h6" />
-            </svg>
-            <span>Pair / QR</span>
-          </button>
         </div>
 
-        <!-- Live 5-Band Wide-Range Energy Visualizer -->
+        <!-- Live 5-Bar Tone Visualizer -->
         <div class="band-viz-box">
-          <div class="band-bars" id="bandBars">
+          <div class="band-bars">
             <div class="band-col" id="bandCol0">
               <div class="band-track"><div class="band-fill" id="bandFill0"></div></div>
-              <span class="band-lbl">1.26k</span>
+              <span class="band-lbl">1.20k</span>
             </div>
             <div class="band-col" id="bandCol1">
               <div class="band-track"><div class="band-fill" id="bandFill1"></div></div>
-              <span class="band-lbl">1.52k</span>
+              <span class="band-lbl">1.45k</span>
             </div>
             <div class="band-col" id="bandCol2">
               <div class="band-track"><div class="band-fill" id="bandFill2"></div></div>
-              <span class="band-lbl">1.78k</span>
+              <span class="band-lbl">1.70k</span>
             </div>
             <div class="band-col" id="bandCol3">
               <div class="band-track"><div class="band-fill" id="bandFill3"></div></div>
-              <span class="band-lbl">2.04k</span>
+              <span class="band-lbl">1.95k</span>
             </div>
             <div class="band-col" id="bandCol4">
               <div class="band-track"><div class="band-fill" id="bandFill4"></div></div>
-              <span class="band-lbl">2.30k</span>
+              <span class="band-lbl">2.15k</span>
             </div>
           </div>
 
@@ -1213,34 +1202,25 @@
             <div class="meter-track"><div class="meter-fill" id="micMeterFill"></div></div>
           </div>
         </div>
+
+        <div class="mini-stats-row">
+          <div class="stat-box">
+            <span class="stat-label">FEC Healed</span>
+            <span class="stat-value healed" id="statFec">0 bits</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Speed</span>
+            <span class="stat-value" id="statSpeed">0 B/s</span>
+          </div>
+        </div>
       </section>
 
-      <!-- Card 4: Telemetry & Protocol Log -->
-      <section class="card telemetry-card">
+      <!-- Card 4: Live Protocol Diagnostics -->
+      <section class="card diag-card">
         <div class="card-label">
-          <span>Telemetry &amp; Protocol Log</span>
-          <span class="mono-badge" id="fecStatusBadge">HAMMING(8,4)</span>
+          <span>Live Protocol Diagnostics</span>
+          <span class="mono-badge" id="audioStateBadge">AUDIO IDLE</span>
         </div>
-
-        <div class="telemetry-grid">
-          <div class="stat-box">
-            <div class="stat-label">Packets</div>
-            <div class="stat-value" id="statPacket">0 / 0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Speed</div>
-            <div class="stat-value" id="statSpeed">0 B/s</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">FEC Healed</div>
-            <div class="stat-value healed" id="statFec">0 bits</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Active Band</div>
-            <div class="stat-value" id="statBand">--</div>
-          </div>
-        </div>
-
         <div class="mini-log" id="miniLog" aria-live="polite"></div>
       </section>
     </main>
@@ -1498,97 +1478,85 @@
       })();
 
       /* =====================================================================
-       * 2. SUB-OCTAVE 5-BAND WIDEBAND CONSTANTS & PROTOCOL DEFINITIONS
+       * 2. SUB-OCTAVE 4-FSK CONSTANTS & GRAY-CODE MAPPING
        * ===================================================================== */
-      // Strictly sub-octave: 1260 * 2 = 2520 Hz > 2340 Hz (Zero 2nd-harmonic overlap)
-      const BAND_CENTERS = [1260, 1520, 1780, 2040, 2300];
-      const BAND_LABELS  = ['1.26k', '1.52k', '1.78k', '2.04k', '2.30k'];
-      const BAND_OFFSETS = [-40, -20, 0, 20, 40]; // 5-point Goertzel range integration
-      const NOISE_PROBES = [900, 2700];           // Out-of-band ambient noise floor probes
+      const FREQ_DATA  = [1200, 1450, 1700, 1950]; // F0, F1, F2, F3
+      const FREQ_PILOT = 2150;                     // FP
+      const FREQ_NOISE = 920;                      // FN
+      const ALL_FREQS  = [1200, 1450, 1700, 1950, 2150, 920];
 
-      const WAKE_BAND = 4;
-      const WAKE_MS   = 200;
-      const PREAMBLE_BANDS = [0, 3, 1, 2]; // 1260 -> 2040 -> 1520 -> 1780 Hz
-      const RAMP_MS   = 6;                 // Raised-cosine envelope ramp
+      // Gray coding: F0=00(0), F1=01(1), F2=11(3), F3=10(2)
+      const BITS_TO_TONE = [0, 1, 3, 2]; // index = 2-bit value (0..3) -> tone index (0..3)
+      const TONE_TO_BITS = [0, 1, 3, 2]; // index = tone index (0..3) -> 2-bit value (0..3)
 
-      // Frame Types
-      const TYPE_SYNC_REQ = 0x01;
-      const TYPE_SYNC_RES = 0x02;
-      const TYPE_DATA     = 0x03;
-      const TYPE_ACK      = 0x04;
+      const PILOT_MS     = 280;
+      const SILENCE_MS   = 60;
+      const RAMP_SEC     = 0.007;
+      const TX_AMPLITUDE = 0.72;
+      const ECHO_GUARD_S = 0.38;
+      const TURN_WAIT_MS = 420;
+      const LBT_CHECK_MS = 220;
+      const LBT_MAX_MS   = 1500;
+      const ACK_WAIT_MS  = 5500;
 
-      // Turn-Taking & Timing
-      const LBT_QUIET_MS    = 220;
-      const LBT_MAX_WAIT_MS = 2200;
-      const ECHO_GUARD_MS   = 320;
-      const SYNC_WIN_MS     = 2800;
-      const ACK_WIN_MS      = 2200;
+      const TYPE_HELLO = 1;
+      const TYPE_ACK   = 2;
+      const TYPE_DATA  = 3;
 
-      const PROFILES = {
-        reliable: { symMs: 75, chunkBytes: 12, label: '75ms • 12B' },
-        fast:     { symMs: 50, chunkBytes: 18, label: '50ms • 18B' }
-      };
-
-      const STORAGE_PREFIX = 'sonicbeam_v4_rx_';
+      const MAX_FILE_BYTES = 15360; // 15 KB
+      const STORAGE_PREFIX = 'sonicbeam_v5_rx_';
 
       /* =====================================================================
-       * 3. EXTENDED HAMMING(8,4) SECDED FEC + CRC-16-CCITT
+       * 3. HAMMING(8,4) SECDED TABLES & CRC-8 / CRC-16-CCITT
        * ===================================================================== */
-      /**
-       * Encodes a 4-bit nibble (0..15) into an 8-bit Extended Hamming(8,4) codeword:
-       * bit7=p0 (overall), bit6=p1, bit5=p2, bit4=d1, bit3=p3, bit2=d2, bit1=d3, bit0=d4
-       */
-      function hammingEncodeNibble(nib) {
-        const d1 = (nib >> 3) & 1;
+      // Bit layout: [p1, p2, d3, p3, d2, d1, d0, p4] (MSB to LSB)
+      const HAMMING_ENCODE = new Uint8Array(16);
+      for (let nib = 0; nib < 16; nib++) {
+        const d3 = (nib >> 3) & 1;
         const d2 = (nib >> 2) & 1;
-        const d3 = (nib >> 1) & 1;
-        const d4 = nib & 1;
-        const p1 = d1 ^ d2 ^ d4;
-        const p2 = d1 ^ d3 ^ d4;
-        const p3 = d2 ^ d3 ^ d4;
-        const p0 = p1 ^ p2 ^ d1 ^ p3 ^ d2 ^ d3 ^ d4;
-        return (p0 << 7) | (p1 << 6) | (p2 << 5) | (d1 << 4) | (p3 << 3) | (d2 << 2) | (d3 << 1) | d4;
+        const d1 = (nib >> 1) & 1;
+        const d0 = nib & 1;
+        const p1 = d3 ^ d2 ^ d0;
+        const p2 = d3 ^ d1 ^ d0;
+        const p3 = d2 ^ d1 ^ d0;
+        const p4 = p1 ^ p2 ^ d3 ^ p3 ^ d2 ^ d1 ^ d0;
+        HAMMING_ENCODE[nib] = (p1 << 7) | (p2 << 6) | (d3 << 5) | (p3 << 4) | (d2 << 3) | (d1 << 2) | (d0 << 1) | p4;
       }
 
-      /**
-       * Decodes an 8-bit Hamming(8,4) codeword.
-       * Automatically heals any 1-bit error; flags 2-bit errors.
-       */
-      function hammingDecodeByte(cw) {
-        const p0 = (cw >> 7) & 1;
-        let p1 = (cw >> 6) & 1;
-        let p2 = (cw >> 5) & 1;
-        let d1 = (cw >> 4) & 1;
-        let p3 = (cw >> 3) & 1;
-        let d2 = (cw >> 2) & 1;
-        let d3 = (cw >> 1) & 1;
-        let d4 = cw & 1;
-
-        const s1 = p1 ^ d1 ^ d2 ^ d4;
-        const s2 = p2 ^ d1 ^ d3 ^ d4;
-        const s3 = p3 ^ d2 ^ d3 ^ d4;
-        const syndrome = (s3 << 2) | (s2 << 1) | s1;
-        const overall = p0 ^ p1 ^ p2 ^ d1 ^ p3 ^ d2 ^ d3 ^ d4;
-
-        let healed = 0;
-        let doubleErr = false;
-
-        if (syndrome !== 0 && overall === 1) {
-          // Single-bit error in positions 1..7 (1=p1, 2=p2, 3=d1, 4=p3, 5=d2, 6=d3, 7=d4)
-          if (syndrome === 3) d1 ^= 1;
-          else if (syndrome === 5) d2 ^= 1;
-          else if (syndrome === 6) d3 ^= 1;
-          else if (syndrome === 7) d4 ^= 1;
-          healed = 1;
-        } else if (syndrome === 0 && overall === 1) {
-          // Single-bit error in overall parity bit p0
-          healed = 1;
-        } else if (syndrome !== 0 && overall === 0) {
-          doubleErr = true;
+      // 256-entry min-distance decode table: { nib, err (0=clean, 1=healed, 2=double) }
+      const HAMMING_DECODE = new Array(256);
+      for (let cw = 0; cw < 256; cw++) {
+        let bestNib = 0;
+        let minDist = 9;
+        let ties = 0;
+        for (let nib = 0; nib < 16; nib++) {
+          let diff = cw ^ HAMMING_ENCODE[nib];
+          let dist = 0;
+          while (diff) { dist += diff & 1; diff >>= 1; }
+          if (dist < minDist) {
+            minDist = dist;
+            bestNib = nib;
+            ties = 1;
+          } else if (dist === minDist) {
+            ties++;
+          }
         }
+        HAMMING_DECODE[cw] = {
+          nib: bestNib,
+          err: minDist === 0 ? 0 : (minDist === 1 && ties === 1 ? 1 : 2)
+        };
+      }
 
-        const nibble = (d1 << 3) | (d2 << 2) | (d3 << 1) | d4;
-        return { nibble, healed, doubleErr };
+      function crc8(bytes) {
+        let crc = 0x00;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i];
+          for (let b = 0; b < 8; b++) {
+            crc = (crc & 0x80) ? ((crc << 1) ^ 0x07) : (crc << 1);
+            crc &= 0xFF;
+          }
+        }
+        return crc;
       }
 
       function crc16CCITT(bytes) {
@@ -1609,101 +1577,72 @@
         buf[0] = isText ? 1 : 0;
         buf.set(nameBytes, 1);
         buf.set(rawBytes, 1 + nameBytes.length);
-        const id = crc16CCITT(buf);
-        return id === 0 ? 0x1337 : id;
+        const id = crc8(buf);
+        return id === 0 ? 1 : id;
       }
 
-      function appendCRC(body) {
+      /* =====================================================================
+       * 4. FRAME BUILDERS & PARSERS
+       * ===================================================================== */
+      function buildHelloFrame(tid, totalPkts, fastMode) {
+        const b0 = (TYPE_HELLO << 4) | (fastMode ? 1 : 0);
+        const b1 = tid & 0xFF;
+        const b2 = totalPkts & 0xFF;
+        const b3 = crc8([b0, b1, b2]);
+        return new Uint8Array([b0, b1, b2, b3]);
+      }
+
+      function buildAckFrame(tid, nextNeededPkt, completeFlag) {
+        const b0 = (TYPE_ACK << 4) | (completeFlag ? 1 : 0);
+        const b1 = tid & 0xFF;
+        const b2 = nextNeededPkt & 0xFF;
+        const b3 = crc8([b0, b1, b2]);
+        return new Uint8Array([b0, b1, b2, b3]);
+      }
+
+      function buildDataFrame(tid, pktId, chunk) {
+        const len = chunk.length; // 1..16
+        const body = new Uint8Array(3 + len);
+        body[0] = (TYPE_DATA << 4) | ((len - 1) & 0x0F);
+        body[1] = tid & 0xFF;
+        body[2] = pktId & 0xFF;
+        body.set(chunk, 3);
+        const crc = crc16CCITT(body);
         const out = new Uint8Array(body.length + 2);
         out.set(body);
-        const crc = crc16CCITT(body);
         out[body.length] = (crc >> 8) & 0xFF;
         out[body.length + 1] = crc & 0xFF;
         return out;
       }
 
-      function buildSyncReq(tid, totalPkts, isText, isGzip, filename) {
-        const meta = new TextEncoder().encode(filename).slice(0, 20);
-        const body = new Uint8Array(6 + meta.length);
-        body[0] = TYPE_SYNC_REQ;
-        body[1] = (tid >> 8) & 0xFF;
-        body[2] = tid & 0xFF;
-        body[3] = totalPkts & 0xFF;
-        body[4] = (isText ? 1 : 0) | (isGzip ? 2 : 0);
-        body[5] = meta.length;
-        body.set(meta, 6);
-        return appendCRC(body);
-      }
-
-      function buildSyncRes(tid, nextNeededPkt) {
-        return appendCRC(new Uint8Array([TYPE_SYNC_RES, (tid >> 8) & 0xFF, tid & 0xFF, nextNeededPkt & 0xFF]));
-      }
-
-      function buildDataPkt(tid, pktId, chunk) {
-        const body = new Uint8Array(5 + chunk.length);
-        body[0] = TYPE_DATA;
-        body[1] = (tid >> 8) & 0xFF;
-        body[2] = tid & 0xFF;
-        body[3] = pktId & 0xFF;
-        body[4] = chunk.length & 0xFF;
-        body.set(chunk, 5);
-        return appendCRC(body);
-      }
-
-      function buildAck(tid, nextNeededPkt) {
-        return appendCRC(new Uint8Array([TYPE_ACK, (tid >> 8) & 0xFF, tid & 0xFF, nextNeededPkt & 0xFF]));
-      }
-
-      function expectedFrameByteLen(bytes) {
-        if (bytes.length < 1) return null;
-        const type = bytes[0];
-        if (type === TYPE_SYNC_RES || type === TYPE_ACK) return 6; // 4 body + 2 CRC
-        if (type === TYPE_SYNC_REQ) {
-          if (bytes.length < 6) return null;
-          const mLen = bytes[5];
-          if (mLen > 20) return -1;
-          return 6 + mLen + 2;
+      function parseFrame(bytes) {
+        if (!bytes || bytes.length < 4) return null;
+        const type = (bytes[0] >> 4) & 0x0F;
+        const flagsOrLen = bytes[0] & 0x0F;
+        if (type === TYPE_HELLO && bytes.length === 4) {
+          if (crc8(bytes.subarray(0, 3)) !== bytes[3]) return null;
+          return { type, fastMode: (flagsOrLen & 1) !== 0, tid: bytes[1], totalPkts: bytes[2] };
         }
-        if (type === TYPE_DATA) {
-          if (bytes.length < 5) return null;
-          const pLen = bytes[4];
-          if (pLen < 1 || pLen > 18) return -1;
-          return 5 + pLen + 2;
+        if (type === TYPE_ACK && bytes.length === 4) {
+          if (crc8(bytes.subarray(0, 3)) !== bytes[3]) return null;
+          return { type, complete: (flagsOrLen & 1) !== 0, tid: bytes[1], nextNeededPkt: bytes[2] };
         }
-        return -1;
-      }
-
-      function parseVerifiedFrame(frame) {
-        if (!frame || frame.length < 6) return null;
-        const body = frame.subarray(0, frame.length - 2);
-        const rxCrc = (frame[frame.length - 2] << 8) | frame[frame.length - 1];
-        if (crc16CCITT(body) !== rxCrc) return null;
-
-        const type = frame[0];
-        const tid = (frame[1] << 8) | frame[2];
-        if (type === TYPE_SYNC_REQ) {
-          const totalPkts = frame[3];
-          const flags = frame[4];
-          const mLen = frame[5];
-          const filename = new TextDecoder().decode(frame.slice(6, 6 + mLen)) || 'msg.txt';
-          return { type, tid, totalPkts, isText: (flags & 1) !== 0, isGzip: (flags & 2) !== 0, filename };
-        }
-        if (type === TYPE_SYNC_RES || type === TYPE_ACK) {
-          return { type, tid, nextNeededPkt: frame[3] };
-        }
-        if (type === TYPE_DATA) {
-          const pktId = frame[3];
-          const len = frame[4];
-          return { type, tid, pktId, data: frame.slice(5, 5 + len) };
+        if (type === TYPE_DATA && bytes.length >= 6) {
+          const rawLen = flagsOrLen + 1;
+          if (bytes.length !== 3 + rawLen + 2) return null;
+          const body = bytes.subarray(0, 3 + rawLen);
+          const rxCrc = (bytes[3 + rawLen] << 8) | bytes[3 + rawLen + 1];
+          if (crc16CCITT(body) !== rxCrc) return null;
+          return { type, tid: bytes[1], pktId: bytes[2], data: bytes.slice(3, 3 + rawLen) };
         }
         return null;
       }
 
       /* =====================================================================
-       * 4. GZIP & RESUMABLE LOCALSTORAGE PERSISTENCE
+       * 5. GZIP & RESUMABLE LOCALSTORAGE PERSISTENCE
        * ===================================================================== */
       async function compressPayload(rawBytes) {
-        if (typeof CompressionStream === 'undefined' || rawBytes.length < 32) {
+        if (typeof CompressionStream === 'undefined' || rawBytes.length < 24) {
           return { data: rawBytes, gzip: false };
         }
         try {
@@ -1768,9 +1707,7 @@
             localStorage.setItem(STORAGE_PREFIX + sess.tid, JSON.stringify({
               tid: sess.tid,
               totalPkts: sess.totalPkts,
-              isText: sess.isText,
-              isGzip: sess.isGzip,
-              filename: sess.filename,
+              fastMode: sess.fastMode,
               packets: pktsObj
             }));
           } catch (_) {}
@@ -1778,10 +1715,10 @@
         },
 
         nextNeeded(sess) {
-          for (let i = 1; i <= sess.totalPkts; i++) {
+          for (let i = 0; i < sess.totalPkts; i++) {
             if (!sess.packets.has(i)) return i;
           }
-          return sess.totalPkts + 1;
+          return sess.totalPkts;
         },
 
         remove(tid) {
@@ -1820,7 +1757,7 @@
       };
 
       /* =====================================================================
-       * 5. WIDEBAND MICRO-CHIRP TX & 5-POINT GOERTZEL RANGE INTEGRATION RX
+       * 6. GOERTZEL DSP & SLIDING-WINDOW STAIRCASE DECODER
        * ===================================================================== */
       const hannCache = new Map();
       function getHann(N) {
@@ -1833,10 +1770,7 @@
         return w;
       }
 
-      /**
-       * Hann-windowed Goertzel power at a single frequency
-       */
-      function goertzelPower(samples, freq, sampleRate) {
+      function goertzelMag(samples, freq, sampleRate) {
         const N = samples.length;
         const win = getHann(N);
         const omega = (2 * Math.PI * freq) / sampleRate;
@@ -1847,221 +1781,163 @@
           q2 = q1;
           q1 = q0;
         }
-        const p = q1 * q1 + q2 * q2 - q1 * q2 * coeff;
-        return Math.max(0, p) / (N * N * 0.25);
+        const power = Math.max(0, q1 * q1 + q2 * q2 - q1 * q2 * coeff);
+        return Math.sqrt(power) / (N * 0.5);
       }
 
-      /**
-       * Wideband RX: integrates 5 Goertzel frequencies per band (fc-40..fc+40 Hz)
-       * plus 2 out-of-band noise probes (900 Hz, 2700 Hz).
-       */
-      function analyzeWidebandFrame(samples, sampleRate) {
-        const energies = new Float64Array(5);
-        for (let b = 0; b < 5; b++) {
-          const fc = BAND_CENTERS[b];
-          let sum = 0;
-          for (let k = 0; k < BAND_OFFSETS.length; k++) {
-            sum += goertzelPower(samples, fc + BAND_OFFSETS[k], sampleRate);
-          }
-          energies[b] = sum;
-        }
-
-        // Out-of-band noise floor scaled to match 5-probe band sum
-        const n0 = goertzelPower(samples, NOISE_PROBES[0], sampleRate);
-        const n1 = goertzelPower(samples, NOISE_PROBES[1], sampleRate);
-        const noiseFloor = Math.max(1e-7, ((n0 + n1) * 0.5) * 5);
-
-        let maxIdx = 0, maxVal = -1, secondVal = -1;
-        for (let b = 0; b < 5; b++) {
-          if (energies[b] > maxVal) {
-            secondVal = maxVal;
-            maxVal = energies[b];
-            maxIdx = b;
-          } else if (energies[b] > secondVal) {
-            secondVal = energies[b];
-          }
-        }
-
-        const ratio = maxVal / Math.max(1e-9, secondVal);
-        const detectedBand = (ratio >= 1.55 && maxVal > noiseFloor * 2.2) ? maxIdx : -1;
-        return { energies, noiseFloor, maxIdx, maxVal, ratio, detectedBand };
-      }
-
-      /**
-       * Wideband TX: linear micro-chirp [fc - 20 Hz -> fc + 20 Hz] with 6 ms raised-cosine ramp
-       */
-      function synthMicroChirp(fc, durationMs, sampleRate, gain = 0.52) {
-        const n = Math.round((durationMs / 1000) * sampleRate);
-        const rampN = Math.min(Math.floor(n / 2), Math.round((RAMP_MS / 1000) * sampleRate));
-        const out = new Float32Array(n);
-        const f0 = fc - 20;
-        const f1 = fc + 20;
-        const durSec = n / sampleRate;
-        const k = (f1 - f0) / durSec;
-        const twoPi = 2 * Math.PI;
-
-        for (let i = 0; i < n; i++) {
-          let env = 1.0;
-          if (i < rampN) env = 0.5 * (1 - Math.cos((Math.PI * i) / rampN));
-          else if (i >= n - rampN) env = 0.5 * (1 - Math.cos((Math.PI * (n - 1 - i)) / rampN));
-          const t = i / sampleRate;
-          const phase = twoPi * (f0 * t + 0.5 * k * t * t);
-          out[i] = Math.sin(phase) * gain * env;
-        }
-        return out;
-      }
-
-      /**
-       * Encodes a byte frame into Self-Clocking 5-Band 4-FSK PCM:
-       * 200 ms Wake-Up (Band 4) -> Preamble [0, 3, 1, 2] -> Hamming(8,4) 2-bit symbols
-       */
-      function encodeFrameToPCM(frameBytes, sampleRate, profile) {
-        const parts = [];
-        // 1. 200 ms Speaker Wake-Up Pilot on Band 4 (2300 Hz)
-        parts.push(synthMicroChirp(BAND_CENTERS[WAKE_BAND], WAKE_MS, sampleRate));
-
-        // 2. 4-Symbol Sync Preamble: 0 -> 3 -> 1 -> 2
-        for (const b of PREAMBLE_BANDS) {
-          parts.push(synthMicroChirp(BAND_CENTERS[b], profile.symMs, sampleRate));
-        }
-
-        // 3. Payload bytes -> 2 Hamming(8,4) codewords/byte -> 4 two-bit symbols/codeword
-        let lastTxBand = PREAMBLE_BANDS[PREAMBLE_BANDS.length - 1]; // 2
-        for (let i = 0; i < frameBytes.length; i++) {
-          const byte = frameBytes[i];
-          const codewords = [
-            hammingEncodeNibble((byte >> 4) & 0x0F),
-            hammingEncodeNibble(byte & 0x0F)
-          ];
-          for (const cw of codewords) {
-            for (let shift = 6; shift >= 0; shift -= 2) {
-              const sym = (cw >> shift) & 0x03;
-              const txBand = (sym === lastTxBand) ? 4 : sym;
-              parts.push(synthMicroChirp(BAND_CENTERS[txBand], profile.symMs, sampleRate));
-              lastTxBand = txBand;
-            }
-          }
-        }
-
-        const totalLen = parts.reduce((a, p) => a + p.length, 0);
-        const pcm = new Float32Array(totalLen);
-        let off = 0;
-        for (const p of parts) {
-          pcm.set(p, off);
-          off += p.length;
-        }
-        return pcm;
-      }
-
-      /**
-       * Stateful Transition-Based RX Decoder:
-       * Requires 2 consecutive matching analysis frames (~32 ms) to confirm a band transition.
-       */
-      class TransitionDecoder {
-        constructor() {
+      class SlidingDecoder {
+        constructor(tSymMs = 90) {
+          this.setSymbolMs(tSymMs);
           this.reset();
         }
 
+        setSymbolMs(tSymMs) {
+          this.tSymMs = tSymMs;
+          this.S = Math.round(tSymMs / 10); // 9 for 90ms, 7 for 70ms
+          this.winMs = tSymMs === 70 ? 46 : 56;
+        }
+
         reset() {
-          this.candBand = -1;
-          this.candCount = 0;
-          this.confirmedBand = -1;
-          this.inFrame = false;
-          this.preHistory = [];
-          this.lastVal = 2;
+          this.state = 'HUNTING'; // 'HUNTING' | 'DECODING'
+          this.history = [];      // rolling 10ms frames: { e: [e0,e1,e2,e3,eP,eN] }
+          this.frameIdx = 0;
+          this.peakArmed = false;
+          this.peakBestScore = 0;
+          this.peakBestFrame = null;
+          this.peakCountdown = 0;
+
+          this.gains = [1, 1, 1, 1];
+          this.nextSymFrameIdx = 0;
           this.symBuf = [];
-          this.nibbleBuf = [];
           this.byteBuf = [];
-          this.targetLen = null;
+          this.expectedBytes = null;
           this.healedBits = 0;
-          this.doubleErrs = 0;
         }
 
         /**
-         * Feed one 16 ms analysis result; returns { done, packet, reason, healed } when finished
+         * Feed one 10ms Goertzel magnitude vector [e0, e1, e2, e3, eP, eN].
+         * Returns null, or { done: true, ok: boolean, packet?, reason?, healed }
          */
-        feed(detectedBand) {
-          if (detectedBand === -1) {
-            this.candBand = -1;
-            this.candCount = 0;
-            return null;
-          }
+        feedFrame(mags) {
+          const idx = this.frameIdx++;
+          this.history.push({ idx, e: mags });
+          if (this.history.length > 70) this.history.shift();
 
-          if (detectedBand === this.candBand) {
-            this.candCount++;
+          if (this.state === 'HUNTING') {
+            return this.huntStaircase(idx);
           } else {
-            this.candBand = detectedBand;
-            this.candCount = 1;
+            return this.decodeSymbolAt(idx, mags);
           }
+        }
 
-          // Require 2 consecutive matching frames (~32 ms) to confirm a transition
-          if (this.candCount === 2 && detectedBand !== this.confirmedBand) {
-            this.confirmedBand = detectedBand;
-            return this.onBandTransition(detectedBand);
+        getHist(targetIdx) {
+          if (this.history.length === 0) return null;
+          const firstIdx = this.history[0].idx;
+          const pos = targetIdx - firstIdx;
+          if (pos < 0 || pos >= this.history.length) return null;
+          return this.history[pos].e;
+        }
+
+        huntStaircase(t) {
+          const S = this.S;
+          const e0 = this.getHist(t - 3 * S);
+          const e1 = this.getHist(t - 2 * S);
+          const e2 = this.getHist(t - S);
+          const e3 = this.getHist(t);
+          if (!e0 || !e1 || !e2 || !e3) return null;
+
+          const G0 = e0[0], off0 = (e1[0] + e2[0] + e3[0]) / 3 + 1e-6, snr0 = G0 / off0;
+          const G1 = e1[1], off1 = (e0[1] + e2[1] + e3[1]) / 3 + 1e-6, snr1 = G1 / off1;
+          const G2 = e2[2], off2 = (e0[2] + e1[2] + e3[2]) / 3 + 1e-6, snr2 = G2 / off2;
+          const G3 = e3[3], off3 = (e0[3] + e1[3] + e2[3]) / 3 + 1e-6, snr3 = G3 / off3;
+
+          const avgG = (G0 + G1 + G2 + G3) / 4;
+          const avgN = (e0[5] + e1[5] + e2[5] + e3[5]) / 4 + 1e-6;
+          const minSnr = Math.min(snr0, snr1, snr2, snr3);
+          const geoSnr = Math.pow(snr0 * snr1 * snr2 * snr3, 0.25);
+          const score = minSnr * geoSnr;
+
+          const valid = minSnr > 1.55 && geoSnr > 2.2 && avgG > 1.8 * avgN;
+
+          if (!this.peakArmed) {
+            if (valid) {
+              this.peakArmed = true;
+              this.peakBestScore = score;
+              this.peakBestFrame = { idx: t, gains: [G0, G1, G2, G3], geoSnr };
+              this.peakCountdown = 2; // 20ms peak-finder window
+            }
+          } else {
+            if (valid && score > this.peakBestScore) {
+              this.peakBestScore = score;
+              this.peakBestFrame = { idx: t, gains: [G0, G1, G2, G3], geoSnr };
+            }
+            this.peakCountdown--;
+            if (this.peakCountdown <= 0) {
+              const best = this.peakBestFrame;
+              this.peakArmed = false;
+              this.state = 'DECODING';
+              this.gains = best.gains;
+              this.nextSymFrameIdx = best.idx + this.S;
+              this.symBuf = [];
+              this.byteBuf = [];
+              this.expectedBytes = null;
+              this.healedBits = 0;
+              log(`[RX] Staircase locked (SNR ${best.geoSnr.toFixed(1)}, gains [${best.gains.map(g => g.toFixed(3)).join(', ')}])`, 'log-rx');
+            }
           }
           return null;
         }
 
-        onBandTransition(band) {
-          if (!this.inFrame) {
-            this.preHistory.push(band);
-            if (this.preHistory.length > 4) this.preHistory.shift();
-            if (
-              this.preHistory.length === 4 &&
-              this.preHistory[0] === PREAMBLE_BANDS[0] &&
-              this.preHistory[1] === PREAMBLE_BANDS[1] &&
-              this.preHistory[2] === PREAMBLE_BANDS[2] &&
-              this.preHistory[3] === PREAMBLE_BANDS[3]
-            ) {
-              this.inFrame = true;
-              this.lastVal = PREAMBLE_BANDS[3]; // 2
-              this.symBuf = [];
-              this.nibbleBuf = [];
-              this.byteBuf = [];
-              this.targetLen = null;
-              this.healedBits = 0;
-              this.doubleErrs = 0;
+        decodeSymbolAt(idx, mags) {
+          if (idx < this.nextSymFrameIdx) return null;
+          this.nextSymFrameIdx += this.S;
+
+          // Speaker-equalized argmax
+          let bestTone = 0;
+          let bestVal = -1;
+          for (let i = 0; i < 4; i++) {
+            const v = mags[i] / Math.max(1e-6, this.gains[i]);
+            if (v > bestVal) {
+              bestVal = v;
+              bestTone = i;
             }
-            return null;
           }
 
-          // Decode 2-bit symbol (Band 4 repeats previous 2-bit value)
-          const symVal = (band === 4) ? this.lastVal : band;
-          this.lastVal = symVal;
-          this.symBuf.push(symVal);
+          this.symBuf.push(TONE_TO_BITS[bestTone]);
 
-          // 4 symbols = 1 Hamming(8,4) codeword = 1 nibble
-          if (this.symBuf.length === 4) {
-            const cw = (this.symBuf[0] << 6) | (this.symBuf[1] << 4) | (this.symBuf[2] << 2) | this.symBuf[3];
+          // 4 symbols = 1 Hamming(8,4) nibble; 8 symbols = 1 raw byte
+          if (this.symBuf.length === 8) {
+            const cwHi = (this.symBuf[0] << 6) | (this.symBuf[1] << 4) | (this.symBuf[2] << 2) | this.symBuf[3];
+            const cwLo = (this.symBuf[4] << 6) | (this.symBuf[5] << 4) | (this.symBuf[6] << 2) | this.symBuf[7];
             this.symBuf = [];
-            const dec = hammingDecodeByte(cw);
-            this.healedBits += dec.healed;
-            if (dec.doubleErr) this.doubleErrs++;
-            this.nibbleBuf.push(dec.nibble);
 
-            // 2 nibbles = 1 decoded byte
-            if (this.nibbleBuf.length === 2) {
-              const byte = (this.nibbleBuf[0] << 4) | this.nibbleBuf[1];
-              this.nibbleBuf = [];
-              this.byteBuf.push(byte);
+            const dHi = HAMMING_DECODE[cwHi];
+            const dLo = HAMMING_DECODE[cwLo];
+            if (dHi.err === 1) this.healedBits++;
+            if (dLo.err === 1) this.healedBits++;
 
-              if (this.targetLen === null) {
-                const exp = expectedFrameByteLen(this.byteBuf);
-                if (exp === -1) {
-                  this.reset();
-                  return { done: true, ok: false, reason: 'BAD_HDR', healed: this.healedBits };
-                }
-                if (exp !== null) this.targetLen = exp;
-              }
+            const rawByte = (dHi.nib << 4) | dLo.nib;
+            this.byteBuf.push(rawByte);
 
-              if (this.targetLen !== null && this.byteBuf.length === this.targetLen) {
-                const frame = new Uint8Array(this.byteBuf);
-                const healed = this.healedBits;
-                const parsed = parseVerifiedFrame(frame);
+            // Immediate Byte 0 Header Validation
+            if (this.byteBuf.length === 1) {
+              const type = (rawByte >> 4) & 0x0F;
+              const flagsOrLen = rawByte & 0x0F;
+              if (type !== TYPE_HELLO && type !== TYPE_ACK && type !== TYPE_DATA) {
+                log(`[RX] Header reject (type=${type})`, 'log-warn');
                 this.reset();
-                if (parsed) return { done: true, ok: true, packet: parsed, healed };
-                return { done: true, ok: false, reason: 'BAD_CRC', healed };
+                return { done: true, ok: false, reason: 'BAD_HDR', healed: this.healedBits };
               }
+              this.expectedBytes = (type === TYPE_DATA) ? (3 + flagsOrLen + 1 + 2) : 4;
+            }
+
+            if (this.expectedBytes !== null && this.byteBuf.length === this.expectedBytes) {
+              const frame = new Uint8Array(this.byteBuf);
+              const healed = this.healedBits;
+              const parsed = parseFrame(frame);
+              this.reset();
+              if (parsed) return { done: true, ok: true, packet: parsed, healed };
+              return { done: true, ok: false, reason: 'BAD_CRC', healed };
             }
           }
           return null;
@@ -2069,7 +1945,7 @@
       }
 
       /* =====================================================================
-       * 6. UI STATE, 5-BAND VISUALIZER & LOGGING
+       * 7. AUDIO ENGINE (MOBILE-HARDENED SCRIPTPROCESSOR + SCHEDULER)
        * ===================================================================== */
       const $ = (id) => document.getElementById(id);
       const RING_CIRC = 2 * Math.PI * 82;
@@ -2077,17 +1953,26 @@
       const state = {
         mode: 'send',          // 'send' | 'receive'
         payloadMode: 'text',   // 'text' | 'file'
-        speedKey: 'reliable',  // 'reliable' | 'fast'
-        loopback: false,
+        fastMode: false,       // false=90ms, true=70ms
         running: false,
         aborted: false,
-        micMuted: false,
+        rxActive: false,
         fecHealedTotal: 0,
         prepared: null,
         receivedOutput: null,
+
         audioCtx: null,
         micStream: null,
-        analyser: null
+        micSource: null,
+        processor: null,
+        muteGain: null,
+
+        sampleBuf: [],         // continuous float32 chunks pushed by ScriptProcessorNode
+        sampleBufLen: 0,
+        decoder: new SlidingDecoder(90),
+        latestMags: [0, 0, 0, 0, 0, 0],
+        latestRms: 0,
+        onFrameCallback: null
       };
 
       function log(msg, cls = '') {
@@ -2097,8 +1982,12 @@
         el.className = `log-line ${cls}`;
         el.textContent = `[${ts}] ${msg}`;
         box.appendChild(el);
-        while (box.children.length > 50) box.removeChild(box.firstChild);
+        while (box.children.length > 60) box.removeChild(box.firstChild);
         box.scrollTop = box.scrollHeight;
+      }
+
+      function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
       }
 
       function formatBytes(n) {
@@ -2106,11 +1995,7 @@
       }
 
       function formatId(id) {
-        return '#' + id.toString(16).toUpperCase().padStart(4, '0');
-      }
-
-      function sleep(ms) {
-        return new Promise((r) => setTimeout(r, ms));
+        return '#' + id.toString(16).toUpperCase().padStart(2, '0');
       }
 
       function setTurnState(type, text) {
@@ -2127,24 +2012,534 @@
         if (caption !== undefined) $('statusCaption').textContent = caption;
       }
 
-      function updateBandVisualizer(energies, activeBand, rms = 0) {
-        const maxE = Math.max(1e-5, ...energies);
-        for (let b = 0; b < 5; b++) {
-          const pct = Math.min(100, Math.max(4, Math.round((energies[b] / maxE) * 92 * Math.min(1, maxE * 120))));
-          $(`bandFill${b}`).style.height = `${pct}%`;
-          $(`bandCol${b}`).classList.toggle('active', b === activeBand);
+      function updateVisualizer(mags, rms) {
+        const maxM = Math.max(1e-4, mags[0], mags[1], mags[2], mags[3], mags[4]);
+        let bestIdx = -1;
+        let bestVal = 0;
+        for (let i = 0; i < 5; i++) {
+          if (mags[i] > bestVal) { bestVal = mags[i]; bestIdx = i; }
+          const pct = Math.min(100, Math.max(4, Math.round((mags[i] / maxM) * 90 * Math.min(1, maxM * 25))));
+          $(`bandFill${i}`).style.height = `${pct}%`;
+          $(`bandCol${i}`).classList.toggle('active', i === bestIdx && bestVal > mags[5] * 1.6);
         }
         $('micMeterFill').style.width = `${Math.min(100, Math.round(rms * 420))}%`;
-        $('statBand').textContent = activeBand >= 0 ? `B${activeBand} (${BAND_LABELS[activeBand]})` : '--';
       }
 
       function clearVisualizer() {
-        for (let b = 0; b < 5; b++) {
-          $(`bandFill${b}`).style.height = '4%';
-          $(`bandCol${b}`).classList.remove('active');
+        for (let i = 0; i < 5; i++) {
+          $(`bandFill${i}`).style.height = '4%';
+          $(`bandCol${i}`).classList.remove('active');
         }
         $('micMeterFill').style.width = '0%';
-        $('statBand').textContent = '--';
+      }
+
+      function resetRxBuffer() {
+        state.sampleBuf = [];
+        state.sampleBufLen = 0;
+        state.decoder.reset();
+      }
+
+      function processAudioChunk(inputFloat32) {
+        if (!state.rxActive || !state.audioCtx) return;
+
+        // Compute RMS
+        let sumSq = 0;
+        for (let i = 0; i < inputFloat32.length; i++) sumSq += inputFloat32[i] * inputFloat32[i];
+        state.latestRms = Math.sqrt(sumSq / inputFloat32.length);
+
+        // Append copy to continuous buffer
+        const copy = new Float32Array(inputFloat32);
+        state.sampleBuf.push(copy);
+        state.sampleBufLen += copy.length;
+
+        const sr = state.audioCtx.sampleRate;
+        const stepN = Math.round(sr * 0.010);
+        const winN = Math.round(sr * (state.decoder.winMs / 1000));
+
+        while (state.sampleBufLen >= winN) {
+          // Flatten first winN samples
+          const win = new Float32Array(winN);
+          let filled = 0;
+          for (let b = 0; b < state.sampleBuf.length && filled < winN; b++) {
+            const chunk = state.sampleBuf[b];
+            const take = Math.min(chunk.length, winN - filled);
+            win.set(chunk.subarray(0, take), filled);
+            filled += take;
+          }
+
+          // Compute exact-frequency Goertzel magnitudes
+          const mags = [
+            goertzelMag(win, FREQ_DATA[0], sr),
+            goertzelMag(win, FREQ_DATA[1], sr),
+            goertzelMag(win, FREQ_DATA[2], sr),
+            goertzelMag(win, FREQ_DATA[3], sr),
+            goertzelMag(win, FREQ_PILOT, sr),
+            goertzelMag(win, FREQ_NOISE, sr)
+          ];
+          state.latestMags = mags;
+          updateVisualizer(mags, state.latestRms);
+
+          const out = state.decoder.feedFrame(mags);
+          if (out && out.done) {
+            if (out.healed > 0) {
+              state.fecHealedTotal += out.healed;
+              $('statFec').textContent = `${state.fecHealedTotal} bits`;
+            }
+            if (state.onFrameCallback) {
+              state.onFrameCallback(out);
+            }
+          }
+
+          // Advance buffer by stepN samples
+          let toDrop = stepN;
+          while (toDrop > 0 && state.sampleBuf.length > 0) {
+            const head = state.sampleBuf[0];
+            if (head.length <= toDrop) {
+              toDrop -= head.length;
+              state.sampleBufLen -= head.length;
+              state.sampleBuf.shift();
+            } else {
+              state.sampleBuf[0] = head.subarray(toDrop);
+              state.sampleBufLen -= toDrop;
+              toDrop = 0;
+            }
+          }
+        }
+      }
+
+      /**
+       * Mobile-Hardened Audio Init:
+       * 1) Synchronous AudioContext create/resume inside click handler
+       * 2) getUserMedia with raw mic constraints
+       * 3) Second await audioCtx.resume() after permission popup resolves
+       * 4) ScriptProcessorNode(2048, 1, 1) -> GainNode(0) -> destination
+       */
+      async function initAudioOnStart() {
+        if (!state.audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioCtx();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(() => {});
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Microphone requires HTTPS (GitHub Pages) or localhost.');
+        }
+
+        if (!state.micStream) {
+          state.micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false,
+              channelCount: 1
+            }
+          });
+        }
+
+        // Critical for mobile browsers where permission popup suspends AudioContext
+        await state.audioCtx.resume();
+        $('audioStateBadge').textContent = `${state.audioCtx.sampleRate} Hz • ${state.audioCtx.state.toUpperCase()}`;
+
+        const track = state.micStream.getAudioTracks()[0];
+        const s = track.getSettings ? track.getSettings() : {};
+        log(`AudioCtx=${state.audioCtx.state} @ ${state.audioCtx.sampleRate}Hz`, 'log-ok');
+        log(`Mic: sr=${s.sampleRate || '?'} ec=${s.echoCancellation} ns=${s.noiseSuppression} agc=${s.autoGainControl}`, 'log-ok');
+
+        if (!state.processor) {
+          state.micSource = state.audioCtx.createMediaStreamSource(state.micStream);
+          state.processor = state.audioCtx.createScriptProcessor(2048, 1, 1);
+          state.muteGain = state.audioCtx.createGain();
+          state.muteGain.gain.value = 0;
+
+          state.processor.onaudioprocess = (e) => {
+            processAudioChunk(e.inputBuffer.getChannelData(0));
+          };
+
+          state.micSource.connect(state.processor);
+          state.processor.connect(state.muteGain);
+          state.muteGain.connect(state.audioCtx.destination);
+        }
+      }
+
+      /**
+       * Schedule clean raised-cosine oscillator tones using audioCtx.currentTime
+       */
+      function scheduleTone(ctx, freq, startTime, durSec) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        const ramp = Math.min(RAMP_SEC, durSec * 0.4);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(TX_AMPLITUDE, startTime + ramp);
+        gain.gain.setValueAtTime(TX_AMPLITUDE, startTime + durSec - ramp);
+        gain.gain.linearRampToValueAtTime(0.0001, startTime + durSec);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + durSec + 0.005);
+      }
+
+      async function waitForClearChannel() {
+        setTurnState('wait', 'LBT SILENCE');
+        const start = performance.now();
+        let quietSince = performance.now();
+
+        while (performance.now() - start < LBT_MAX_MS && !state.aborted) {
+          const m = state.latestMags;
+          const sigMax = Math.max(m[0], m[1], m[2], m[3], m[4]);
+          if (sigMax > m[5] * 2.2) {
+            quietSince = performance.now();
+          } else if (performance.now() - quietSince >= LBT_CHECK_MS) {
+            break;
+          }
+          await sleep(20);
+        }
+      }
+
+      /**
+       * Transmit a frame:
+       * LBT -> rxActive=false -> Pilot(280ms) + Gap(60ms) + Staircase + Gray 4-FSK -> Echo Guard(380ms) -> reset RX -> rxActive=true
+       */
+      async function transmitFrame(rawBytes, tSymMs) {
+        if (state.aborted) return;
+        await waitForClearChannel();
+        if (state.aborted) return;
+
+        state.rxActive = false;
+        setTurnState('tx', 'TX SPEAKING');
+        clearVisualizer();
+
+        const ctx = state.audioCtx;
+        const symSec = tSymMs / 1000;
+        let t = ctx.currentTime + 0.03;
+
+        // 1. Wake-up Pilot: 280 ms at 2150 Hz
+        scheduleTone(ctx, FREQ_PILOT, t, PILOT_MS / 1000);
+        t += (PILOT_MS + SILENCE_MS) / 1000;
+
+        // 2. Ascending Staircase Sync & Equalizer Preamble: [F0, F1, F2, F3]
+        for (let i = 0; i < 4; i++) {
+          scheduleTone(ctx, FREQ_DATA[i], t, symSec);
+          t += symSec;
+        }
+
+        // 3. Gray-coded 4-FSK Hamming(8,4) symbols (MSB first)
+        for (let b = 0; b < rawBytes.length; b++) {
+          const byte = rawBytes[b];
+          const cws = [
+            HAMMING_ENCODE[(byte >> 4) & 0x0F],
+            HAMMING_ENCODE[byte & 0x0F]
+          ];
+          for (const cw of cws) {
+            for (let shift = 6; shift >= 0; shift -= 2) {
+              const bits = (cw >> shift) & 0x03;
+              const toneIdx = BITS_TO_TONE[bits];
+              scheduleTone(ctx, FREQ_DATA[toneIdx], t, symSec);
+              t += symSec;
+            }
+          }
+        }
+
+        const totalWaitMs = Math.ceil((t - ctx.currentTime) * 1000);
+        await sleep(totalWaitMs);
+        if (state.aborted) return;
+
+        setTurnState('wait', 'ECHO GUARD');
+        await sleep(ECHO_GUARD_S * 1000);
+        resetRxBuffer();
+        state.rxActive = true;
+      }
+
+      function listenForFrame(tSymMs, timeoutMs) {
+        return new Promise((resolve) => {
+          state.decoder.setSymbolMs(tSymMs);
+          resetRxBuffer();
+          state.rxActive = true;
+          setTurnState('rx', 'RX LISTENING');
+
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              state.onFrameCallback = null;
+              resolve({ ok: false, reason: 'TIMEOUT' });
+            }
+          }, timeoutMs);
+
+          state.onFrameCallback = (out) => {
+            if (!settled && out.ok) {
+              settled = true;
+              clearTimeout(timer);
+              state.onFrameCallback = null;
+              resolve(out);
+            } else if (!out.ok) {
+              log(`[RX] Frame error (${out.reason}) — hunting`, 'log-warn');
+            }
+          };
+        });
+      }
+
+      /* =====================================================================
+       * 8. STATEFUL TURN-TAKING & RESUMABLE PROTOCOL
+       * ===================================================================== */
+      async function runSender() {
+        await prepareCurrentPayload();
+        if (!state.prepared) {
+          setProgress(0, 'NO DATA', 'Type a message or select a file first.');
+          return;
+        }
+
+        const { tid, isText, filename, packets } = state.prepared;
+        const totalPkts = packets.length;
+        const dataSymMs = state.fastMode ? 70 : 90;
+
+        $('transferIdBadge').textContent = formatId(tid);
+        $('pktCounter').textContent = `Packet 0 / ${totalPkts}`;
+        const tStart = performance.now();
+        let bytesAcked = 0;
+        let nextPkt = 0;
+
+        // 1. HELLO / SYNC Handshake (up to 10 tries)
+        let synced = false;
+        const helloBytes = buildHelloFrame(tid, totalPkts, state.fastMode);
+        for (let attempt = 1; attempt <= 10 && !state.aborted; attempt++) {
+          setProgress(2, 'HELLO', `Beaming HELLO ${formatId(tid)} (${attempt}/10)...`);
+          log(`[TX] HELLO ${formatId(tid)} pkts=${totalPkts} (${attempt}/10)`, 'log-tx');
+          await transmitFrame(helloBytes, 90); // Control frames ALWAYS 90ms
+
+          setTurnState('wait', 'WAITING ACK');
+          const res = await listenForFrame(90, ACK_WAIT_MS);
+          if (res.ok && res.packet.type === TYPE_ACK && res.packet.tid === tid) {
+            nextPkt = res.packet.nextNeededPkt;
+            log(`[RX] ACK ${formatId(tid)} next=${nextPkt}/${totalPkts}`, 'log-ok');
+            synced = true;
+            if (res.packet.complete || nextPkt >= totalPkts) {
+              setProgress(100, 'COMPLETE', `Receiver already has 100% of ${isText ? 'message' : filename}!`);
+              setTurnState('done', 'COMPLETE');
+              $('pktCounter').textContent = `Packet ${totalPkts} / ${totalPkts}`;
+              return;
+            }
+            break;
+          }
+          log(`[TX] HELLO timeout — retrying`, 'log-warn');
+        }
+
+        if (!synced || state.aborted) {
+          if (!state.aborted) {
+            setProgress(0, 'NO REPLY', 'Receiver did not reply. Check volume (~70%) & mic.');
+            setTurnState('', 'IDLE');
+          }
+          return;
+        }
+
+        // 2. Packet-by-Packet Transfer Loop
+        while (nextPkt < totalPkts && !state.aborted) {
+          const chunk = packets[nextPkt];
+          const dataBytes = buildDataFrame(tid, nextPkt, chunk);
+          let pktAcked = false;
+
+          for (let attempt = 1; attempt <= 6 && !state.aborted; attempt++) {
+            const pct = (nextPkt / totalPkts) * 100;
+            setProgress(pct, 'BEAMING', `Sending packet ${nextPkt + 1} of ${totalPkts} (try ${attempt}/6)...`);
+            $('pktCounter').textContent = `Packet ${nextPkt} / ${totalPkts}`;
+            await sleep(TURN_WAIT_MS);
+            if (state.aborted) return;
+
+            log(`[TX] PKT #${nextPkt} (${chunk.length}B, ${dataSymMs}ms)`, 'log-tx');
+            await transmitFrame(dataBytes, dataSymMs);
+
+            setTurnState('wait', 'WAITING ACK');
+            const res = await listenForFrame(90, ACK_WAIT_MS);
+            if (res.ok && res.packet.type === TYPE_ACK && res.packet.tid === tid) {
+              log(`[RX] ACK next=${res.packet.nextNeededPkt}/${totalPkts}`, 'log-ok');
+              if (res.packet.nextNeededPkt > nextPkt) {
+                bytesAcked += chunk.length;
+                const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+                $('statSpeed').textContent = `${Math.round(bytesAcked / elapsed)} B/s`;
+              }
+              nextPkt = res.packet.nextNeededPkt;
+              setProgress((nextPkt / totalPkts) * 100, 'BEAMING', `Verified packet ${nextPkt} / ${totalPkts}`);
+              $('pktCounter').textContent = `Packet ${nextPkt} / ${totalPkts}`;
+              pktAcked = true;
+
+              if (res.packet.complete || nextPkt >= totalPkts) {
+                setProgress(100, 'COMPLETE', `Sent ${isText ? 'message' : filename} 100%!`);
+                setTurnState('done', 'COMPLETE');
+                log(`[TX] Transfer ${formatId(tid)} COMPLETE!`, 'log-ok');
+                return;
+              }
+              break;
+            }
+            log(`[TX] ACK timeout on PKT #${nextPkt} (${attempt}/6)`, 'log-warn');
+          }
+
+          if (!pktAcked && !state.aborted) {
+            setProgress((nextPkt / totalPkts) * 100, 'PAUSED', `Lost link at packet ${nextPkt}. Tap Start to resume.`);
+            setTurnState('', 'IDLE');
+            return;
+          }
+        }
+      }
+
+      async function finalizeReceivedSession(sess) {
+        const meta = sess.packets.get(0);
+        const flags = meta[0];
+        const isGzip = (flags & 1) !== 0;
+        const isText = (flags & 2) !== 0;
+        const filename = new TextDecoder().decode(meta.slice(3)) || 'received.bin';
+
+        const dataChunks = [];
+        for (let i = 1; i < sess.totalPkts; i++) {
+          dataChunks.push(sess.packets.get(i));
+        }
+        const merged = new Uint8Array(dataChunks.reduce((a, c) => a + c.length, 0));
+        let off = 0;
+        for (const c of dataChunks) { merged.set(c, off); off += c.length; }
+
+        const finalBytes = await decompressPayload(merged, isGzip);
+        const text = isText ? new TextDecoder().decode(finalBytes) : null;
+
+        state.receivedOutput = { isText, filename, bytes: finalBytes, text };
+        RxStore.remove(sess.tid);
+
+        $('pktCounter').textContent = `Packet ${sess.totalPkts} / ${sess.totalPkts}`;
+        setTurnState('done', 'COMPLETE');
+
+        const outBox = $('receivedOutputBox');
+        outBox.classList.add('visible');
+        if (isText) {
+          $('receivedOutLabel').textContent = 'Decoded Text Message';
+          $('receivedOutMeta').textContent = formatBytes(finalBytes.length);
+          $('receivedTextContent').style.display = 'block';
+          $('receivedTextContent').textContent = text;
+          $('lblOutputAction').textContent = 'Copy Text';
+          setProgress(100, 'COMPLETE', `Decoded message (${formatBytes(finalBytes.length)}).`);
+        } else {
+          $('receivedOutLabel').textContent = filename;
+          $('receivedOutMeta').textContent = formatBytes(finalBytes.length);
+          $('receivedTextContent').style.display = 'none';
+          $('lblOutputAction').textContent = 'Download File';
+          setProgress(100, 'COMPLETE', `Received ${filename} (${formatBytes(finalBytes.length)}).`);
+        }
+        log(`[RX] COMPLETE: ${isText ? 'Text' : filename} (${finalBytes.length}B)`, 'log-ok');
+      }
+
+      async function runReceiver() {
+        let activeSess = null;
+        let expectedSymMs = 90;
+        let tStart = 0;
+        let bytesRx = 0;
+
+        setProgress(0, 'LISTENING', 'Listening for 90ms HELLO staircase...');
+        log('[RX] Listening for HELLO (1200–1950 Hz)...', 'log-rx');
+
+        while (!state.aborted) {
+          const listenSymMs = activeSess ? expectedSymMs : 90;
+          const res = await listenForFrame(listenSymMs, 9000);
+          if (!res.ok) continue;
+
+          const p = res.packet;
+          if (p.type === TYPE_HELLO) {
+            let sess = RxStore.load(p.tid);
+            if (!sess) {
+              sess = { tid: p.tid, totalPkts: p.totalPkts, fastMode: p.fastMode, packets: new Map() };
+              RxStore.save(sess);
+            }
+            activeSess = sess;
+            expectedSymMs = p.fastMode ? 70 : 90;
+            if (!tStart) tStart = performance.now();
+
+            const nextNeeded = RxStore.nextNeeded(sess);
+            const complete = nextNeeded >= sess.totalPkts;
+            $('transferIdBadge').textContent = formatId(sess.tid);
+            $('pktCounter').textContent = `Packet ${sess.packets.size} / ${sess.totalPkts}`;
+            log(`[RX] HELLO ${formatId(sess.tid)} pkts=${sess.totalPkts} -> next=${nextNeeded}`, 'log-ok');
+
+            await sleep(TURN_WAIT_MS);
+            if (state.aborted) return;
+            await transmitFrame(buildAckFrame(sess.tid, nextNeeded, complete), 90);
+
+            if (complete) {
+              await finalizeReceivedSession(sess);
+              return;
+            }
+          } else if (p.type === TYPE_DATA && activeSess && p.tid === activeSess.tid) {
+            activeSess.packets.set(p.pktId, p.data);
+            RxStore.save(activeSess);
+            bytesRx += p.data.length;
+            const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+            $('statSpeed').textContent = `${Math.round(bytesRx / elapsed)} B/s`;
+
+            const nextNeeded = RxStore.nextNeeded(activeSess);
+            const complete = nextNeeded >= activeSess.totalPkts;
+            const pct = (activeSess.packets.size / activeSess.totalPkts) * 100;
+            setProgress(pct, 'RECEIVING', `Saved PKT #${p.pktId} -> ACK(${nextNeeded})`);
+            $('pktCounter').textContent = `Packet ${activeSess.packets.size} / ${activeSess.totalPkts}`;
+            log(`[RX] PKT #${p.pktId} OK -> TX ACK(${nextNeeded})`, 'log-ok');
+
+            await sleep(TURN_WAIT_MS);
+            if (state.aborted) return;
+            await transmitFrame(buildAckFrame(activeSess.tid, nextNeeded, complete), 90);
+
+            if (complete) {
+              await finalizeReceivedSession(activeSess);
+              return;
+            }
+          }
+        }
+      }
+
+      /* =====================================================================
+       * 9. PAYLOAD PREPARATION & UI WIRING
+       * ===================================================================== */
+      async function prepareBytes(isText, filename, rawBytes) {
+        if (rawBytes.length > MAX_FILE_BYTES) {
+          setProgress(0, 'TOO LARGE', 'Max size is 15 KB.');
+          state.prepared = null;
+          return;
+        }
+        const { data, gzip } = await compressPayload(rawBytes);
+        const nameBytes = new TextEncoder().encode(filename).slice(0, 13);
+        const pkt0 = new Uint8Array(3 + nameBytes.length);
+        pkt0[0] = (gzip ? 1 : 0) | (isText ? 2 : 0);
+        pkt0[1] = (rawBytes.length >> 8) & 0xFF;
+        pkt0[2] = rawBytes.length & 0xFF;
+        pkt0.set(nameBytes, 3);
+
+        const packets = [pkt0];
+        for (let i = 0; i < data.length; i += 16) {
+          packets.push(data.slice(i, i + 16));
+        }
+
+        const tid = computeTransferId(isText, filename, rawBytes);
+        state.prepared = { tid, isText, filename, rawBytes, packets };
+
+        $('transferIdBadge').textContent = formatId(tid);
+        $('metaName').textContent = isText ? 'Text Message' : filename;
+        $('metaSize').textContent = `${formatBytes(data.length)} • ${packets.length} pkt${packets.length === 1 ? '' : 's'}${gzip ? ' (gzip)' : ''}`;
+        $('pktCounter').textContent = `Packet 0 / ${packets.length}`;
+        if (!isText) {
+          $('fileTitle').textContent = filename;
+          $('fileSubtitle').textContent = `${packets.length} packets ready`;
+        }
+        setProgress(0, 'READY', `Ready to beam ${isText ? 'message' : filename} (${packets.length} pkts).`);
+      }
+
+      async function prepareCurrentPayload() {
+        if (state.mode !== 'send') return;
+        if (state.payloadMode === 'text') {
+          const val = $('textInput').value;
+          if (!val.trim()) {
+            state.prepared = null;
+            return;
+          }
+          await prepareBytes(true, 'msg.txt', new TextEncoder().encode(val));
+        }
       }
 
       function setRunningUI(isRunning) {
@@ -2169,484 +2564,6 @@
         }
       }
 
-      /* =====================================================================
-       * 7. AUDIO ENGINE: LBT CARRIER SENSE + ECHO-GUARDED TX + LIVE RX
-       * ===================================================================== */
-      async function ensureAudio(needMic) {
-        if (!state.audioCtx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          state.audioCtx = new AudioCtx();
-        }
-        if (state.audioCtx.state === 'suspended') {
-          await state.audioCtx.resume();
-        }
-        const ctx = state.audioCtx;
-        if (!state.analyser) {
-          state.analyser = ctx.createAnalyser();
-          state.analyser.fftSize = 2048;
-          state.analyser.smoothingTimeConstant = 0;
-        }
-        if (needMic && !state.loopback) {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            throw new Error('Microphone requires HTTPS (GitHub Pages) or localhost.');
-          }
-          if (!state.micStream) {
-            state.micStream = await navigator.mediaDevices.getUserMedia({
-              audio: {
-                echoCancellation: false,
-                noiseSuppression: false,
-                autoGainControl: false
-              }
-            });
-            const src = ctx.createMediaStreamSource(state.micStream);
-            src.connect(state.analyser);
-            log(`Mic active @ ${ctx.sampleRate} Hz (raw PCM)`, 'log-ok');
-          }
-        }
-      }
-
-      function getLatestSamples(winMs = 32) {
-        const sr = state.audioCtx.sampleRate;
-        const winN = Math.min(2048, Math.max(512, Math.round((winMs / 1000) * sr)));
-        const full = new Float32Array(2048);
-        state.analyser.getFloatTimeDomainData(full);
-        const slice = full.subarray(2048 - winN);
-        let sumSq = 0;
-        for (let i = 0; i < slice.length; i++) sumSq += slice[i] * slice[i];
-        return { slice, rms: Math.sqrt(sumSq / slice.length) };
-      }
-
-      /**
-       * Listen-Before-Talk (LBT): wait for 220 ms of quiet (max wait 2200 ms)
-       */
-      async function waitForClearChannel() {
-        if (state.loopback || !state.analyser) return;
-        const sr = state.audioCtx.sampleRate;
-        const start = performance.now();
-        let quietSince = performance.now();
-        setTurnState('wait', 'WAITING SILENCE');
-
-        while (performance.now() - start < LBT_MAX_WAIT_MS && !state.aborted) {
-          const { slice, rms } = getLatestSamples(32);
-          const res = analyzeWidebandFrame(slice, sr);
-          updateBandVisualizer(res.energies, res.detectedBand, rms);
-          if (res.detectedBand !== -1) {
-            quietSince = performance.now();
-          } else if (performance.now() - quietSince >= LBT_QUIET_MS) {
-            break;
-          }
-          await sleep(16);
-        }
-      }
-
-      /**
-       * Half-Duplex TX: LBT -> Mute RX -> Play PCM -> 320 ms Echo-Settling Guard
-       */
-      async function transmitPCM(pcm) {
-        if (state.aborted) return;
-        await waitForClearChannel();
-        if (state.aborted) return;
-
-        state.micMuted = true;
-        setTurnState('tx', 'TX SPEAKING');
-        clearVisualizer();
-        $('statBand').textContent = 'TX MUTED';
-
-        const ctx = state.audioCtx;
-        const buf = ctx.createBuffer(1, pcm.length, ctx.sampleRate);
-        buf.copyToChannel(pcm, 0);
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.connect(ctx.destination);
-        src.start();
-
-        const durMs = Math.ceil((pcm.length / ctx.sampleRate) * 1000);
-        await sleep(durMs);
-
-        setTurnState('wait', 'ECHO GUARD');
-        await sleep(ECHO_GUARD_MS);
-        state.micMuted = false;
-      }
-
-      /**
-       * Live Microphone Listener (16 ms analysis cadence over 32 ms window)
-       */
-      async function listenForFrameLive(timeoutMs) {
-        const sr = state.audioCtx.sampleRate;
-        const dec = new TransitionDecoder();
-        const deadline = performance.now() + timeoutMs;
-        let inFrameDeadline = deadline;
-
-        setTurnState('rx', 'RX LISTENING');
-
-        while (performance.now() < (dec.inFrame ? inFrameDeadline : deadline) && !state.aborted) {
-          if (state.micMuted) {
-            await sleep(16);
-            continue;
-          }
-          const { slice, rms } = getLatestSamples(32);
-          const res = analyzeWidebandFrame(slice, sr);
-          updateBandVisualizer(res.energies, res.detectedBand, rms);
-
-          const wasInFrame = dec.inFrame;
-          const out = dec.feed(res.detectedBand);
-          if (!wasInFrame && dec.inFrame) {
-            // Preamble locked! Extend deadline to finish receiving payload
-            inFrameDeadline = performance.now() + 9000;
-          }
-          if (out && out.done) {
-            if (out.healed > 0) {
-              state.fecHealedTotal += out.healed;
-              $('statFec').textContent = `${state.fecHealedTotal} bits`;
-            }
-            return out;
-          }
-          await sleep(16);
-        }
-        return { ok: false, reason: 'TIMEOUT' };
-      }
-
-      /**
-       * In-Memory Loopback Decoder (exact same 16 ms / 32 ms Goertzel + TransitionDecoder + Hamming(8,4))
-       * Adds mild simulated room noise so FEC & wideband integration are genuinely exercised.
-       */
-      function decodeFrameFromPCM(pcm, sampleRate) {
-        const dec = new TransitionDecoder();
-        const winN = Math.round(0.032 * sampleRate);
-        const stepN = Math.round(0.016 * sampleRate);
-
-        // Add mild simulated room noise (-26 dB)
-        const noisy = new Float32Array(pcm.length);
-        for (let i = 0; i < pcm.length; i++) {
-          noisy[i] = pcm[i] + (Math.random() * 2 - 1) * 0.035;
-        }
-
-        for (let pos = 0; pos + winN <= noisy.length; pos += stepN) {
-          const slice = noisy.subarray(pos, pos + winN);
-          const res = analyzeWidebandFrame(slice, sampleRate);
-          const out = dec.feed(res.detectedBand);
-          if (out && out.done) {
-            if (out.healed > 0) {
-              state.fecHealedTotal += out.healed;
-              $('statFec').textContent = `${state.fecHealedTotal} bits`;
-            }
-            return out;
-          }
-        }
-        return { ok: false, reason: 'INCOMPLETE' };
-      }
-
-      /* =====================================================================
-       * 8. STATEFUL RESUMABLE PROTOCOL (SENDER, RECEIVER & LOOPBACK)
-       * ===================================================================== */
-      async function runSender() {
-        await prepareCurrentPayload();
-        if (!state.prepared) {
-          setProgress(0, 'NO DATA', 'Type a message or select a file first.');
-          return;
-        }
-
-        const { tid, isText, filename, payload, gzip, totalPkts } = state.prepared;
-        const prof = PROFILES[state.speedKey];
-        const sr = state.audioCtx.sampleRate;
-
-        $('transferIdBadge').textContent = formatId(tid);
-        $('statPacket').textContent = `0 / ${totalPkts}`;
-        const tStart = performance.now();
-        let bytesAcked = 0;
-        let nextPkt = 1;
-        let needSync = true;
-        let consecTimeouts = 0;
-
-        while (!state.aborted) {
-          // 1. SYNC_REQ (up to 10 tries, 2800 ms window)
-          if (needSync) {
-            let synced = false;
-            const syncPCM = encodeFrameToPCM(buildSyncReq(tid, totalPkts, isText, gzip, filename), sr, prof);
-
-            for (let attempt = 1; attempt <= 10 && !state.aborted; attempt++) {
-              setProgress(Math.max(4, ((nextPkt - 1) / totalPkts) * 100), 'SYNC', `Sending SYNC_REQ (${attempt}/10)...`);
-              log(`TX SYNC_REQ ${formatId(tid)} pkts=${totalPkts} (${attempt}/10)`, 'log-tx');
-              await transmitPCM(syncPCM);
-
-              setProgress(Math.max(6, ((nextPkt - 1) / totalPkts) * 100), 'WAIT SYNC', 'Waiting for receiver SYNC_RES...');
-              const res = await listenForFrameLive(SYNC_WIN_MS);
-              if (res.ok && res.packet.type === TYPE_SYNC_RES && res.packet.tid === tid) {
-                nextPkt = res.packet.nextNeededPkt;
-                log(`RX SYNC_RES: next needed = pkt ${nextPkt}/${totalPkts}`, 'log-ok');
-                if (nextPkt > totalPkts) {
-                  setProgress(100, 'COMPLETE', `Receiver already has 100% of ${isText ? 'message' : filename}!`);
-                  setTurnState('done', 'COMPLETE');
-                  return;
-                }
-                synced = true;
-                needSync = false;
-                consecTimeouts = 0;
-                break;
-              }
-              log(`SYNC_RES ${res.reason} — retrying`, 'log-warn');
-            }
-
-            if (!synced) {
-              if (!state.aborted) {
-                setProgress(0, 'NO REPLY', 'Receiver did not reply. Aim speaker at mic (~60% vol).');
-                setTurnState('', 'IDLE');
-              }
-              return;
-            }
-          }
-
-          // 2. DATA(nextPkt) -> up to 5 tries (2200 ms ACK window)
-          const chunk = payload.slice((nextPkt - 1) * prof.chunkBytes, nextPkt * prof.chunkBytes);
-          const dataPCM = encodeFrameToPCM(buildDataPkt(tid, nextPkt, chunk), sr, prof);
-          let pktDone = false;
-
-          for (let attempt = 1; attempt <= 5 && !state.aborted; attempt++) {
-            const pct = ((nextPkt - 1) / totalPkts) * 100;
-            setProgress(pct, 'BEAMING', `Sending packet ${nextPkt} of ${totalPkts} (try ${attempt}/5)...`);
-            $('statPacket').textContent = `${nextPkt} / ${totalPkts}`;
-            log(`TX DATA pkt ${nextPkt}/${totalPkts} (${chunk.length}B)`, 'log-tx');
-            await transmitPCM(dataPCM);
-
-            setProgress(pct + (45 / totalPkts), 'WAIT ACK', `Waiting for ACK(${nextPkt + 1})...`);
-            const res = await listenForFrameLive(ACK_WIN_MS);
-
-            if (res.ok && (res.packet.type === TYPE_ACK || res.packet.type === TYPE_SYNC_RES) && res.packet.tid === tid) {
-              consecTimeouts = 0;
-              if (res.packet.nextNeededPkt > totalPkts) {
-                setProgress(100, 'COMPLETE', `Sent ${isText ? 'message' : filename} cleanly!`);
-                setTurnState('done', 'COMPLETE');
-                $('statPacket').textContent = `${totalPkts} / ${totalPkts}`;
-                log(`DONE: ${formatId(tid)} 100% verified!`, 'log-ok');
-                return;
-              }
-              if (res.packet.nextNeededPkt > nextPkt) {
-                bytesAcked += chunk.length;
-                const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
-                $('statSpeed').textContent = `${Math.round(bytesAcked / elapsed)} B/s`;
-                log(`RX ACK: advancing to pkt ${res.packet.nextNeededPkt}`, 'log-ok');
-                nextPkt = res.packet.nextNeededPkt;
-                pktDone = true;
-                break;
-              } else {
-                log(`RX ACK(${res.packet.nextNeededPkt}): resending`, 'log-warn');
-                nextPkt = res.packet.nextNeededPkt;
-              }
-            } else {
-              consecTimeouts++;
-              log(`ACK ${res.reason} on pkt ${nextPkt} (${attempt}/5)`, 'log-warn');
-              if (consecTimeouts >= 2) {
-                log('2 consecutive ACK timeouts -> auto RE-SYNC', 'log-warn');
-                needSync = true;
-                break;
-              }
-            }
-          }
-
-          if (!pktDone && !needSync && !state.aborted) {
-            needSync = true;
-          }
-        }
-      }
-
-      async function finalizeReceivedSession(sess) {
-        const chunks = [];
-        for (let i = 1; i <= sess.totalPkts; i++) chunks.push(sess.packets.get(i));
-        const merged = new Uint8Array(chunks.reduce((a, c) => a + c.length, 0));
-        let off = 0;
-        for (const c of chunks) { merged.set(c, off); off += c.length; }
-
-        const finalBytes = await decompressPayload(merged, sess.isGzip);
-        const text = sess.isText ? new TextDecoder().decode(finalBytes) : null;
-
-        state.receivedOutput = { isText: sess.isText, filename: sess.filename, bytes: finalBytes, text };
-        RxStore.remove(sess.tid);
-
-        $('statPacket').textContent = `${sess.totalPkts} / ${sess.totalPkts}`;
-        setTurnState('done', 'COMPLETE');
-
-        const outBox = $('receivedOutputBox');
-        outBox.classList.add('visible');
-        if (sess.isText) {
-          $('receivedOutLabel').textContent = 'Decoded Text Message';
-          $('receivedOutMeta').textContent = formatBytes(finalBytes.length);
-          $('receivedTextContent').style.display = 'block';
-          $('receivedTextContent').textContent = text;
-          $('lblOutputAction').textContent = 'Copy Text';
-          setProgress(100, 'COMPLETE', `Decoded message (${formatBytes(finalBytes.length)}).`);
-        } else {
-          $('receivedOutLabel').textContent = sess.filename;
-          $('receivedOutMeta').textContent = formatBytes(finalBytes.length);
-          $('receivedTextContent').style.display = 'none';
-          $('lblOutputAction').textContent = 'Download File';
-          setProgress(100, 'COMPLETE', `Received ${sess.filename} (${formatBytes(finalBytes.length)}).`);
-        }
-        log(`RX COMPLETE: ${sess.isText ? 'Text' : sess.filename} (${finalBytes.length}B)`, 'log-ok');
-      }
-
-      async function runReceiver() {
-        const prof = PROFILES[state.speedKey];
-        const sr = state.audioCtx.sampleRate;
-        let activeSess = null;
-        let tStart = 0;
-        let bytesRx = 0;
-
-        setProgress(0, 'LISTENING', 'Listening for wideband 5-band SYNC_REQ...');
-        log('RX listening on 1220–2340 Hz...', 'log-rx');
-
-        while (!state.aborted) {
-          const res = await listenForFrameLive(8000);
-          if (!res.ok) continue;
-
-          const p = res.packet;
-          if (p.type === TYPE_SYNC_REQ) {
-            let sess = RxStore.load(p.tid);
-            if (!sess) {
-              sess = {
-                tid: p.tid,
-                totalPkts: p.totalPkts,
-                isText: p.isText,
-                isGzip: p.isGzip,
-                filename: p.filename,
-                packets: new Map()
-              };
-              RxStore.save(sess);
-            }
-            activeSess = sess;
-            if (!tStart) tStart = performance.now();
-            const nextNeeded = RxStore.nextNeeded(sess);
-            $('transferIdBadge').textContent = formatId(sess.tid);
-            $('metaName').textContent = sess.isText ? 'Text Message' : sess.filename;
-            $('metaSize').textContent = `${sess.totalPkts} pkts (${sess.isGzip ? 'gzip' : 'raw'})`;
-            $('statPacket').textContent = `${sess.packets.size} / ${sess.totalPkts}`;
-            log(`RX SYNC_REQ ${formatId(sess.tid)} -> TX SYNC_RES(${nextNeeded})`, 'log-ok');
-
-            await transmitPCM(encodeFrameToPCM(buildSyncRes(sess.tid, nextNeeded), sr, prof));
-            if (nextNeeded > sess.totalPkts) {
-              await finalizeReceivedSession(sess);
-              return;
-            }
-          } else if (p.type === TYPE_DATA && activeSess && p.tid === activeSess.tid) {
-            activeSess.packets.set(p.pktId, p.data);
-            RxStore.save(activeSess);
-            bytesRx += p.data.length;
-            const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
-            $('statSpeed').textContent = `${Math.round(bytesRx / elapsed)} B/s`;
-
-            const nextNeeded = RxStore.nextNeeded(activeSess);
-            const pct = (activeSess.packets.size / activeSess.totalPkts) * 100;
-            setProgress(pct, 'RECEIVING', `Saved pkt ${p.pktId}/${activeSess.totalPkts} -> ACK(${nextNeeded})`);
-            $('statPacket').textContent = `${activeSess.packets.size} / ${activeSess.totalPkts}`;
-            log(`RX DATA ${p.pktId} OK -> TX ACK(${nextNeeded})`, 'log-ok');
-
-            await transmitPCM(encodeFrameToPCM(buildAck(activeSess.tid, nextNeeded), sr, prof));
-            if (nextNeeded > activeSess.totalPkts) {
-              await finalizeReceivedSession(activeSess);
-              return;
-            }
-          }
-        }
-      }
-
-      async function runLoopbackSelfTest() {
-        await prepareCurrentPayload();
-        if (!state.prepared) {
-          const demo = `SonicBeam v4 Loopback OK!\n5-Band Wideband + Hamming(8,4) FEC verified.`;
-          await prepareBytes(true, 'msg.txt', new TextEncoder().encode(demo));
-        }
-
-        const { tid, isText, filename, payload, gzip, totalPkts } = state.prepared;
-        const prof = PROFILES[state.speedKey];
-        const sr = state.audioCtx.sampleRate;
-
-        $('transferIdBadge').textContent = formatId(tid);
-        setTurnState('tx', 'LOOPBACK TX/RX');
-        setProgress(5, 'LOOPBACK', 'Testing SYNC_REQ -> Goertzel -> Hamming(8,4)...');
-
-        const syncPCM = encodeFrameToPCM(buildSyncReq(tid, totalPkts, isText, gzip, filename), sr, prof);
-        const decSync = decodeFrameFromPCM(syncPCM, sr);
-        if (!decSync.ok) {
-          log(`Loopback SYNC_REQ failed: ${decSync.reason}`, 'log-err');
-          setProgress(0, 'FAIL', `Loopback failed (${decSync.reason})`);
-          return;
-        }
-
-        const rxSess = { tid, totalPkts, isText, isGzip: gzip, filename, packets: new Map() };
-        const resPCM = encodeFrameToPCM(buildSyncRes(tid, 1), sr, prof);
-        if (!decodeFrameFromPCM(resPCM, sr).ok) {
-          log('Loopback SYNC_RES failed', 'log-err');
-          return;
-        }
-        log(`Loopback SYNC OK ${formatId(tid)} (${totalPkts} pkts)`, 'log-ok');
-
-        const tStart = performance.now();
-        let bytesOk = 0;
-
-        for (let pktId = 1; pktId <= totalPkts && !state.aborted; pktId++) {
-          const chunk = payload.slice((pktId - 1) * prof.chunkBytes, pktId * prof.chunkBytes);
-          const dataPCM = encodeFrameToPCM(buildDataPkt(tid, pktId, chunk), sr, prof);
-          const decData = decodeFrameFromPCM(dataPCM, sr);
-          if (!decData.ok || decData.packet.pktId !== pktId) {
-            log(`Loopback DATA ${pktId} failed: ${decData.reason}`, 'log-err');
-            setProgress(0, 'FAIL', `Loopback failed on pkt ${pktId}`);
-            return;
-          }
-
-          rxSess.packets.set(pktId, decData.packet.data);
-          const nextNeeded = RxStore.nextNeeded(rxSess);
-          const ackPCM = encodeFrameToPCM(buildAck(tid, nextNeeded), sr, prof);
-          if (!decodeFrameFromPCM(ackPCM, sr).ok) {
-            log(`Loopback ACK ${pktId} failed`, 'log-err');
-            return;
-          }
-
-          bytesOk += chunk.length;
-          const elapsed = Math.max(0.05, (performance.now() - tStart) / 1000);
-          $('statSpeed').textContent = `${Math.round(bytesOk / elapsed)} B/s`;
-          $('statPacket').textContent = `${pktId} / ${totalPkts}`;
-          setProgress((pktId / totalPkts) * 95, 'LOOPBACK', `Verified pkt ${pktId}/${totalPkts} + ACK(${nextNeeded})`);
-          log(`Loopback pkt ${pktId}/${totalPkts} OK -> ACK(${nextNeeded})`, 'log-ok');
-          await sleep(16);
-        }
-
-        if (!state.aborted) {
-          await finalizeReceivedSession(rxSess);
-        }
-      }
-
-      /* =====================================================================
-       * 9. PAYLOAD PREP & UI EVENT WIRING
-       * ===================================================================== */
-      async function prepareBytes(isText, filename, rawBytes) {
-        const prof = PROFILES[state.speedKey];
-        const { data, gzip } = await compressPayload(rawBytes);
-        const totalPkts = Math.max(1, Math.min(250, Math.ceil(data.length / prof.chunkBytes)));
-        const tid = computeTransferId(isText, filename, rawBytes);
-
-        state.prepared = { tid, isText, filename, rawBytes, payload: data, gzip, totalPkts };
-        $('transferIdBadge').textContent = formatId(tid);
-        $('metaName').textContent = isText ? 'Text Message' : filename;
-        $('metaSize').textContent = `${formatBytes(data.length)} • ${totalPkts} pkt${totalPkts === 1 ? '' : 's'}${gzip ? ' (gzip)' : ''}`;
-        $('statPacket').textContent = `0 / ${totalPkts}`;
-        if (!isText) {
-          $('fileTitle').textContent = filename;
-          $('fileSubtitle').textContent = `${totalPkts} Hamming(8,4) packets ready`;
-        }
-        setProgress(0, 'READY', `Ready to beam ${isText ? 'message' : filename} (${totalPkts} pkts).`);
-      }
-
-      async function prepareCurrentPayload() {
-        if (state.mode !== 'send' && !state.loopback) return;
-        if (state.payloadMode === 'text') {
-          const val = $('textInput').value;
-          if (!val.trim()) {
-            state.prepared = null;
-            return;
-          }
-          await prepareBytes(true, 'msg.txt', new TextEncoder().encode(val));
-        }
-      }
-
       function setMode(mode) {
         state.mode = mode;
         $('modeSwitch').dataset.state = mode === 'send' ? 'left' : 'right';
@@ -2660,7 +2577,7 @@
         setTurnState('', 'IDLE');
         setProgress(0, 'READY', mode === 'send'
           ? 'Type a message or pick a file, then press Start.'
-          : 'Press Listen to wait for wideband 5-band SYNC_REQ.');
+          : 'Press Listen to wait for 90ms HELLO staircase.');
       }
 
       function setPayloadMode(pm) {
@@ -2673,23 +2590,20 @@
         if (pm === 'text') prepareCurrentPayload();
       }
 
-      function setSpeed(key) {
+      function setSpeed(fast) {
         if (state.running) return;
-        state.speedKey = key;
-        $('btnSpeedReliable').classList.toggle('active', key === 'reliable');
-        $('btnSpeedFast').classList.toggle('active', key === 'fast');
-        $('profileBadge').textContent = PROFILES[key].label;
-        if (state.prepared) {
-          prepareBytes(state.prepared.isText, state.prepared.filename, state.prepared.rawBytes);
-        }
+        state.fastMode = fast;
+        $('btnSpeedReliable').classList.toggle('active', !fast);
+        $('btnSpeedFast').classList.toggle('active', fast);
+        $('profileBadge').textContent = fast ? '70ms • 16B' : '90ms • 16B';
       }
 
       $('btnModeSend').addEventListener('click', () => setMode('send'));
       $('btnModeReceive').addEventListener('click', () => setMode('receive'));
       $('btnPayloadText').addEventListener('click', () => setPayloadMode('text'));
       $('btnPayloadFile').addEventListener('click', () => setPayloadMode('file'));
-      $('btnSpeedReliable').addEventListener('click', () => setSpeed('reliable'));
-      $('btnSpeedFast').addEventListener('click', () => setSpeed('fast'));
+      $('btnSpeedReliable').addEventListener('click', () => setSpeed(false));
+      $('btnSpeedFast').addEventListener('click', () => setSpeed(true));
 
       $('fileDropZone').addEventListener('click', () => $('fileInput').click());
       $('fileInput').addEventListener('change', async (e) => {
@@ -2721,15 +2635,6 @@
         log('Cleared saved resumable packets.', 'log-warn');
       });
 
-      $('btnLoopbackToggle').addEventListener('click', () => {
-        if (state.running) return;
-        state.loopback = !state.loopback;
-        $('btnLoopbackToggle').classList.toggle('active', state.loopback);
-        setProgress(0, 'READY', state.loopback
-          ? 'Loopback armed: press Start to verify 5-Band + Hamming(8,4) locally.'
-          : 'Type a message or pick a file, then press Start.');
-      });
-
       $('btnStart').addEventListener('click', async () => {
         if (state.running) return;
         state.aborted = false;
@@ -2740,21 +2645,24 @@
         setRunningUI(true);
 
         try {
-          await ensureAudio(!state.loopback);
-          if (state.loopback) await runLoopbackSelfTest();
-          else if (state.mode === 'send') await runSender();
+          await initAudioOnStart();
+          if (state.mode === 'send') await runSender();
           else await runReceiver();
         } catch (err) {
           log(`ERR: ${err.message}`, 'log-err');
           setProgress(0, 'ERROR', err.message);
           setTurnState('', 'ERROR');
         } finally {
+          state.rxActive = false;
+          state.onFrameCallback = null;
           setRunningUI(false);
         }
       });
 
       $('btnStop').addEventListener('click', () => {
         state.aborted = true;
+        state.rxActive = false;
+        state.onFrameCallback = null;
         setRunningUI(false);
         setTurnState('', 'IDLE');
         setProgress(parseFloat($('ringPct').textContent) || 0, 'PAUSED', 'Stopped — saved packets remain resumable.');
@@ -2818,7 +2726,7 @@
       });
 
       refreshCacheUI();
-      log('SonicBeam v4 ready (5-Band Sub-Octave + Hamming(8,4) FEC).', 'log-ok');
+      log('SonicBeam v5 ready. Press Start/Listen to initialize audio.', 'log-ok');
     })();
   </script>
 </body>
