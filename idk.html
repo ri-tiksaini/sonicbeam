@@ -19,9 +19,7 @@
       --grad: linear-gradient(135deg, #ff9058 0%, #ef3e86 52%, #8a42f6 100%);
       --coral: #ff9058;
       --pink: #ef3e86;
-      --violet: #8a42f6;
       --ok: #3cd48c;
-      --warn: #f5b642;
       --err: #ff5c72;
       --radius: 20px;
       --shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
@@ -126,8 +124,6 @@
     .pill.send { color: var(--text); border-color: rgba(255, 144, 88, 0.45); }
     .pill.listen .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
     .pill.listen { color: var(--text); border-color: rgba(60, 212, 140, 0.4); }
-    .pill.p2p .dot { background: var(--violet); box-shadow: 0 0 8px var(--violet); }
-    .pill.p2p { color: var(--text); border-color: rgba(138, 66, 246, 0.55); }
     .pill.done .dot { background: var(--ok); }
     .pill.done { color: var(--ok); border-color: rgba(60, 212, 140, 0.45); }
 
@@ -148,11 +144,11 @@
     /* Main Grid */
     .grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 16px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -172,6 +168,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .tag {
@@ -195,9 +192,9 @@
     .chip.locked { color: var(--ok); border-color: rgba(60, 212, 140, 0.45); background: rgba(60, 212, 140, 0.12); }
     .chip.noise { color: var(--err); border-color: rgba(255, 92, 114, 0.45); background: rgba(255, 92, 114, 0.12); }
     .chip.fixed { color: var(--coral); border-color: rgba(255, 144, 88, 0.45); background: rgba(255, 144, 88, 0.12); }
-    .chip.p2p { color: #c49dff; border-color: rgba(138, 66, 246, 0.5); background: rgba(138, 66, 246, 0.14); }
+    .chip.miss { color: var(--err); border-color: rgba(255, 92, 114, 0.45); background: rgba(255, 92, 114, 0.1); }
 
-    /* Segmented Switches */
+    /* Mode Switch */
     .seg {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -213,7 +210,7 @@
       background: transparent;
       color: var(--sub);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding: 9px 10px;
       border-radius: 10px;
@@ -225,23 +222,6 @@
       background: var(--grad);
       color: #fff;
       box-shadow: 0 6px 16px rgba(239, 62, 134, 0.28);
-    }
-
-    .seg.engine-seg {
-      border-radius: 12px;
-      padding: 3px;
-    }
-
-    .seg.engine-seg .seg-btn {
-      font-size: 0.78rem;
-      padding: 7px 10px;
-      border-radius: 9px;
-    }
-
-    .seg.engine-seg .seg-btn.active {
-      background: #34343c;
-      color: var(--text);
-      box-shadow: none;
     }
 
     .sub-tabs {
@@ -274,12 +254,12 @@
     /* Inputs */
     textarea.input-box {
       width: 100%;
-      min-height: 96px;
+      min-height: 86px;
       resize: vertical;
       background: var(--inset);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       color: var(--text);
       font-family: inherit;
       font-size: 0.92rem;
@@ -292,7 +272,7 @@
       border: 1px dashed #46464f;
       background: var(--inset);
       border-radius: 14px;
-      padding: 18px 14px;
+      padding: 16px 14px;
       text-align: center;
       cursor: pointer;
       display: flex;
@@ -325,9 +305,12 @@
       color: var(--sub);
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .ctrl select {
+    .ctrl select, .ctrl input {
       background: transparent;
       border: none;
       color: var(--text);
@@ -335,33 +318,96 @@
       font-size: 0.83rem;
       font-weight: 600;
       outline: none;
+      width: 100%;
+    }
+
+    .ctrl select { cursor: pointer; }
+    .ctrl select option { background: #262629; color: #f4f4f6; }
+    .ctrl input::placeholder { color: var(--muted); font-weight: 400; }
+
+    .tiny-link {
+      border: none;
+      background: none;
+      color: var(--coral);
+      font-size: 0.68rem;
+      font-weight: 600;
       cursor: pointer;
-    }
-
-    .ctrl select option {
-      background: #262629;
-      color: #f4f4f6;
-    }
-
-    .fast-strip {
-      background: var(--inset);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--sub);
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .mini-info {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--sub);
       padding: 0 2px;
+    }
+
+    /* Package Tracker */
+    .pkg-box {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pkg-missing-txt {
+      font-size: 0.72rem;
+      color: var(--err);
+      word-break: break-word;
+    }
+
+    .pkg-missing-txt.ok { color: var(--ok); }
+
+    .pkg-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 98px;
+      overflow-y: auto;
+    }
+
+    .pkg-cell {
+      min-width: 28px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 6px;
+      border: 1px solid #34343a;
+      background: #17171a;
+      color: var(--sub);
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .pkg-cell.clickable { cursor: pointer; }
+    .pkg-cell.clickable:hover { border-color: var(--coral); color: var(--text); }
+    .pkg-cell.got, .pkg-cell.sent { background: rgba(60, 212, 140, 0.16); border-color: rgba(60, 212, 140, 0.5); color: var(--ok); }
+    .pkg-cell.miss { background: rgba(255, 92, 114, 0.16); border-color: rgba(255, 92, 114, 0.55); color: var(--err); }
+    .pkg-cell.sending { background: var(--grad); border-color: transparent; color: #fff; }
+    .pkg-cell.pick { background: rgba(255, 144, 88, 0.22); border-color: var(--coral); color: #ffd4bd; }
+
+    #pkgMapCanvas {
+      width: 100%;
+      height: 24px;
+      border-radius: 6px;
+      background: #17171a;
+      display: block;
     }
 
     /* Receive Output */
@@ -376,8 +422,8 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
-      min-height: 112px;
-      max-height: 195px;
+      min-height: 98px;
+      max-height: 175px;
       overflow-y: auto;
       font-size: 0.9rem;
       line-height: 1.5;
@@ -388,7 +434,7 @@
 
     .data-screen img {
       max-width: 100%;
-      max-height: 160px;
+      max-height: 150px;
       border-radius: 10px;
       display: block;
       margin-top: 6px;
@@ -396,6 +442,7 @@
 
     .data-screen .live-chunk { color: var(--coral); }
     .data-screen .verified-chunk { color: var(--ok); }
+    .data-screen .gap-tag { color: var(--err); font-size: 0.76rem; }
     .data-screen .placeholder { color: var(--muted); }
 
     .action-row {
@@ -548,7 +595,7 @@
       display: grid;
       grid-template-columns: repeat(32, 1fr);
       gap: 3px;
-      height: 66px;
+      height: 64px;
       align-items: end;
     }
 
@@ -574,14 +621,8 @@
       transition: height 0.05s linear;
     }
 
-    .b-fill.pilot {
-      background: #3cd48c;
-    }
-
-    .b-fill.hot {
-      background: #ffffff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
-    }
+    .b-fill.pilot { background: #3cd48c; }
+    .b-fill.hot { background: #ffffff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.75); }
 
     .bits-header {
       display: flex;
@@ -596,7 +637,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 11px 13px;
-      height: 84px;
+      height: 80px;
       overflow-y: auto;
       font-size: 0.77rem;
       line-height: 1.62;
@@ -615,7 +656,7 @@
       font-weight: 600;
     }
 
-    /* Modals */
+    /* QR Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -635,7 +676,7 @@
       border-radius: 22px;
       padding: 20px;
       width: 100%;
-      max-width: 330px;
+      max-width: 320px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -650,19 +691,6 @@
       width: 210px;
       height: 210px;
       image-rendering: pixelated;
-    }
-
-    .code-box {
-      width: 100%;
-      min-height: 66px;
-      background: var(--inset);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 11px;
-      color: var(--text);
-      font-size: 0.74rem;
-      outline: none;
-      resize: none;
     }
 
     .hidden { display: none !important; }
@@ -689,17 +717,11 @@
 
     <!-- Main Workspace -->
     <main class="grid">
-      <!-- Left Card: Controls & Payload -->
+      <!-- Left Card: Send / Receive + Package Tracker -->
       <section class="card">
         <div class="seg">
           <button class="seg-btn active" id="sendModeBtn" type="button">Send</button>
           <button class="seg-btn" id="recvModeBtn" type="button">Receive</button>
-        </div>
-
-        <!-- Integrated Engine Switch -->
-        <div class="seg engine-seg">
-          <button class="seg-btn active" id="engFastBtn" type="button">Fast Link · Sound + P2P</button>
-          <button class="seg-btn" id="engOfdmBtn" type="button">Pure Sound · OFDM</button>
         </div>
 
         <!-- Send Panel -->
@@ -715,15 +737,39 @@
 
           <div id="fileWrap" class="hidden">
             <div class="drop" id="dropZone">
-              <div class="drop-main" id="fileLabel">Choose any file</div>
-              <div class="drop-sub" id="fileSub">Large files supported</div>
+              <div class="drop-main" id="fileLabel">Choose file</div>
+              <div class="drop-sub" id="fileSub">Tap or drop</div>
               <input type="file" id="fileInput" class="hidden" />
             </div>
           </div>
 
           <div class="mini-info mono">
             <span id="sizeInfo">14 B</span>
-            <span id="partInfo">P2P stream</span>
+            <span id="partInfo">1 part</span>
+          </div>
+
+          <!-- Manual Package Controls (Start From # / Resend Lost #) -->
+          <div class="controls-row">
+            <div class="ctrl">
+              <label for="fromPkgInput">Start From #</label>
+              <input type="number" id="fromPkgInput" class="mono" min="0" value="1" />
+            </div>
+            <div class="ctrl">
+              <label for="onlyPkgInput">
+                <span>Only Lost #</span>
+                <button type="button" class="tiny-link" id="clearOnlyBtn">Clear</button>
+              </label>
+              <input type="text" id="onlyPkgInput" class="mono" placeholder="e.g. 2, 5, 8" />
+            </div>
+          </div>
+
+          <!-- Sender Package Tracker -->
+          <div class="pkg-box">
+            <div class="pkg-top">
+              <span class="tag">Packages (Tap to pick)</span>
+              <span class="chip mono" id="txTrackChip">1 total</span>
+            </div>
+            <div class="pkg-grid mono" id="txPkgGrid"></div>
           </div>
         </div>
 
@@ -739,16 +785,21 @@
             <button class="act-btn primary" id="saveBtn" type="button" disabled>Save</button>
             <button class="act-btn secondary" id="resetBtn" type="button">Reset</button>
           </div>
+
+          <!-- Receiver Package Tracker -->
+          <div class="pkg-box">
+            <div class="pkg-top">
+              <span class="tag">Packages</span>
+              <span class="chip mono" id="rxTrackChip">0 / 0</span>
+            </div>
+            <div class="pkg-missing-txt mono" id="rxMissingTxt">No packages yet</div>
+            <div class="pkg-grid mono" id="rxPkgGrid"></div>
+            <canvas id="pkgMapCanvas" class="hidden" width="400" height="24"></canvas>
+          </div>
         </div>
 
-        <!-- Fast Link Bar -->
-        <div id="fastConfig" class="fast-strip">
-          <span id="fastHint">Air sound pairs devices, then streams fast.</span>
-          <button class="btn-ghost" id="manualPairBtn" type="button">Manual</button>
-        </div>
-
-        <!-- Pure Sound OFDM Controls -->
-        <div id="ofdmConfig" class="controls-row hidden">
+        <!-- Speed & Error Fix Controls (Hyper 850 removed) -->
+        <div class="controls-row">
           <div class="ctrl">
             <label for="speedSelect">Speed</label>
             <select id="speedSelect" class="mono">
@@ -756,7 +807,6 @@
               <option value="normal">Normal · ~340 B/s</option>
               <option value="fast">Fast · ~520 B/s</option>
               <option value="turbo">Turbo · ~650 B/s</option>
-              <option value="hyper">Hyper · ~850 B/s</option>
             </select>
           </div>
           <div class="ctrl">
@@ -814,8 +864,8 @@
 
           <div class="stats">
             <div class="stat">
-              <div class="stat-k" id="stat1Key">Data</div>
-              <div class="stat-v mono" id="stat1Val">0 / 0</div>
+              <div class="stat-k">Parts</div>
+              <div class="stat-v mono" id="statParts">0 / 0</div>
             </div>
             <div class="stat">
               <div class="stat-k">Rate</div>
@@ -833,7 +883,7 @@
     <!-- Bottom Card: Live Spectrum & Live Bits -->
     <section class="card">
       <div class="bits-header">
-        <span class="tag" id="bitsTitle">Live Bits</span>
+        <span class="tag" id="bitsTitle">Sending Bits</span>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="chip mono" id="fixChip">—</span>
           <span class="chip mono" id="activeBitChip">00000000</span>
@@ -851,25 +901,11 @@
   <!-- QR Modal -->
   <div class="modal" id="qrModal">
     <div class="modal-box">
-      <span class="tag" style="color:var(--text);">Open on Phone</span>
+      <span class="tag" style="color:var(--text);">Scan QR</span>
       <canvas id="qrCanvas" width="210" height="210"></canvas>
       <div style="display:flex;gap:8px;width:100%;">
         <button class="act-btn primary" id="copyUrlBtn" type="button" style="flex:1;">Copy Link</button>
         <button class="act-btn secondary" id="closeQrBtn" type="button" style="flex:1;">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Manual Pair Fallback Modal (only if air reply is blocked) -->
-  <div class="modal" id="manualModal">
-    <div class="modal-box">
-      <span class="tag" style="color:var(--text);">Manual Pair Code</span>
-      <textarea class="code-box mono" id="localCodeBox" readonly placeholder="Start Fast Link first..."></textarea>
-      <button class="act-btn secondary" id="copyCodeBtn" type="button" style="width:100%;">Copy My Code</button>
-      <textarea class="code-box mono" id="remoteCodeBox" placeholder="Paste other device code here..."></textarea>
-      <div style="display:flex;gap:8px;width:100%;">
-        <button class="act-btn primary" id="applyCodeBtn" type="button" style="flex:1;">Connect</button>
-        <button class="act-btn secondary" id="closeManualBtn" type="button" style="flex:1;">Close</button>
       </div>
     </div>
   </div>
@@ -879,24 +915,23 @@
     'use strict';
 
     /* =====================================================================
-     * 1. CANONICAL OFDM CONSTANTS (48 kHz FIXED MODEM CLOCK)
+     * 1. PURE SOUND OFDM CONSTANTS (48 kHz CANONICAL CLOCK)
      * ===================================================================== */
     const MODEM_SR = 48000;
     const N_FFT = 512;
-    const RING_LEN = 524288; // ~10.9 s @ 48 kHz
+    const RING_LEN = 524288;
 
     const OFDM_MODES = {
-      safe:   { id: 0, startBin: 16, bins: 32, pilotStep: 8, bps: 1, cp: 320, chunk: 72,  rs: 8  },
-      normal: { id: 1, startBin: 16, bins: 32, pilotStep: 8, bps: 2, cp: 256, chunk: 120, rs: 16 },
-      fast:   { id: 2, startBin: 16, bins: 48, pilotStep: 8, bps: 2, cp: 192, chunk: 160, rs: 16 },
-      turbo:  { id: 3, startBin: 16, bins: 48, pilotStep: 8, bps: 2, cp: 128, chunk: 192, rs: 16 },
-      hyper:  { id: 4, startBin: 16, bins: 48, pilotStep: 8, bps: 3, cp: 128, chunk: 208, rs: 24 }
+      safe:   { startBin: 16, bins: 32, pilotStep: 8, bps: 1, cp: 320, chunk: 72,  rs: 8  },
+      normal: { startBin: 16, bins: 32, pilotStep: 8, bps: 2, cp: 256, chunk: 120, rs: 16 },
+      fast:   { startBin: 16, bins: 48, pilotStep: 8, bps: 2, cp: 192, chunk: 160, rs: 16 },
+      turbo:  { startBin: 16, bins: 48, pilotStep: 8, bps: 2, cp: 128, chunk: 192, rs: 16 }
     };
 
     const RS_TABLE = [0, 8, 16, 24];
     const FRAME_MAGIC = 0x5A;
     const WHITEN = [0x5A, 0xA5, 0x3C, 0xC3, 0x96, 0x69, 0xF0, 0x0F];
-    const PKT = { META: 1, TEXT: 2, FILE: 3, SIGNAL: 4 };
+    const PKT = { META: 1, TEXT: 2, FILE: 3 };
 
     /* =====================================================================
      * 2. UI & STATE
@@ -908,8 +943,6 @@
       statusText: $('statusText'),
       sendModeBtn: $('sendModeBtn'),
       recvModeBtn: $('recvModeBtn'),
-      engFastBtn: $('engFastBtn'),
-      engOfdmBtn: $('engOfdmBtn'),
       sendPanel: $('sendPanel'),
       recvPanel: $('recvPanel'),
       msgTabBtn: $('msgTabBtn'),
@@ -923,15 +956,20 @@
       fileInput: $('fileInput'),
       sizeInfo: $('sizeInfo'),
       partInfo: $('partInfo'),
+      fromPkgInput: $('fromPkgInput'),
+      onlyPkgInput: $('onlyPkgInput'),
+      clearOnlyBtn: $('clearOnlyBtn'),
+      txTrackChip: $('txTrackChip'),
+      txPkgGrid: $('txPkgGrid'),
       rxFileTag: $('rxFileTag'),
       liveDataBox: $('liveDataBox'),
       copyBtn: $('copyBtn'),
       saveBtn: $('saveBtn'),
       resetBtn: $('resetBtn'),
-      fastConfig: $('fastConfig'),
-      fastHint: $('fastHint'),
-      manualPairBtn: $('manualPairBtn'),
-      ofdmConfig: $('ofdmConfig'),
+      rxTrackChip: $('rxTrackChip'),
+      rxMissingTxt: $('rxMissingTxt'),
+      rxPkgGrid: $('rxPkgGrid'),
+      pkgMapCanvas: $('pkgMapCanvas'),
       speedSelect: $('speedSelect'),
       fecSelect: $('fecSelect'),
       ringArc: $('ringArc'),
@@ -941,8 +979,7 @@
       stopBtn: $('stopBtn'),
       qrHwBtn: $('qrHwBtn'),
       qrTopBtn: $('qrTopBtn'),
-      stat1Key: $('stat1Key'),
-      stat1Val: $('stat1Val'),
+      statParts: $('statParts'),
       statRate: $('statRate'),
       statSignal: $('statSignal'),
       bitsTitle: $('bitsTitle'),
@@ -953,16 +990,9 @@
       qrModal: $('qrModal'),
       qrCanvas: $('qrCanvas'),
       copyUrlBtn: $('copyUrlBtn'),
-      closeQrBtn: $('closeQrBtn'),
-      manualModal: $('manualModal'),
-      localCodeBox: $('localCodeBox'),
-      copyCodeBtn: $('copyCodeBtn'),
-      remoteCodeBox: $('remoteCodeBox'),
-      applyCodeBtn: $('applyCodeBtn'),
-      closeManualBtn: $('closeManualBtn')
+      closeQrBtn: $('closeQrBtn')
     };
 
-    // Build 32 spectrum bars
     const barEls = [];
     for (let i = 0; i < 32; i++) {
       const tr = document.createElement('div');
@@ -975,10 +1005,9 @@
     }
 
     const state = {
-      mode: 'send',      // 'send' | 'recv'
-      engine: 'fast',    // 'fast' | 'ofdm'
-      sendKind: 'text',  // 'text' | 'file'
-      file: null,        // native File object (zero-copy streaming for large files!)
+      mode: 'send',
+      sendKind: 'text',
+      file: null,
       running: false,
       abortCtrl: null,
       audioCtx: null,
@@ -987,33 +1016,28 @@
       hwSr: 48000,
       resampPos: 0,
       resampPrev: 0,
-      rxMutedUntilMs: 0,
       txSpectrum: new Float32Array(32),
       rxSpectrum: new Float32Array(32),
       bitHtml: [],
       rsFixedTotal: 0,
-      // OFDM RX session
-      rxSession: null,
-      rxFinal: null,     // { filename, mime, isText, blob, text, objUrl }
-      rxStartTime: 0,
-      // WebRTC P2P session
-      pc: null,
-      dc: null,
-      localSignalB64: '',
-      pendingManualSignal: null
+      // Sender tracker
+      txSentSet: new Set(),
+      txActiveSeq: null,
+      // Receiver tracker & payload
+      rxSession: null, // { tid, filename, mime, isText, hasMeta, total, highestSeq, pkts: {} }
+      rxFinal: null,
+      rxStartTime: 0
     };
 
     function fmtBytes(n) {
       if (n < 1024) return `${n} B`;
       if (n < 1048576) return `${(n / 1024).toFixed(1)} KB`;
-      if (n < 1073741824) return `${(n / 1048576).toFixed(2)} MB`;
-      return `${(n / 1073741824).toFixed(2)} GB`;
+      return `${(n / 1048576).toFixed(2)} MB`;
     }
 
     function fmtRate(bps) {
       if (bps < 1024) return `${bps.toFixed(0)} B/s`;
-      if (bps < 1048576) return `${(bps / 1024).toFixed(1)} KB/s`;
-      return `${(bps / 1048576).toFixed(2)} MB/s`;
+      return `${(bps / 1024).toFixed(1)} KB/s`;
     }
 
     function setPill(cls, text) {
@@ -1061,19 +1085,6 @@
       ui.bitsStream.scrollTop = ui.bitsStream.scrollHeight;
       ui.activeBitChip.textContent = bits;
       if (chipLabel !== undefined) ui.fixChip.textContent = chipLabel;
-    }
-
-    function bytesToB64(bytes) {
-      let s = '';
-      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
-      return btoa(s);
-    }
-
-    function b64ToBytes(b64) {
-      const s = atob(b64.trim());
-      const out = new Uint8Array(s.length);
-      for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
-      return out;
     }
 
     /* =====================================================================
@@ -1130,7 +1141,7 @@
     }
 
     /* =====================================================================
-     * 4. REED-SOLOMON GF(256) (ENCODE + BM + CHIEN + FORNEY) + CRC-16
+     * 4. REED-SOLOMON GF(256) + CRC-16
      * ===================================================================== */
     const GF_EXP = new Uint8Array(512);
     const GF_LOG = new Uint8Array(256);
@@ -1263,41 +1274,8 @@
     }
 
     /* =====================================================================
-     * 5. PURE SOUND OFDM MODULATOR (SCHMIDL-COX + ZC REF + DIFFERENTIAL PSK)
+     * 5. PURE SOUND OFDM MODULATOR & DECODER
      * ===================================================================== */
-    function buildOfdmProfile(cfg) {
-      const allBins = Array.from({ length: cfg.bins }, (_, i) => cfg.startBin + i);
-      const pilotIdx = [];
-      const dataIdx = [];
-      for (let i = 0; i < cfg.bins; i++) {
-        if (i % cfg.pilotStep === 0) pilotIdx.push(i);
-        else dataIdx.push(i);
-      }
-      const evenBins = [];
-      for (let i = 0; i < cfg.bins; i += 2) evenBins.push(cfg.startBin + i);
-
-      // Low-PAPR Zadoff-Chu phases
-      const scRe = new Float64Array(evenBins.length);
-      const scIm = new Float64Array(evenBins.length);
-      for (let i = 0; i < evenBins.length; i++) {
-        const ph = (Math.PI * i * (i + 1)) / evenBins.length;
-        scRe[i] = Math.cos(ph); scIm[i] = Math.sin(ph);
-      }
-
-      const refRe = new Float64Array(cfg.bins);
-      const refIm = new Float64Array(cfg.bins);
-      for (let i = 0; i < cfg.bins; i++) {
-        const ph = (Math.PI * i * (i + 1)) / cfg.bins;
-        refRe[i] = Math.cos(ph); refIm[i] = Math.sin(ph);
-      }
-
-      const scSym = synthOfdmSymbol(evenBins, scRe, scIm, cfg.cp);
-      const refSym = synthOfdmSymbol(allBins, refRe, refIm, cfg.cp);
-      const refBody = refSym.subarray(cfg.cp);
-
-      return { cfg, allBins, pilotIdx, dataIdx, refRe, refIm, scSym, refSym, refBody, symLen: N_FFT + cfg.cp };
-    }
-
     function synthOfdmSymbol(bins, cRe, cIm, cp) {
       const re = new Float64Array(N_FFT);
       const im = new Float64Array(N_FFT);
@@ -1313,7 +1291,6 @@
       const out = new Float32Array(cp + N_FFT);
       for (let i = 0; i < cp; i++) out[i] = re[N_FFT - cp + i] * scale;
       for (let i = 0; i < N_FFT; i++) out[cp + i] = re[i] * scale;
-      // Smooth 12-sample edge taper to eliminate clicks
       const tN = 12;
       for (let i = 0; i < tN; i++) {
         const w = 0.5 * (1 - Math.cos((Math.PI * i) / tN));
@@ -1321,6 +1298,32 @@
         out[out.length - 1 - i] *= w;
       }
       return out;
+    }
+
+    function buildOfdmProfile(cfg) {
+      const allBins = Array.from({ length: cfg.bins }, (_, i) => cfg.startBin + i);
+      const pilotIdx = [], dataIdx = [], evenBins = [];
+      for (let i = 0; i < cfg.bins; i++) {
+        if (i % cfg.pilotStep === 0) pilotIdx.push(i);
+        else dataIdx.push(i);
+        if (i % 2 === 0) evenBins.push(cfg.startBin + i);
+      }
+
+      const scRe = new Float64Array(evenBins.length), scIm = new Float64Array(evenBins.length);
+      for (let i = 0; i < evenBins.length; i++) {
+        const ph = (Math.PI * i * (i + 1)) / evenBins.length;
+        scRe[i] = Math.cos(ph); scIm[i] = Math.sin(ph);
+      }
+
+      const refRe = new Float64Array(cfg.bins), refIm = new Float64Array(cfg.bins);
+      for (let i = 0; i < cfg.bins; i++) {
+        const ph = (Math.PI * i * (i + 1)) / cfg.bins;
+        refRe[i] = Math.cos(ph); refIm[i] = Math.sin(ph);
+      }
+
+      const scSym = synthOfdmSymbol(evenBins, scRe, scIm, cfg.cp);
+      const refSym = synthOfdmSymbol(allBins, refRe, refIm, cfg.cp);
+      return { cfg, allBins, pilotIdx, dataIdx, refRe, refIm, scSym, refSym, refBody: refSym.subarray(cfg.cp), symLen: N_FFT + cfg.cp };
     }
 
     const PROFILE_CACHE = {};
@@ -1332,12 +1335,11 @@
     function buildOfdmFrameBytes(type, tid, seq, total, payload, rsNsym) {
       const p = payload || new Uint8Array(0);
       const rsCode = RS_TABLE.indexOf(rsNsym);
-      const safeRsCode = rsCode >= 0 ? rsCode : 1;
+      const safeRsCode = rsCode >= 0 ? rsCode : 0;
       const actualRs = RS_TABLE[safeRsCode];
 
       const body = new Uint8Array(11 + p.length);
       body[0] = FRAME_MAGIC;
-      body[1] = (type & 7) | ((safeRsCode & 3) << 3);
       body[2] = (tid >> 8) & 0xFF;
       body[3] = tid & 0xFF;
       body[4] = (seq >> 8) & 0xFF;
@@ -1345,6 +1347,8 @@
       body[6] = (total >> 8) & 0xFF;
       body[7] = total & 0xFF;
       body[8] = p.length & 0xFF;
+      const hdrChk = (type ^ safeRsCode ^ body[4] ^ body[5] ^ body[6] ^ body[7] ^ body[8]) & 7;
+      body[1] = (type & 7) | ((safeRsCode & 3) << 3) | (hdrChk << 5);
       body.set(p, 9);
       const c = crc16(body.subarray(0, 9 + p.length));
       body[9 + p.length] = (c >> 8) & 0xFF;
@@ -1353,9 +1357,8 @@
       return { frame: rsEncode(body, actualRs), payloadLen: p.length, nsym: actualRs, type };
     }
 
-    const GRAY2_COS = [1, 0, 0, -1]; // 0->0, 1->+90, 2->-90, 3->180
+    const GRAY2_COS = [1, 0, 0, -1];
     const GRAY2_SIN = [0, 1, -1, 0];
-    const GRAY3_ANG = [0, 1, 3, 2, 7, 6, 4, 5].map(k => (k * Math.PI) / 4); // map 3-bit value -> angle
 
     function modulateOfdmPacket(built, profileKey) {
       const prof = getProfile(profileKey);
@@ -1370,8 +1373,7 @@
       const numSyms = Math.ceil(bits.length / bitsPerSym);
       while (bits.length < numSyms * bitsPerSym) bits.push(0);
 
-      const totalSamples = (2 + numSyms) * prof.symLen;
-      const out = new Float32Array(totalSamples);
+      const out = new Float32Array((2 + numSyms) * prof.symLen);
       out.set(prof.scSym, 0);
       out.set(prof.refSym, prof.symLen);
 
@@ -1388,18 +1390,12 @@
           const idx = prof.dataIdx[d];
           let g = 0;
           for (let k = 0; k < cfg.bps; k++) g = (g << 1) | bits[bp++];
-          let dr = 1, di = 0;
-          if (cfg.bps === 1) { dr = g ? -1 : 1; di = 0; }
-          else if (cfg.bps === 2) { dr = GRAY2_COS[g]; di = GRAY2_SIN[g]; }
-          else { const a = GRAY3_ANG[g]; dr = Math.cos(a); di = Math.sin(a); }
-
-          const nr = prevRe[idx] * dr - prevIm[idx] * di;
-          const ni = prevRe[idx] * di + prevIm[idx] * dr;
-          curRe[idx] = nr;
-          curIm[idx] = ni;
+          const dr = cfg.bps === 1 ? (g ? -1 : 1) : GRAY2_COS[g];
+          const di = cfg.bps === 1 ? 0 : GRAY2_SIN[g];
+          curRe[idx] = prevRe[idx] * dr - prevIm[idx] * di;
+          curIm[idx] = prevRe[idx] * di + prevIm[idx] * dr;
         }
-        const sym = synthOfdmSymbol(prof.allBins, curRe, curIm, cfg.cp);
-        out.set(sym, (2 + s) * prof.symLen);
+        out.set(synthOfdmSymbol(prof.allBins, curRe, curIm, cfg.cp), (2 + s) * prof.symLen);
         prevRe.set(curRe);
         prevIm.set(curIm);
       }
@@ -1407,23 +1403,18 @@
       return { samples: out, numSyms, symLen: prof.symLen, rawBytes: built.frame, payloadLen: built.payloadLen, type: built.type };
     }
 
-    /* =====================================================================
-     * 6. STREAMING PURE SOUND OFDM DECODER (O(1) SCHMIDL-COX + PILOT TRACK)
-     * ===================================================================== */
     class OfdmDecoder {
       constructor() {
         this.ring = new Float32Array(RING_LEN);
         this.writeAbs = 0;
         this.profile = getProfile('safe');
-
-        // Running Schmidl-Cox O(1) sliding correlation (L = 256)
         this.scP = 0;
         this.scR = 0;
         this.floorR = 0.0005;
         this.calibrating = false;
         this.calVals = [];
 
-        this.state = 'SEARCH'; // 'SEARCH' | 'PEAK' | 'WAIT_REF' | 'DECODING'
+        this.state = 'SEARCH';
         this.platStart = 0;
         this.platEnd = 0;
         this.platLimit = 0;
@@ -1475,15 +1466,14 @@
         this.scR = r;
       }
 
-      push(samples48k, isMuted) {
+      push(samples48k) {
         const L = N_FFT >> 1;
         const mask = RING_LEN - 1;
         const prof = this.profile;
 
         for (let i = 0; i < samples48k.length; i++) {
-          const val = isMuted ? 0 : samples48k[i];
-          const wIdx = this.writeAbs & mask;
-          this.ring[wIdx] = val;
+          const val = samples48k[i];
+          this.ring[this.writeAbs & mask] = val;
 
           const old1 = this.writeAbs >= L ? this.ring[(this.writeAbs - L) & mask] : 0;
           const old2 = this.writeAbs >= 2 * L ? this.ring[(this.writeAbs - 2 * L) & mask] : 0;
@@ -1492,8 +1482,6 @@
           this.writeAbs++;
 
           if ((this.writeAbs & 16383) === 0) this.recomputeSC();
-
-          if (isMuted) continue;
 
           if (this.calibrating) {
             if ((this.writeAbs & 255) === 0) this.calVals.push(Math.max(0, this.scR));
@@ -1518,33 +1506,21 @@
             }
           } else if (this.state === 'PEAK') {
             const M = this.scP / (this.scR + 1e-9);
-            if (M > 0.55) {
-              this.platEnd = this.writeAbs;
-            }
+            if (M > 0.55) this.platEnd = this.writeAbs;
             if (this.writeAbs >= this.platLimit) {
-              // Plateau spans [t0+512 .. t0+cp+512]; midpoint + 1.5*cp lands on refBody start
               const mid = (this.platStart + this.platEnd) >> 1;
               this.refEstStart = mid + Math.round(1.5 * prof.cfg.cp);
               this.state = 'WAIT_REF';
             }
           } else if (this.state === 'WAIT_REF') {
-            const needAbs = this.refEstStart + N_FFT + prof.cfg.cp + 8;
-            if (this.writeAbs >= needAbs) {
+            if (this.writeAbs >= this.refEstStart + N_FFT + prof.cfg.cp + 8) {
               this.lockReference();
             }
           }
         }
 
-        if (isMuted) {
-          if (this.state !== 'SEARCH') this.resetSearch();
-          return;
-        }
+        if (this.state === 'DECODING') this.demodAvailableSymbols();
 
-        if (this.state === 'DECODING') {
-          this.demodAvailableSymbols();
-        }
-
-        // Update live 32-bar spectrum ~30 times/sec
         this.specCounter += samples48k.length;
         if (this.specCounter >= 1536 && this.writeAbs >= N_FFT) {
           this.specCounter = 0;
@@ -1576,7 +1552,6 @@
         const halfSearch = prof.cfg.cp;
         const refBody = prof.refBody;
 
-        // Coarse search (step 4) then fine search (step 1) -> ultra fast
         let bestOff = 0, bestCorr = -1;
         for (let sh = -halfSearch; sh <= halfSearch; sh += 4) {
           const st = this.refEstStart + sh;
@@ -1595,7 +1570,6 @@
         }
 
         this.refStartAbs = this.refEstStart + bestOff;
-        // FFT reference symbol
         for (let i = 0; i < N_FFT; i++) {
           this.fftRe[i] = this.ring[(this.refStartAbs + i) & mask];
           this.fftIm[i] = 0;
@@ -1644,13 +1618,11 @@
           for (let i = 0; i < bins.length; i++) {
             const cr = this.fftRe[bins[i]], ci = this.fftIm[bins[i]];
             curRe[i] = cr; curIm[i] = ci;
-            // Z = cur * conj(prev)
             const pr = this.prevYRe[i], pi = this.prevYIm[i];
             diffRe[i] = cr * pr + ci * pi;
             diffIm[i] = ci * pr - cr * pi;
           }
 
-          // Pilot-assisted common phase + linear clock-drift slope removal
           const pIdx = prof.pilotIdx;
           const pAng = new Float64Array(pIdx.length);
           const pW = new Float64Array(pIdx.length);
@@ -1664,10 +1636,7 @@
             }
             pAng[k] = a;
             const w = Math.hypot(diffRe[idx], diffIm[idx]) + 1e-9;
-            pW[k] = w;
-            wSum += w;
-            xSum += w * idx;
-            ySum += w * a;
+            pW[k] = w; wSum += w; xSum += w * idx; ySum += w * a;
           }
           const xm = xSum / wSum, ym = ySum / wSum;
           let num = 0, den = 1e-9;
@@ -1679,7 +1648,6 @@
           const slope = num / den;
           const intercept = ym - slope * xm;
 
-          // Slice data subcarriers
           const dIdx = prof.dataIdx;
           for (let k = 0; k < dIdx.length; k++) {
             const idx = dIdx[k];
@@ -1691,15 +1659,9 @@
 
             if (cfg.bps === 1) {
               this.pushBit(Math.abs(ang) > Math.PI * 0.5 ? 1 : 0);
-            } else if (cfg.bps === 2) {
+            } else {
               const q = ((Math.round(ang / (Math.PI * 0.5)) % 4) + 4) % 4;
               const inv = [0, 1, 3, 2][q];
-              this.pushBit((inv >> 1) & 1);
-              this.pushBit(inv & 1);
-            } else {
-              const q = ((Math.round(ang / (Math.PI * 0.25)) % 8) + 8) % 8;
-              const inv = [0, 1, 3, 2, 6, 7, 5, 4][q];
-              this.pushBit((inv >> 2) & 1);
               this.pushBit((inv >> 1) & 1);
               this.pushBit(inv & 1);
             }
@@ -1721,11 +1683,8 @@
         const rawB = bIdx === 0 ? this.bitAcc : (this.bitAcc ^ WHITEN[(bIdx - 1) % WHITEN.length]);
         this.bytes.push(rawB);
 
-        // Live bit stream update
         const inPayload = this.hdr && bIdx >= 9 && bIdx < 9 + this.hdr.len;
-        if ((bIdx & 1) === 0 || inPayload) {
-          pushLiveByteBits(rawB, inPayload);
-        }
+        if ((bIdx & 1) === 0 || inPayload) pushLiveByteBits(rawB, inPayload);
 
         if (bIdx === 0 && rawB !== FRAME_MAGIC) {
           this.resetSearch();
@@ -1735,20 +1694,21 @@
         if (bIdx === 8) {
           const type = this.bytes[1] & 7;
           const rsCode = (this.bytes[1] >> 3) & 3;
+          const hdrChk = (this.bytes[1] >> 5) & 7;
           const nsym = RS_TABLE[rsCode];
           const len = this.bytes[8];
-          if (type < 1 || type > 4 || len > 220) {
+          const expChk = (type ^ rsCode ^ this.bytes[4] ^ this.bytes[5] ^ this.bytes[6] ^ this.bytes[7] ^ len) & 7;
+          if (type < 1 || type > 3 || len > 208 || (rsCode === 0 && hdrChk !== expChk)) {
             this.resetSearch();
             return;
           }
           this.hdr = { type, nsym, len, totalBytes: 11 + len + nsym };
         }
 
-        // Live character generation on Receiver (Pure Sound mode)
         if (this.hdr && this.hdr.type === PKT.TEXT && bIdx >= 9 && bIdx < 9 + this.hdr.len) {
           this.livePayload.push(rawB);
           ui.fixChip.textContent = `'${printableChar(rawB)}'`;
-          updateLiveRxPreview(this.livePayload, true);
+          updateLiveRxPreview(this.livePayload);
         }
 
         if (this.hdr && this.bytes.length >= this.hdr.totalBytes) {
@@ -1757,7 +1717,7 @@
           if (rs.ok) {
             const body = rs.data;
             const len = body[8];
-            if (len <= 220 && body.length === 11 + len) {
+            if (len <= 208 && body.length === 11 + len) {
               const rxCrc = (body[9 + len] << 8) | body[10 + len];
               if (rxCrc === crc16(body.subarray(0, 9 + len))) {
                 if (rs.fixed > 0) {
@@ -1785,7 +1745,7 @@
     const ofdmRx = new OfdmDecoder();
 
     /* =====================================================================
-     * 7. WEB AUDIO ENGINE WITH AUTOMATIC 48 kHz RESAMPLER
+     * 6. WEB AUDIO + 48 kHz RESAMPLER
      * ===================================================================== */
     async function ensureAudioCtx() {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1798,38 +1758,26 @@
       return state.audioCtx;
     }
 
-    function pushResampledToDecoder(rawChunk) {
-      const muted = performance.now() < state.rxMutedUntilMs;
-      if (state.hwSr === MODEM_SR) {
-        ofdmRx.push(rawChunk, muted);
-        return;
-      }
-      // Linear resample hwSr -> 48000 Hz cleanly
+    function pushResampled(rawChunk) {
+      if (state.hwSr === MODEM_SR) { ofdmRx.push(rawChunk); return; }
       const ratio = state.hwSr / MODEM_SR;
-      const estOut = Math.ceil(rawChunk.length / ratio) + 2;
-      const out = new Float32Array(estOut);
-      let outLen = 0;
-      let pos = state.resampPos;
+      const out = new Float32Array(Math.ceil(rawChunk.length / ratio) + 2);
+      let outLen = 0, pos = state.resampPos;
       const prev = state.resampPrev;
-
       while (pos < rawChunk.length) {
-        const idx = Math.floor(pos);
-        const frac = pos - idx;
+        const idx = Math.floor(pos), frac = pos - idx;
         const s0 = idx === 0 ? prev : rawChunk[idx - 1];
-        const s1 = rawChunk[idx];
-        out[outLen++] = s0 + (s1 - s0) * frac;
+        out[outLen++] = s0 + (rawChunk[idx] - s0) * frac;
         pos += ratio;
       }
       state.resampPos = pos - rawChunk.length;
       state.resampPrev = rawChunk[rawChunk.length - 1] || 0;
-      ofdmRx.push(out.subarray(0, outLen), muted);
+      ofdmRx.push(out.subarray(0, outLen));
     }
 
     async function startMic() {
       const ctx = await ensureAudioCtx();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('HTTPS needed for mic');
-      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('HTTPS needed');
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
       });
@@ -1841,7 +1789,7 @@
       const zero = ctx.createGain();
       zero.gain.value = 0;
 
-      let workletOk = false;
+      let ok = false;
       if (ctx.audioWorklet && typeof Blob !== 'undefined') {
         try {
           const code = `class Tap extends AudioWorkletProcessor{process(i){if(i[0]&&i[0][0])this.port.postMessage(i[0][0]);return true;}}registerProcessor('ofdm-tap',Tap);`;
@@ -1849,15 +1797,15 @@
           await ctx.audioWorklet.addModule(url);
           URL.revokeObjectURL(url);
           const node = new AudioWorkletNode(ctx, 'ofdm-tap');
-          node.port.onmessage = ev => { if (state.running) pushResampledToDecoder(ev.data); };
+          node.port.onmessage = ev => { if (state.running) pushResampled(ev.data); };
           src.connect(node); node.connect(zero); zero.connect(ctx.destination);
           state.capNode = { src, node, zero };
-          workletOk = true;
+          ok = true;
         } catch (_) {}
       }
-      if (!workletOk) {
+      if (!ok) {
         const sp = ctx.createScriptProcessor(2048, 1, 1);
-        sp.onaudioprocess = ev => { if (state.running) pushResampledToDecoder(ev.inputBuffer.getChannelData(0)); };
+        sp.onaudioprocess = ev => { if (state.running) pushResampled(ev.inputBuffer.getChannelData(0)); };
         src.connect(sp); sp.connect(zero); zero.connect(ctx.destination);
         state.capNode = { src, node: sp, zero };
       }
@@ -1876,34 +1824,18 @@
       }
     }
 
-    async function calibrateMic(signal) {
-      ofdmRx.calVals = [];
-      ofdmRx.calibrating = true;
-      await sleep(300, signal);
-      ofdmRx.calibrating = false;
-      if (ofdmRx.calVals.length) {
-        ofdmRx.calVals.sort((a, b) => a - b);
-        ofdmRx.floorR = Math.max(ofdmRx.calVals[Math.floor(ofdmRx.calVals.length * 0.75)], 0.00015);
-      }
-    }
-
-    async function playOfdmPacket(mod, signal, muteEcho = false) {
+    async function playOfdmPacket(mod, signal) {
       const ctx = await ensureAudioCtx();
-      // AudioBuffer at canonical 48000 Hz: Web Audio resamples automatically to hardware rate!
       const buf = ctx.createBuffer(1, mod.samples.length, MODEM_SR);
       buf.copyToChannel(mod.samples, 0);
       const src = ctx.createBufferSource();
       src.buffer = buf;
       src.connect(ctx.destination);
 
-      const durMs = (mod.samples.length / MODEM_SR) * 1000;
-      if (muteEcho) state.rxMutedUntilMs = performance.now() + durMs + 260;
-
       const startAt = ctx.currentTime + 0.025;
       const totalDataSec = (mod.numSyms * mod.symLen) / MODEM_SR;
       const preSec = (2 * mod.symLen) / MODEM_SR;
-      let lastByteShown = -1;
-      let rafId = 0;
+      let lastByteShown = -1, rafId = 0;
 
       const tick = () => {
         if (signal.aborted) return;
@@ -1917,7 +1849,7 @@
             const isData = bIdx >= 9 && bIdx < 9 + mod.payloadLen;
             const lbl = isData
               ? (mod.type === PKT.TEXT ? `'${printableChar(b)}'` : `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
-              : (mod.type === PKT.SIGNAL ? 'Pair' : 'Head');
+              : 'Head';
             pushLiveByteBits(b, isData, lbl);
             for (let i = 0; i < 32; i++) {
               state.txSpectrum[i] = 0.35 + ((b * (i + 7) * 37) % 65) / 100;
@@ -1948,433 +1880,174 @@
     }
 
     /* =====================================================================
-     * 8. COMPACT BINARY WEBRTC SDP CODEC (~70-95 BYTES OVER SOUND!)
+     * 7. PACKAGE TRACKER & QUEUE PARSING (SEND & RECEIVE)
      * ===================================================================== */
-    function uuidToBytes(str) {
-      const hex = str.replace(/-/g, '');
-      if (hex.length !== 32) return null;
-      const out = new Uint8Array(16);
-      for (let i = 0; i < 16; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
-      return out;
+    function getPayloadMeta() {
+      const cfg = OFDM_MODES[ui.speedSelect.value] || OFDM_MODES.safe;
+      const len = state.sendKind === 'text'
+        ? new TextEncoder().encode(ui.msgInput.value || '').length
+        : (state.file ? state.file.size : 0);
+      const total = Math.max(1, Math.ceil(len / cfg.chunk));
+      return { len, total, isFile: state.sendKind === 'file', chunk: cfg.chunk };
     }
 
-    function bytesToUuid(bytes) {
-      const h = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-      return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
-    }
-
-    function packCompactSdp(sdp, isAnswer) {
-      const uMatch = sdp.match(/a=ice-ufrag:(\S+)/);
-      const pMatch = sdp.match(/a=ice-pwd:(\S+)/);
-      const fMatch = sdp.match(/a=fingerprint:sha-256\s+([0-9A-Fa-f:]+)/);
-      const mMatch = sdp.match(/a=mid:(\S+)/);
-      const sMatch = sdp.match(/a=setup:(\S+)/);
-      if (!uMatch || !pMatch || !fMatch) throw new Error('WebRTC SDP missing');
-
-      const ufrag = new TextEncoder().encode(uMatch[1]);
-      const pwd = new TextEncoder().encode(pMatch[1]);
-      const mid = new TextEncoder().encode(mMatch ? mMatch[1] : '0');
-      const setupStr = sMatch ? sMatch[1] : (isAnswer ? 'active' : 'actpass');
-      const setupCode = setupStr === 'active' ? 1 : (setupStr === 'passive' ? 2 : 0);
-
-      const fpHex = fMatch[1].replace(/:/g, '');
-      const fp = new Uint8Array(32);
-      for (let i = 0; i < 32; i++) fp[i] = parseInt(fpHex.slice(i * 2, i * 2 + 2), 16);
-
-      // Extract UDP candidates (prefer LAN IPv4 -> public IPv4 -> .local mDNS)
-      const cands = [];
-      const seen = new Set();
-      const re = /a=candidate:\S+\s+1\s+udp\s+\d+\s+(\S+)\s+(\d+)\s+typ\s+(\S+)/gi;
-      let m;
-      while ((m = re.exec(sdp)) !== null) {
-        const host = m[1], port = parseInt(m[2], 10), ctype = m[3].toLowerCase();
-        const key = `${host}:${port}`;
-        if (seen.has(key) || port <= 0 || port > 65535) continue;
-        seen.add(key);
-
-        if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-          const ip = new Uint8Array(host.split('.').map(Number));
-          const isLan = ip[0] === 192 || ip[0] === 10 || (ip[0] === 172 && ip[1] >= 16 && ip[1] <= 31);
-          cands.push({ prio: isLan ? 0 : 1, kind: 0, addr: ip, port, srflx: ctype === 'srflx' });
-        } else if (host.endsWith('.local')) {
-          const u = uuidToBytes(host.slice(0, -6));
-          if (u) cands.push({ prio: 2, kind: 1, addr: u, port, srflx: false });
+    function parseOnlyPackages(str, total, allowMeta) {
+      const set = new Set();
+      const parts = str.split(/[\s,]+/).filter(Boolean);
+      for (const p of parts) {
+        const up = p.toUpperCase();
+        if (up === 'M' || up === 'META') {
+          if (allowMeta) set.add(0);
+          continue;
+        }
+        const range = p.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (range) {
+          let a = parseInt(range[1], 10), b = parseInt(range[2], 10);
+          if (a > b) [a, b] = [b, a];
+          for (let k = Math.max(allowMeta ? 0 : 1, a); k <= Math.min(total, b); k++) set.add(k);
+        } else if (/^\d+$/.test(p)) {
+          const n = parseInt(p, 10);
+          if (n >= (allowMeta ? 0 : 1) && n <= total) set.add(n);
         }
       }
-      cands.sort((a, b) => a.prio - b.prio);
-      const top = cands.slice(0, 3);
-
-      const buf = [];
-      buf.push((isAnswer ? 1 : 0) | ((setupCode & 3) << 1));
-      for (let i = 0; i < 32; i++) buf.push(fp[i]);
-      buf.push(ufrag.length, ...ufrag);
-      buf.push(pwd.length, ...pwd);
-      buf.push(mid.length, ...mid);
-      buf.push(top.length);
-      for (const c of top) {
-        buf.push((c.kind & 3) | (c.srflx ? 4 : 0));
-        buf.push((c.port >> 8) & 0xFF, c.port & 0xFF);
-        for (let i = 0; i < c.addr.length; i++) buf.push(c.addr[i]);
-      }
-      return new Uint8Array(buf);
+      return Array.from(set).sort((a, b) => a - b);
     }
 
-    function unpackCompactSdp(bytes) {
-      let pos = 0;
-      const flags = bytes[pos++];
-      const isAnswer = Boolean(flags & 1);
-      const setupCode = (flags >> 1) & 3;
-      const setup = setupCode === 1 ? 'active' : (setupCode === 2 ? 'passive' : 'actpass');
+    function renderTxTracker() {
+      const { total, isFile } = getPayloadMeta();
+      const onlyList = parseOnlyPackages(ui.onlyPkgInput.value, total, isFile);
+      const onlySet = new Set(onlyList);
+      ui.txTrackChip.textContent = onlyList.length
+        ? `${onlyList.length} picked`
+        : `${state.txSentSet.size}/${total} sent`;
 
-      const fp = Array.from(bytes.subarray(pos, pos + 32), b => b.toString(16).toUpperCase().padStart(2, '0')).join(':');
-      pos += 32;
-      const uLen = bytes[pos++]; const ufrag = new TextDecoder().decode(bytes.subarray(pos, pos + uLen)); pos += uLen;
-      const pLen = bytes[pos++]; const pwd = new TextDecoder().decode(bytes.subarray(pos, pos + pLen)); pos += pLen;
-      const mLen = bytes[pos++]; const mid = new TextDecoder().decode(bytes.subarray(pos, pos + mLen)); pos += mLen;
-      const nc = bytes[pos++];
+      ui.txPkgGrid.innerHTML = '';
+      const maxCells = Math.min(total, 200);
 
-      const candLines = [];
-      let firstIp = '0.0.0.0', firstPort = 9;
-      for (let i = 0; i < nc; i++) {
-        const cf = bytes[pos++];
-        const kind = cf & 3;
-        const srflx = Boolean(cf & 4);
-        const port = (bytes[pos] << 8) | bytes[pos + 1]; pos += 2;
-        let host;
-        if (kind === 0) {
-          host = `${bytes[pos]}.${bytes[pos + 1]}.${bytes[pos + 2]}.${bytes[pos + 3]}`; pos += 4;
-          if (firstPort === 9) { firstIp = host; firstPort = port; }
-        } else {
-          host = `${bytesToUuid(bytes.subarray(pos, pos + 16))}.local`; pos += 16;
-          if (firstPort === 9) firstPort = port;
-        }
-        const prio = srflx ? 1686052607 : (2122260223 - i * 1000);
-        const ctype = srflx ? 'srflx raddr 0.0.0.0 rport 0' : 'host';
-        candLines.push(`a=candidate:${i + 1} 1 udp ${prio} ${host} ${port} typ ${ctype}`);
+      if (isFile) {
+        const mc = document.createElement('div');
+        mc.className = 'pkg-cell clickable' +
+          (state.txActiveSeq === 0 ? ' sending' : (onlySet.has(0) ? ' pick' : (state.txSentSet.has(0) ? ' sent' : '')));
+        mc.textContent = 'M';
+        mc.title = 'File Info (#0)';
+        mc.addEventListener('click', () => toggleTxPick(0));
+        ui.txPkgGrid.appendChild(mc);
       }
 
-      const lines = [
-        'v=0',
-        'o=- 4611731400430051336 2 IN IP4 127.0.0.1',
-        's=-',
-        't=0 0',
-        `a=group:BUNDLE ${mid}`,
-        'a=extmap-allow-mixed',
-        'a=msid-semantic: WMS',
-        `m=application ${firstPort} UDP/DTLS/SCTP webrtc-datachannel`,
-        `c=IN IP4 ${firstIp}`,
-        `a=ice-ufrag:${ufrag}`,
-        `a=ice-pwd:${pwd}`,
-        'a=ice-options:trickle',
-        `a=fingerprint:sha-256 ${fp}`,
-        `a=setup:${setup}`,
-        `a=mid:${mid}`,
-        'a=sctp-port:5000',
-        'a=max-message-size:262144',
-        ...candLines,
-        'a=end-of-candidates',
-        ''
-      ];
-      return { type: isAnswer ? 'answer' : 'offer', sdp: lines.join('\r\n') };
+      for (let s = 1; s <= maxCells; s++) {
+        const el = document.createElement('div');
+        el.className = 'pkg-cell clickable' +
+          (state.txActiveSeq === s ? ' sending' : (onlySet.has(s) ? ' pick' : (state.txSentSet.has(s) ? ' sent' : '')));
+        el.textContent = s;
+        el.addEventListener('click', () => toggleTxPick(s));
+        ui.txPkgGrid.appendChild(el);
+      }
+      if (total > maxCells) {
+        const more = document.createElement('div');
+        more.className = 'pkg-cell';
+        more.textContent = `+${total - maxCells}`;
+        ui.txPkgGrid.appendChild(more);
+      }
     }
 
-    function waitIceComplete(pc, maxMs = 1500) {
-      return new Promise(resolve => {
-        if (pc.iceGatheringState === 'complete') return resolve();
-        let done = false;
-        const finish = () => { if (!done) { done = true; clearTimeout(t); resolve(); } };
-        const t = setTimeout(finish, maxMs);
-        pc.addEventListener('icegatheringstatechange', () => {
-          if (pc.iceGatheringState === 'complete') finish();
-        });
-      });
+    function toggleTxPick(seq) {
+      if (state.running) return;
+      const { total, isFile } = getPayloadMeta();
+      const list = parseOnlyPackages(ui.onlyPkgInput.value, total, isFile);
+      const set = new Set(list);
+      if (set.has(seq)) set.delete(seq);
+      else set.add(seq);
+      const next = Array.from(set).sort((a, b) => a - b);
+      ui.onlyPkgInput.value = next.join(', ');
+      renderTxTracker();
     }
 
-    /* =====================================================================
-     * 9. FAST LINK MODE (ACOUSTIC-BOOTSTRAPPED WEBRTC FOR LARGE FILES!)
-     * ===================================================================== */
-    function closeWebRTC() {
-      if (state.dc) { try { state.dc.close(); } catch (_) {} state.dc = null; }
-      if (state.pc) { try { state.pc.close(); } catch (_) {} state.pc = null; }
-      state.localSignalB64 = '';
-      state.pendingManualSignal = null;
-      ui.localCodeBox.value = '';
+    function getMissingInfo(sess) {
+      if (!sess) return { missing: [], missingMeta: false };
+      const missing = [];
+      for (let s = 1; s <= sess.total; s++) {
+        if (!sess.pkts[s]) missing.push(s);
+      }
+      const missingMeta = !sess.isText && !sess.hasMeta;
+      return { missing, missingMeta };
     }
 
-    async function runFastLinkSender(signal) {
-      let rawTextBytes = null, filename = '', totalSize = 0, mime = 'text/plain', isText = true;
-      if (state.sendKind === 'text') {
-        const txt = ui.msgInput.value || '';
-        rawTextBytes = new TextEncoder().encode(txt);
-        if (!rawTextBytes.length) throw new Error('Empty message');
-        filename = 'message.txt';
-        totalSize = rawTextBytes.length;
+    function renderRxTracker() {
+      const sess = state.rxSession;
+      if (!sess) {
+        ui.rxTrackChip.textContent = '0 / 0';
+        ui.rxMissingTxt.className = 'pkg-missing-txt mono';
+        ui.rxMissingTxt.textContent = 'No packages yet';
+        ui.rxPkgGrid.innerHTML = '';
+        ui.rxPkgGrid.classList.remove('hidden');
+        ui.pkgMapCanvas.classList.add('hidden');
+        return;
+      }
+
+      const have = Object.keys(sess.pkts).length;
+      const total = sess.total || 1;
+      ui.rxTrackChip.textContent = `${have} / ${total}`;
+
+      const { missing, missingMeta } = getMissingInfo(sess);
+      const skipped = missing.filter(s => s < sess.highestSeq || (have > 0 && s < total && sess.highestSeq === total));
+      const allDataDone = missing.length === 0;
+
+      if (allDataDone && !missingMeta) {
+        ui.rxMissingTxt.className = 'pkg-missing-txt mono ok';
+        ui.rxMissingTxt.textContent = 'All packages received';
       } else {
-        if (!state.file) throw new Error('Choose a file');
-        filename = state.file.name;
-        totalSize = state.file.size;
-        mime = state.file.type || 'application/octet-stream';
-        isText = false;
-      }
-
-      // Open mic BEFORE RTCPeerConnection so browser exposes real LAN IPv4 host candidates!
-      await startMic();
-      ofdmRx.setProfile('safe');
-      await calibrateMic(signal);
-
-      setPill('send', 'Pairing');
-      setRing(0, 'Sound Pair');
-      ui.statSignal.textContent = 'Sound';
-      ui.stat1Key.textContent = 'Data';
-      ui.stat1Val.textContent = `0 / ${fmtBytes(totalSize)}`;
-
-      const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-      state.pc = pc;
-      const dc = pc.createDataChannel('idk', { ordered: true });
-      dc.binaryType = 'arraybuffer';
-      state.dc = dc;
-
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      await waitIceComplete(pc, 1400);
-
-      const offerBytes = packCompactSdp(pc.localDescription.sdp, false);
-      state.localSignalB64 = bytesToB64(offerBytes);
-      ui.localCodeBox.value = state.localSignalB64;
-
-      // Build Safe OFDM packet for the ~70-90 byte Offer (16 RS parity bytes = rock solid)
-      const builtOffer = buildOfdmFrameBytes(PKT.SIGNAL, 0xCAFE, 1, 1, offerBytes, 16);
-      const modOffer = modulateOfdmPacket(builtOffer, 'safe');
-
-      // Listen for Answer over sound (or Manual paste) while periodically chirping Offer
-      let answerBytes = null;
-      ofdmRx.onFrame = f => {
-        if (f.type === PKT.SIGNAL && f.payload.length > 35 && (f.payload[0] & 1) === 1) {
-          answerBytes = f.payload;
+        const labels = [];
+        if (missingMeta && have > 0) labels.push('0 (Info)');
+        const showList = allDataDone ? [] : (sess.highestSeq >= total ? missing : skipped);
+        if (showList.length > 0) {
+          labels.push(showList.slice(0, 18).join(', ') + (showList.length > 18 ? ` (+${showList.length - 18})` : ''));
         }
-      };
-
-      const dcOpened = new Promise((resolve, reject) => {
-        dc.onopen = () => resolve();
-        dc.onerror = () => reject(new Error('Link failed'));
-        signal.addEventListener('abort', () => reject(new Error('ABORTED')), { once: true });
-      });
-
-      let appliedAnswer = false;
-      while (!signal.aborted && dc.readyState !== 'open') {
-        if (!appliedAnswer) {
-          ui.ringState.textContent = 'Chirping Pair';
-          await playOfdmPacket(modOffer, signal, true);
-          ui.ringState.textContent = 'Listening Reply';
-
-          // Listen ~2.4 s for Answer chirp (or manual paste)
-          const waitUntil = performance.now() + 2400;
-          while (performance.now() < waitUntil && !signal.aborted) {
-            if (state.pendingManualSignal) {
-              answerBytes = state.pendingManualSignal;
-              state.pendingManualSignal = null;
-            }
-            if (answerBytes) {
-              const desc = unpackCompactSdp(answerBytes);
-              if (desc.type === 'answer') {
-                await pc.setRemoteDescription(desc);
-                appliedAnswer = true;
-                ui.ringState.textContent = 'Connecting P2P';
-                ui.fixChip.className = 'chip mono p2p';
-                ui.fixChip.textContent = 'P2P Link';
-                break;
-              }
-              answerBytes = null;
-            }
-            await sleep(40, signal);
-          }
+        if (labels.length > 0) {
+          ui.rxMissingTxt.className = 'pkg-missing-txt mono';
+          ui.rxMissingTxt.textContent = `Missing: ${labels.join(', ')}`;
         } else {
-          await Promise.race([dcOpened, sleep(200, signal)]);
+          ui.rxMissingTxt.className = 'pkg-missing-txt mono';
+          ui.rxMissingTxt.textContent = `Receiving (${have}/${total})...`;
         }
       }
 
-      if (signal.aborted) throw new Error('ABORTED');
-
-      // Direct WebRTC DataChannel is OPEN! Shut off mic and blast data at MB/s!
-      stopMic();
-      setPill('p2p', 'P2P Fast');
-      ui.statSignal.textContent = 'P2P';
-      ui.ringState.textContent = 'Streaming';
-
-      dc.send(JSON.stringify({ kind: 'meta', name: filename, size: totalSize, mime, isText }));
-
-      const CHUNK = 65536; // 64 KB chunks
-      dc.bufferedAmountLowThreshold = 262144;
-      let offset = 0;
-      const t0 = performance.now();
-      let lastUi = 0;
-
-      while (offset < totalSize) {
-        if (signal.aborted) throw new Error('ABORTED');
-        if (dc.bufferedAmount > 524288) {
-          await new Promise(res => {
-            const onLow = () => { dc.removeEventListener('bufferedamountlow', onLow); res(); };
-            dc.addEventListener('bufferedamountlow', onLow);
-            setTimeout(onLow, 80);
-          });
+      if (total <= 240) {
+        ui.rxPkgGrid.classList.remove('hidden');
+        ui.pkgMapCanvas.classList.add('hidden');
+        ui.rxPkgGrid.innerHTML = '';
+        if (!sess.isText) {
+          const mc = document.createElement('div');
+          mc.className = 'pkg-cell ' + (sess.hasMeta ? 'got' : (have > 0 ? 'miss' : ''));
+          mc.textContent = 'M';
+          ui.rxPkgGrid.appendChild(mc);
         }
-        const end = Math.min(totalSize, offset + CHUNK);
-        let chunkBuf;
-        if (isText) {
-          chunkBuf = rawTextBytes.slice(offset, end).buffer;
-        } else {
-          chunkBuf = await state.file.slice(offset, end).arrayBuffer();
+        for (let s = 1; s <= total; s++) {
+          const el = document.createElement('div');
+          const has = Boolean(sess.pkts[s]);
+          const isMiss = !has && (s < sess.highestSeq);
+          el.className = 'pkg-cell ' + (has ? 'got' : (isMiss ? 'miss' : ''));
+          el.textContent = s;
+          ui.rxPkgGrid.appendChild(el);
         }
-        dc.send(chunkBuf);
-        offset = end;
-
-        const now = performance.now();
-        if (now - lastUi > 60 || offset === totalSize) {
-          lastUi = now;
-          const pct = (offset / totalSize) * 100;
-          const rate = offset / Math.max(0.05, (now - t0) / 1000);
-          setRing(pct, 'Streaming');
-          ui.stat1Val.textContent = `${fmtBytes(offset)} / ${fmtBytes(totalSize)}`;
-          ui.statRate.textContent = fmtRate(rate);
-          // Pulse spectrum smoothly during P2P stream
-          for (let i = 0; i < 32; i++) state.txSpectrum[i] = 0.25 + 0.65 * Math.abs(Math.sin(now * 0.008 + i * 0.35));
+      } else {
+        ui.rxPkgGrid.classList.add('hidden');
+        ui.pkgMapCanvas.classList.remove('hidden');
+        const c = ui.pkgMapCanvas, ctx = c.getContext('2d');
+        ctx.fillStyle = '#17171a';
+        ctx.fillRect(0, 0, c.width, c.height);
+        for (let x = 0; x < c.width; x++) {
+          const s = Math.min(total, Math.floor((x / c.width) * total) + 1);
+          const has = Boolean(sess.pkts[s]);
+          if (has) ctx.fillStyle = '#3cd48c';
+          else if (s < sess.highestSeq) ctx.fillStyle = '#ff5c72';
+          else continue;
+          ctx.fillRect(x, 2, 1, c.height - 4);
         }
       }
-
-      dc.send(JSON.stringify({ kind: 'done' }));
-      // Wait for buffer to drain cleanly
-      while (dc.bufferedAmount > 0 && !signal.aborted) await sleep(30, signal);
-      await sleep(300, signal);
-      state.txSpectrum.fill(0);
-      setPill('done', 'Done');
-      setRing(100, 'Sent');
-    }
-
-    async function runFastLinkReceiver(signal) {
-      await startMic();
-      ofdmRx.setProfile('safe');
-      await calibrateMic(signal);
-
-      setPill('listen', 'Listening');
-      setRing(0, 'Sound Pair');
-      ui.statSignal.textContent = 'Listening';
-      ui.stat1Key.textContent = 'Data';
-      ui.stat1Val.textContent = '0 / 0';
-
-      let offerBytes = null;
-      ofdmRx.onFrame = f => {
-        if (f.type === PKT.SIGNAL && f.payload.length > 35 && (f.payload[0] & 1) === 0) {
-          offerBytes = f.payload;
-        }
-      };
-
-      while (!offerBytes && !signal.aborted) {
-        if (state.pendingManualSignal) {
-          offerBytes = state.pendingManualSignal;
-          state.pendingManualSignal = null;
-          break;
-        }
-        await sleep(40, signal);
-      }
-      if (signal.aborted) throw new Error('ABORTED');
-
-      const offerDesc = unpackCompactSdp(offerBytes);
-      ui.ringState.textContent = 'Replying Pair';
-
-      const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-      state.pc = pc;
-
-      let rxMeta = null;
-      let rxChunks = [];
-      let rxBytes = 0;
-      let rxT0 = 0;
-      let lastUi = 0;
-      let finished = false;
-      let finishResolve = null;
-      const transferDone = new Promise(res => { finishResolve = res; });
-
-      pc.ondatachannel = ev => {
-        const dc = ev.channel;
-        dc.binaryType = 'arraybuffer';
-        state.dc = dc;
-
-        dc.onopen = () => {
-          stopMic();
-          setPill('p2p', 'P2P Fast');
-          ui.statSignal.textContent = 'P2P';
-          ui.ringState.textContent = 'Receiving';
-          ui.fixChip.className = 'chip mono p2p';
-          ui.fixChip.textContent = 'P2P Link';
-        };
-
-        dc.onmessage = async msgEv => {
-          if (typeof msgEv.data === 'string') {
-            const m = JSON.parse(msgEv.data);
-            if (m.kind === 'meta') {
-              rxMeta = m;
-              rxChunks = [];
-              rxBytes = 0;
-              rxT0 = performance.now();
-              ui.rxFileTag.textContent = `${m.name} · ${fmtBytes(m.size)}`;
-              ui.stat1Val.textContent = `0 / ${fmtBytes(m.size)}`;
-              ui.liveDataBox.innerHTML = `<span class="live-chunk">Receiving ${escapeHtml(m.name)}...</span>`;
-            } else if (m.kind === 'done' && rxMeta && !finished) {
-              finished = true;
-              const blob = new Blob(rxChunks, { type: rxMeta.mime || 'application/octet-stream' });
-              const rate = rxMeta.size / Math.max(0.05, (performance.now() - rxT0) / 1000);
-              ui.statRate.textContent = fmtRate(rate);
-              ui.stat1Val.textContent = `${fmtBytes(rxMeta.size)} / ${fmtBytes(rxMeta.size)}`;
-              await finalizeReceivedBlob(blob, rxMeta.name, rxMeta.mime, rxMeta.isText);
-              if (finishResolve) finishResolve();
-            }
-          } else {
-            const arr = new Uint8Array(msgEv.data);
-            rxChunks.push(arr);
-            rxBytes += arr.length;
-            const now = performance.now();
-            if (rxMeta && (now - lastUi > 60 || rxBytes >= rxMeta.size)) {
-              lastUi = now;
-              const pct = (rxBytes / Math.max(1, rxMeta.size)) * 100;
-              const rate = rxBytes / Math.max(0.05, (now - rxT0) / 1000);
-              setRing(pct, 'Receiving');
-              ui.stat1Val.textContent = `${fmtBytes(rxBytes)} / ${fmtBytes(rxMeta.size)}`;
-              ui.statRate.textContent = fmtRate(rate);
-              for (let i = 0; i < 32; i++) state.rxSpectrum[i] = 0.25 + 0.65 * Math.abs(Math.sin(now * 0.008 + i * 0.35));
-            }
-          }
-        };
-      };
-
-      await pc.setRemoteDescription(offerDesc);
-      const ans = await pc.createAnswer();
-      await pc.setLocalDescription(ans);
-      await waitIceComplete(pc, 1400);
-
-      const ansBytes = packCompactSdp(pc.localDescription.sdp, true);
-      state.localSignalB64 = bytesToB64(ansBytes);
-      ui.localCodeBox.value = state.localSignalB64;
-
-      const builtAns = buildOfdmFrameBytes(PKT.SIGNAL, 0xCAFE, 1, 1, ansBytes, 16);
-      const modAns = modulateOfdmPacket(builtAns, 'safe');
-
-      // Wait briefly so Sender finishes Offer chirp, then chirp Answer until DataChannel opens
-      await sleep(320, signal);
-      while (!signal.aborted && !finished && (!state.dc || state.dc.readyState !== 'open')) {
-        await playOfdmPacket(modAns, signal, true);
-        await sleep(900, signal);
-      }
-
-      if (!finished) {
-        await Promise.race([
-          transferDone,
-          new Promise((_, rej) => signal.addEventListener('abort', () => rej(new Error('ABORTED')), { once: true }))
-        ]);
-      }
-      state.rxSpectrum.fill(0);
     }
 
     /* =====================================================================
-     * 10. PURE SOUND OFDM MODE (100% AIR-GAPPED, 1-WAY LOOP, LARGE FILES)
+     * 8. SINGLE-PASS SENDER (NO INFINITE LOOP + START FROM / ONLY LOST #)
      * ===================================================================== */
     async function runOfdmSender(signal) {
       const modeKey = ui.speedSelect.value;
@@ -2395,7 +2068,7 @@
       }
 
       const total = Math.ceil(rawBytes.length / cfg.chunk);
-      if (total > 65535) throw new Error('Use Fast Link for 10+ MB');
+      if (total > 65535) throw new Error('File too large');
       const tid = crc16(rawBytes.subarray(0, Math.min(4096, rawBytes.length))) ^ (rawBytes.length & 0xFFFF) || 0x1234;
 
       let metaPayload = null;
@@ -2403,59 +2076,88 @@
         const nb = new TextEncoder().encode(name).slice(0, 64);
         const mb = new TextEncoder().encode(mime).slice(0, 48);
         metaPayload = new Uint8Array(3 + nb.length + mb.length);
-        metaPayload[0] = 0; // flags
+        metaPayload[0] = 0;
         metaPayload[1] = nb.length;
         metaPayload.set(nb, 2);
         metaPayload[2 + nb.length] = mb.length;
         metaPayload.set(mb, 3 + nb.length);
       }
 
+      // Build exact 1-pass transmission queue from manual inputs
+      let queue = [];
+      const onlyList = parseOnlyPackages(ui.onlyPkgInput.value, total, !isText);
+      if (onlyList.length > 0) {
+        queue = onlyList;
+      } else {
+        let fromN = parseInt(ui.fromPkgInput.value, 10);
+        if (isNaN(fromN)) fromN = 1;
+        fromN = Math.max(!isText ? 0 : 1, Math.min(total, fromN));
+        if (!isText && fromN <= 1) queue.push(0); // include File Info when starting from beginning
+        for (let s = Math.max(1, fromN); s <= total; s++) queue.push(s);
+      }
+
       setPill('send', 'Sending');
       ui.statSignal.textContent = 'OFDM';
-      ui.stat1Key.textContent = 'Parts';
       state.bitHtml = [];
       ui.bitsStream.innerHTML = '';
 
-      // Estimate true net B/s
+      // Estimate true net throughput
       const firstChunk = rawBytes.subarray(0, Math.min(cfg.chunk, rawBytes.length));
-      const testBuilt = buildOfdmFrameBytes(isText ? PKT.TEXT : PKT.FILE, tid, 1, total, firstChunk, rsNsym);
-      const testMod = modulateOfdmPacket(testBuilt, modeKey);
-      const secPerPkt = (testMod.samples.length / MODEM_SR) + 0.08;
+      const sampleBuilt = buildOfdmFrameBytes(isText ? PKT.TEXT : PKT.FILE, tid, 1, total, firstChunk, rsNsym);
+      const sampleMod = modulateOfdmPacket(sampleBuilt, modeKey);
+      const secPerPkt = (sampleMod.samples.length / MODEM_SR) + 0.12;
       ui.statRate.textContent = fmtRate(firstChunk.length / secPerPkt);
 
-      let round = 1;
-      while (!signal.aborted) {
-        if (metaPayload) {
-          setRing(0, `Loop ${round}`);
-          ui.stat1Val.textContent = `0 / ${total}`;
-          const mf = buildOfdmFrameBytes(PKT.META, tid, 0, total, metaPayload, Math.max(8, rsNsym));
-          await playOfdmPacket(modulateOfdmPacket(mf, modeKey), signal, false);
-          await sleep(80, signal);
-        }
+      for (let qIdx = 0; qIdx < queue.length; qIdx++) {
+        if (signal.aborted) throw new Error('ABORTED');
+        const seq = queue[qIdx];
+        state.txActiveSeq = seq;
+        renderTxTracker();
 
-        for (let seq = 1; seq <= total; seq++) {
-          setRing((seq / total) * 100, `Loop ${round}`);
-          ui.stat1Val.textContent = `${seq} / ${total}`;
+        setRing((qIdx / queue.length) * 100, seq === 0 ? 'Sending Info' : `Part ${seq}/${total}`);
+        ui.statParts.textContent = `${qIdx + 1} / ${queue.length}`;
+
+        if (seq === 0 && metaPayload) {
+          const mf = buildOfdmFrameBytes(PKT.META, tid, 0, total, metaPayload, Math.max(8, rsNsym));
+          await playOfdmPacket(modulateOfdmPacket(mf, modeKey), signal);
+        } else if (seq >= 1) {
           const slice = rawBytes.subarray((seq - 1) * cfg.chunk, Math.min(rawBytes.length, seq * cfg.chunk));
           const df = buildOfdmFrameBytes(isText ? PKT.TEXT : PKT.FILE, tid, seq, total, slice, rsNsym);
-          await playOfdmPacket(modulateOfdmPacket(df, modeKey), signal, false);
-          await sleep(80, signal);
+          await playOfdmPacket(modulateOfdmPacket(df, modeKey), signal);
         }
-        round++;
+
+        state.txSentSet.add(seq);
+        state.txActiveSeq = null;
+        renderTxTracker();
+        setRing(((qIdx + 1) / queue.length) * 100, seq === 0 ? 'Sent Info' : `Sent ${seq}/${total}`);
+
+        if (qIdx < queue.length - 1) await sleep(120, signal);
       }
+
+      // Single pass complete — stop cleanly!
+      setPill('done', 'Done');
+      setRing(100, 'Sent');
     }
 
-    function updateLiveRxPreview(liveBytes, isText) {
-      let verified = '';
-      if (state.rxSession && state.rxSession.isText) {
-        for (let s = 1; s <= state.rxSession.total; s++) {
-          if (state.rxSession.pkts[s]) verified += new TextDecoder().decode(state.rxSession.pkts[s]);
+    /* =====================================================================
+     * 9. RESUMABLE RECEIVER WITH MISSING-PACKAGE TRACKING
+     * ===================================================================== */
+    function updateLiveRxPreview(liveBytes) {
+      const sess = state.rxSession;
+      const out = [];
+      if (sess && sess.isText) {
+        const upto = Math.max(sess.highestSeq, 0);
+        for (let s = 1; s <= upto; s++) {
+          if (sess.pkts[s]) {
+            out.push(`<span class="verified-chunk">${escapeHtml(new TextDecoder().decode(sess.pkts[s]))}</span>`);
+          } else {
+            out.push(`<span class="gap-tag">[#${s} lost]</span>`);
+          }
         }
       }
-      const liveStr = isText ? liveBytes.map(printableChar).join('') : '';
-      const out = [];
-      if (verified) out.push(`<span class="verified-chunk">${escapeHtml(verified)}</span>`);
-      if (liveStr) out.push(`<span class="live-chunk">${escapeHtml(liveStr)}</span>`);
+      if (liveBytes && liveBytes.length) {
+        out.push(`<span class="live-chunk">${escapeHtml(liveBytes.map(printableChar).join(''))}</span>`);
+      }
       ui.liveDataBox.innerHTML = out.join('') || '<span class="placeholder">Waiting...</span>';
       ui.liveDataBox.scrollTop = ui.liveDataBox.scrollHeight;
     }
@@ -2477,22 +2179,20 @@
 
       ui.copyBtn.disabled = !isText;
       ui.saveBtn.disabled = false;
-      setPill('done', 'Done');
-      setRing(100, 'Done');
     }
 
     async function handleOfdmRxFrame(frame) {
-      if (frame.type === PKT.SIGNAL) return;
       if (!state.rxStartTime) state.rxStartTime = performance.now();
 
       if (!state.rxSession || state.rxSession.tid !== frame.tid) {
         state.rxSession = {
           tid: frame.tid,
-          filename: frame.type === PKT.TEXT ? 'message.txt' : 'file.bin',
+          filename: frame.type === PKT.TEXT ? 'message.txt' : 'received.bin',
           mime: frame.type === PKT.TEXT ? 'text/plain' : 'application/octet-stream',
           isText: frame.type === PKT.TEXT,
           hasMeta: frame.type === PKT.TEXT,
           total: frame.total,
+          highestSeq: 0,
           pkts: {}
         };
       }
@@ -2503,7 +2203,7 @@
         const nLen = p[1] || 0;
         const mPos = 2 + nLen;
         const mLen = p[mPos] || 0;
-        sess.filename = new TextDecoder().decode(p.subarray(2, 2 + nLen)) || 'file.bin';
+        sess.filename = new TextDecoder().decode(p.subarray(2, 2 + nLen)) || 'received.bin';
         sess.mime = new TextDecoder().decode(p.subarray(mPos + 1, mPos + 1 + mLen)) || 'application/octet-stream';
         sess.isText = false;
         sess.hasMeta = true;
@@ -2511,18 +2211,20 @@
         ui.rxFileTag.textContent = sess.filename;
       } else {
         sess.pkts[frame.seq] = frame.payload;
+        if (frame.seq > sess.highestSeq) sess.highestSeq = frame.seq;
         if (frame.type === PKT.TEXT) { sess.isText = true; sess.hasMeta = true; }
       }
 
       const have = Object.keys(sess.pkts).length;
       const total = sess.total || 1;
-      ui.stat1Val.textContent = `${have} / ${total}`;
-      setRing((have / total) * 100, have >= total && sess.hasMeta ? 'Done' : 'Listening');
+      ui.statParts.textContent = `${have} / ${total}`;
+      setRing((have / total) * 100, have >= total ? 'Done' : 'Listening');
+      renderRxTracker();
 
-      if (sess.isText) updateLiveRxPreview([], true);
-      else ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(sess.filename)} (${have}/${total})</span>`;
+      if (sess.isText) updateLiveRxPreview([]);
+      else if (have < total) ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(sess.filename)} (${have}/${total})</span>`;
 
-      if (have >= total && sess.hasMeta) {
+      if (have >= total) {
         const parts = [];
         let totalLen = 0;
         for (let s = 1; s <= total; s++) { parts.push(sess.pkts[s]); totalLen += sess.pkts[s].length; }
@@ -2530,7 +2232,13 @@
         const sec = Math.max(0.15, (performance.now() - state.rxStartTime) / 1000);
         ui.statRate.textContent = fmtRate(totalLen / sec);
         await finalizeReceivedBlob(blob, sess.filename, sess.mime, sess.isText);
-        stopSession();
+
+        // Stop automatically once all data AND metadata (if file) are complete; otherwise keep listening for #0 Info!
+        if (sess.hasMeta) {
+          setPill('done', 'Done');
+          setRing(100, 'Done');
+          stopSession();
+        }
       }
     }
 
@@ -2541,35 +2249,43 @@
       ofdmRx.onFrame = f => { handleOfdmRxFrame(f).catch(() => {}); };
       state.bitHtml = [];
       state.rxStartTime = 0;
-      state.rsFixedTotal = 0;
       ui.bitsStream.innerHTML = '';
-      ui.fixChip.className = 'chip mono';
-      ui.fixChip.textContent = '—';
-      ui.stat1Key.textContent = 'Parts';
-      ui.stat1Val.textContent = '0 / 0';
 
       setPill('listen', 'Listening');
       setRing(0, 'Calibrating');
-      await calibrateMic(signal);
-      setRing(0, 'Listening');
+
+      ofdmRx.calVals = [];
+      ofdmRx.calibrating = true;
+      await sleep(300, signal);
+      ofdmRx.calibrating = false;
+      if (ofdmRx.calVals.length) {
+        ofdmRx.calVals.sort((a, b) => a - b);
+        ofdmRx.floorR = Math.max(ofdmRx.calVals[Math.floor(ofdmRx.calVals.length * 0.75)], 0.00015);
+      }
+
+      const sess = state.rxSession;
+      if (sess) {
+        const have = Object.keys(sess.pkts).length;
+        setRing((have / (sess.total || 1)) * 100, 'Listening');
+      } else {
+        setRing(0, 'Listening');
+      }
 
       while (!signal.aborted) await sleep(150, signal);
     }
 
     /* =====================================================================
-     * 11. LIVE 32-BAR SPECTRUM RENDERER
+     * 10. LIVE 32-BAR SPECTRUM RENDERER
      * ===================================================================== */
     function renderBars() {
       if (state.running) {
-        const arr = (state.mode === 'send' && !(state.engine === 'fast' && ui.ringState.textContent === 'Listening Reply'))
-          ? state.txSpectrum
-          : state.rxSpectrum;
+        const arr = state.mode === 'send' ? state.txSpectrum : state.rxSpectrum;
         for (let i = 0; i < 32; i++) {
           const v = arr[i] || 0;
           barEls[i].style.height = `${Math.max(4, Math.min(100, v * 100))}%`;
           barEls[i].classList.toggle('hot', v > 0.78);
         }
-        if (state.mode === 'recv' && ui.statusText.textContent !== 'P2P Fast') {
+        if (state.mode === 'recv') {
           ui.statSignal.textContent = ofdmRx.lastStatus;
           if (ofdmRx.lastStatus === 'Locked') ui.activeBitChip.className = 'chip mono locked';
           else if (ofdmRx.lastStatus === 'Noise') ui.activeBitChip.className = 'chip mono noise';
@@ -2585,7 +2301,7 @@
     }
 
     /* =====================================================================
-     * 12. INLINE QR GENERATOR (REUSES GF(256) / RS ENGINE)
+     * 11. INLINE QR GENERATOR
      * ===================================================================== */
     function drawQr(canvas, text) {
       const ctx = canvas.getContext('2d');
@@ -2668,20 +2384,15 @@
     }
 
     /* =====================================================================
-     * 13. UI EVENTS & LIFECYCLE
+     * 12. UI EVENTS & LIFECYCLE
      * ===================================================================== */
-    function refreshMeta() {
-      const len = state.sendKind === 'text'
-        ? new TextEncoder().encode(ui.msgInput.value || '').length
-        : (state.file ? state.file.size : 0);
+    function refreshMeta(resetSent = false) {
+      if (resetSent) state.txSentSet.clear();
+      const { len, total } = getPayloadMeta();
       ui.sizeInfo.textContent = fmtBytes(len);
-      if (state.engine === 'fast') {
-        ui.partInfo.textContent = 'P2P stream';
-      } else {
-        const cfg = OFDM_MODES[ui.speedSelect.value] || OFDM_MODES.safe;
-        const parts = Math.max(1, Math.ceil(len / cfg.chunk));
-        ui.partInfo.textContent = `${parts} ${parts === 1 ? 'part' : 'parts'}`;
-      }
+      ui.partInfo.textContent = `${total} ${total === 1 ? 'part' : 'parts'}`;
+      ui.fromPkgInput.max = String(total);
+      renderTxTracker();
     }
 
     function setMode(m) {
@@ -2692,27 +2403,21 @@
       ui.sendPanel.classList.toggle('hidden', m !== 'send');
       ui.recvPanel.classList.toggle('hidden', m !== 'recv');
       ui.bitsTitle.textContent = m === 'send' ? 'Sending Bits' : 'Incoming Bits';
+      if (m === 'send') renderTxTracker();
+      else renderRxTracker();
       setRing(0, 'Ready');
     }
 
-    function setEngine(eng) {
-      if (state.running) return;
-      state.engine = eng;
-      ui.engFastBtn.classList.toggle('active', eng === 'fast');
-      ui.engOfdmBtn.classList.toggle('active', eng === 'ofdm');
-      ui.fastConfig.classList.toggle('hidden', eng !== 'fast');
-      ui.ofdmConfig.classList.toggle('hidden', eng !== 'ofdm');
-      ui.stat1Key.textContent = eng === 'fast' ? 'Data' : 'Parts';
-      refreshMeta();
-    }
-
     function setSendKind(k) {
+      if (state.running) return;
       state.sendKind = k;
       ui.msgTabBtn.classList.toggle('active', k === 'text');
       ui.fileTabBtn.classList.toggle('active', k === 'file');
       ui.msgWrap.classList.toggle('hidden', k !== 'text');
       ui.fileWrap.classList.toggle('hidden', k !== 'file');
-      refreshMeta();
+      ui.fromPkgInput.value = '1';
+      ui.onlyPkgInput.value = '';
+      refreshMeta(true);
     }
 
     function pickFile(f) {
@@ -2720,7 +2425,9 @@
       state.file = f;
       ui.fileLabel.textContent = f.name;
       ui.fileSub.textContent = fmtBytes(f.size);
-      refreshMeta();
+      ui.fromPkgInput.value = '1';
+      ui.onlyPkgInput.value = '';
+      refreshMeta(true);
     }
 
     async function startSession() {
@@ -2735,13 +2442,8 @@
       ui.activeBitChip.textContent = '00000000';
 
       try {
-        if (state.engine === 'fast') {
-          if (state.mode === 'send') await runFastLinkSender(state.abortCtrl.signal);
-          else await runFastLinkReceiver(state.abortCtrl.signal);
-        } else {
-          if (state.mode === 'send') await runOfdmSender(state.abortCtrl.signal);
-          else await runOfdmReceiver(state.abortCtrl.signal);
-        }
+        if (state.mode === 'send') await runOfdmSender(state.abortCtrl.signal);
+        else await runOfdmReceiver(state.abortCtrl.signal);
       } catch (err) {
         if (!err || err.message !== 'ABORTED') {
           setRing(0, err.message || 'Error');
@@ -2758,13 +2460,14 @@
 
     function cleanupSession() {
       state.running = false;
+      state.txActiveSeq = null;
       stopMic();
-      closeWebRTC();
       ofdmRx.resetSearch();
       state.txSpectrum.fill(0);
       state.rxSpectrum.fill(0);
       ui.startBtn.disabled = false;
       ui.stopBtn.disabled = true;
+      renderTxTracker();
       if (ui.statusText.textContent !== 'Done') {
         setPill('', 'Idle');
         ui.statSignal.textContent = 'Quiet';
@@ -2773,12 +2476,12 @@
 
     ui.sendModeBtn.addEventListener('click', () => setMode('send'));
     ui.recvModeBtn.addEventListener('click', () => setMode('recv'));
-    ui.engFastBtn.addEventListener('click', () => setEngine('fast'));
-    ui.engOfdmBtn.addEventListener('click', () => setEngine('ofdm'));
     ui.msgTabBtn.addEventListener('click', () => setSendKind('text'));
     ui.fileTabBtn.addEventListener('click', () => setSendKind('file'));
-    ui.msgInput.addEventListener('input', refreshMeta);
-    ui.speedSelect.addEventListener('change', refreshMeta);
+    ui.msgInput.addEventListener('input', () => refreshMeta(true));
+    ui.speedSelect.addEventListener('change', () => refreshMeta(true));
+    ui.onlyPkgInput.addEventListener('input', renderTxTracker);
+    ui.clearOnlyBtn.addEventListener('click', () => { ui.onlyPkgInput.value = ''; renderTxTracker(); });
 
     ui.dropZone.addEventListener('click', () => ui.fileInput.click());
     ui.fileInput.addEventListener('change', e => pickFile(e.target.files[0]));
@@ -2802,7 +2505,7 @@
       if (!state.rxFinal) return;
       const a = document.createElement('a');
       a.href = state.rxFinal.objUrl;
-      a.download = state.rxFinal.filename || 'file.bin';
+      a.download = state.rxFinal.filename || 'received.bin';
       a.click();
     });
 
@@ -2819,7 +2522,8 @@
       ui.fixChip.textContent = '—';
       ui.copyBtn.disabled = true;
       ui.saveBtn.disabled = true;
-      ui.stat1Val.textContent = '0 / 0';
+      ui.statParts.textContent = '0 / 0';
+      renderRxTracker();
       setPill('', 'Idle');
       setRing(0, 'Ready');
     });
@@ -2837,34 +2541,9 @@
       } catch (_) {}
     });
 
-    // Manual Pair Code Fallback
-    ui.manualPairBtn.addEventListener('click', () => {
-      ui.localCodeBox.value = state.localSignalB64 || '';
-      ui.remoteCodeBox.value = '';
-      ui.manualModal.classList.add('open');
-    });
-    ui.closeManualBtn.addEventListener('click', () => ui.manualModal.classList.remove('open'));
-    ui.manualModal.addEventListener('click', e => { if (e.target === ui.manualModal) ui.manualModal.classList.remove('open'); });
-    ui.copyCodeBtn.addEventListener('click', async () => {
-      if (!ui.localCodeBox.value) return;
-      try {
-        await navigator.clipboard.writeText(ui.localCodeBox.value);
-        ui.copyCodeBtn.textContent = 'Copied';
-        setTimeout(() => (ui.copyCodeBtn.textContent = 'Copy My Code'), 1200);
-      } catch (_) {}
-    });
-    ui.applyCodeBtn.addEventListener('click', () => {
-      const val = ui.remoteCodeBox.value.trim();
-      if (!val) return;
-      try {
-        state.pendingManualSignal = b64ToBytes(val);
-        ui.manualModal.classList.remove('open');
-      } catch (_) {}
-    });
-
-    setEngine('fast');
     setMode('send');
-    refreshMeta();
+    refreshMeta(true);
+    renderRxTracker();
     requestAnimationFrame(renderBars);
   })();
   </script>
