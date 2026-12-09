@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>idk - a nice project</title>
+  <title>idk - a nice project · optical</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -45,14 +45,14 @@
     }
 
     .shell {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Top Bar */
+    /* Header */
     .top {
       display: flex;
       align-items: center;
@@ -86,10 +86,11 @@
       fill: none;
       stroke-width: 2.2;
       stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .brand-name {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -122,8 +123,8 @@
 
     .pill.send .dot { background: var(--coral); box-shadow: 0 0 8px var(--coral); }
     .pill.send { color: var(--text); border-color: rgba(255, 144, 88, 0.45); }
-    .pill.listen .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-    .pill.listen { color: var(--text); border-color: rgba(60, 212, 140, 0.4); }
+    .pill.scan .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .pill.scan { color: var(--text); border-color: rgba(60, 212, 140, 0.4); }
     .pill.done .dot { background: var(--ok); }
     .pill.done { color: var(--ok); border-color: rgba(60, 212, 140, 0.45); }
 
@@ -144,11 +145,11 @@
     /* Main Grid */
     .grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.02fr 0.98fr;
       gap: 16px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 800px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -157,10 +158,10 @@
       border-radius: var(--radius);
       border: 1px solid rgba(255, 255, 255, 0.045);
       box-shadow: var(--shadow);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .card-head {
@@ -172,7 +173,7 @@
     }
 
     .tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--sub);
       letter-spacing: 0.05em;
@@ -190,9 +191,7 @@
     }
 
     .chip.locked { color: var(--ok); border-color: rgba(60, 212, 140, 0.45); background: rgba(60, 212, 140, 0.12); }
-    .chip.noise { color: var(--err); border-color: rgba(255, 92, 114, 0.45); background: rgba(255, 92, 114, 0.12); }
     .chip.fixed { color: var(--coral); border-color: rgba(255, 144, 88, 0.45); background: rgba(255, 144, 88, 0.12); }
-    .chip.miss { color: var(--err); border-color: rgba(255, 92, 114, 0.45); background: rgba(255, 92, 114, 0.1); }
 
     /* Mode Switch */
     .seg {
@@ -254,7 +253,7 @@
     /* Inputs */
     textarea.input-box {
       width: 100%;
-      min-height: 86px;
+      min-height: 78px;
       resize: vertical;
       background: var(--inset);
       border: 1px solid var(--line);
@@ -272,7 +271,7 @@
       border: 1px dashed #46464f;
       background: var(--inset);
       border-radius: 14px;
-      padding: 16px 14px;
+      padding: 15px 14px;
       text-align: center;
       cursor: pointer;
       display: flex;
@@ -332,8 +331,6 @@
       font-size: 0.68rem;
       font-weight: 600;
       cursor: pointer;
-      text-transform: none;
-      letter-spacing: 0;
     }
 
     .mini-info {
@@ -375,19 +372,19 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      max-height: 98px;
+      max-height: 92px;
       overflow-y: auto;
     }
 
     .pkg-cell {
       min-width: 28px;
-      height: 24px;
+      height: 23px;
       padding: 0 5px;
       border-radius: 6px;
       border: 1px solid #34343a;
       background: #17171a;
       color: var(--sub);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -404,26 +401,20 @@
 
     #pkgMapCanvas {
       width: 100%;
-      height: 24px;
+      height: 22px;
       border-radius: 6px;
       background: #17171a;
       display: block;
     }
 
     /* Receive Output */
-    .live-data-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
     .data-screen {
       background: #17171a;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
-      min-height: 98px;
-      max-height: 175px;
+      min-height: 82px;
+      max-height: 165px;
       overflow-y: auto;
       font-size: 0.9rem;
       line-height: 1.5;
@@ -434,13 +425,12 @@
 
     .data-screen img {
       max-width: 100%;
-      max-height: 150px;
+      max-height: 145px;
       border-radius: 10px;
       display: block;
       margin-top: 6px;
     }
 
-    .data-screen .live-chunk { color: var(--coral); }
     .data-screen .verified-chunk { color: var(--ok); }
     .data-screen .gap-tag { color: var(--err); font-size: 0.76rem; }
     .data-screen .placeholder { color: var(--muted); }
@@ -465,53 +455,73 @@
     .act-btn.secondary { background: #313138; color: var(--text); }
     .act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
 
-    /* Ring & Transport */
-    .ring-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .ring-box {
+    /* Optical Stage (Blink Canvas OR Live Camera View) */
+    .stage-box {
       position: relative;
-      width: 172px;
-      height: 172px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 390px;
+      background: #131316;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
       display: grid;
       place-items: center;
     }
 
-    .ring-box svg {
+    .stage-box.fullscreen {
+      position: fixed;
+      inset: 0;
+      max-height: none;
+      z-index: 80;
+      border-radius: 0;
+      border: none;
+      background: #0d0d0f;
+      padding: 18px;
+    }
+
+    #txCanvas {
       width: 100%;
       height: 100%;
-      transform: rotate(-90deg);
+      object-fit: contain;
+      image-rendering: pixelated;
+      display: block;
     }
 
-    .ring-text {
+    #camOverlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #camVideo {
+      display: none;
+    }
+
+    .stage-hud {
       position: absolute;
-      inset: 0;
+      top: 10px;
+      right: 10px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      gap: 6px;
+      z-index: 5;
     }
 
-    .ring-pct {
-      font-size: 2.05rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    .ring-state {
+    .hud-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(20, 20, 24, 0.78);
+      color: #fff;
+      font-family: inherit;
       font-size: 0.72rem;
-      color: var(--sub);
-      margin-top: 2px;
-      text-align: center;
-      padding: 0 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
     }
 
+    /* Transport & Telemetry */
     .transport {
       width: 100%;
       display: grid;
@@ -520,7 +530,7 @@
     }
 
     .hw-btn {
-      height: 58px;
+      height: 54px;
       border-radius: 16px;
       border: 1px solid var(--line);
       background: var(--inset);
@@ -541,8 +551,8 @@
     .hw-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .hw-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -568,8 +578,12 @@
     .stats {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
     }
 
     .stat {
@@ -580,81 +594,8 @@
       text-align: center;
     }
 
-    .stat-k { font-size: 0.65rem; color: var(--sub); text-transform: uppercase; }
+    .stat-k { font-size: 0.64rem; color: var(--sub); text-transform: uppercase; }
     .stat-v { font-size: 0.82rem; font-weight: 600; margin-top: 2px; }
-
-    /* Bottom Card: OFDM Spectrum + Live Bits */
-    .spec-wrap {
-      background: var(--inset);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 10px 9px;
-    }
-
-    .bars-32 {
-      display: grid;
-      grid-template-columns: repeat(32, 1fr);
-      gap: 3px;
-      height: 64px;
-      align-items: end;
-    }
-
-    @media (max-width: 520px) {
-      .bars-32 { gap: 2px; }
-    }
-
-    .b-track {
-      width: 100%;
-      height: 100%;
-      background: #161619;
-      border-radius: 3px;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .b-fill {
-      width: 100%;
-      height: 4%;
-      background: var(--grad);
-      border-radius: 3px;
-      transition: height 0.05s linear;
-    }
-
-    .b-fill.pilot { background: #3cd48c; }
-    .b-fill.hot { background: #ffffff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.75); }
-
-    .bits-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .bits-stream {
-      background: #161619;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 13px;
-      height: 80px;
-      overflow-y: auto;
-      font-size: 0.77rem;
-      line-height: 1.62;
-      letter-spacing: 0.04em;
-      word-break: break-all;
-      color: var(--sub);
-    }
-
-    .bit-hdr { color: #676771; }
-    .bit-data { color: var(--text); }
-    .bit-now {
-      background: var(--grad);
-      color: #fff;
-      padding: 1px 5px;
-      border-radius: 5px;
-      font-weight: 600;
-    }
 
     /* QR Modal */
     .modal {
@@ -665,7 +606,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 90;
     }
 
     .modal.open { display: flex; }
@@ -702,7 +643,12 @@
     <header class="top">
       <div class="brand">
         <div class="logo">
-          <svg viewBox="0 0 24 24"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2" /></svg>
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.2" />
+            <rect x="14" y="3" width="7" height="7" rx="1.2" />
+            <rect x="3" y="14" width="7" height="7" rx="1.2" />
+            <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2M20 14v2" />
+          </svg>
         </div>
         <span class="brand-name">idk - a nice project</span>
       </div>
@@ -715,9 +661,9 @@
       </div>
     </header>
 
-    <!-- Main Workspace -->
+    <!-- Main 2-Column Workspace -->
     <main class="grid">
-      <!-- Left Card: Send / Receive + Package Tracker -->
+      <!-- Left Card: Controls, Payload & Package Tracker -->
       <section class="card">
         <div class="seg">
           <button class="seg-btn active" id="sendModeBtn" type="button">Send</button>
@@ -732,23 +678,23 @@
           </div>
 
           <div id="msgWrap">
-            <textarea class="input-box" id="msgInput" placeholder="Type message...">hello over air</textarea>
+            <textarea class="input-box" id="msgInput" placeholder="Type message...">hello optical blink!</textarea>
           </div>
 
           <div id="fileWrap" class="hidden">
             <div class="drop" id="dropZone">
-              <div class="drop-main" id="fileLabel">Choose file</div>
+              <div class="drop-main" id="fileLabel">Choose file or photo</div>
               <div class="drop-sub" id="fileSub">Tap or drop</div>
               <input type="file" id="fileInput" class="hidden" />
             </div>
           </div>
 
           <div class="mini-info mono">
-            <span id="sizeInfo">14 B</span>
-            <span id="partInfo">1 part</span>
+            <span id="sizeInfo">20 B</span>
+            <span id="partInfo">1 frame</span>
           </div>
 
-          <!-- Manual Package Controls (Start From # / Resend Lost #) -->
+          <!-- Manual Package Controls -->
           <div class="controls-row">
             <div class="ctrl">
               <label for="fromPkgInput">Start From #</label>
@@ -767,19 +713,19 @@
           <div class="pkg-box">
             <div class="pkg-top">
               <span class="tag">Packages (Tap to pick)</span>
-              <span class="chip mono" id="txTrackChip">1 total</span>
+              <span class="chip mono" id="txTrackChip">0/1 sent</span>
             </div>
             <div class="pkg-grid mono" id="txPkgGrid"></div>
           </div>
         </div>
 
         <!-- Receive Panel -->
-        <div id="recvPanel" class="hidden live-data-wrap">
+        <div id="recvPanel" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
           <div class="card-head">
             <span class="tag">Live Data</span>
             <span class="chip mono" id="rxFileTag">Ready</span>
           </div>
-          <div class="data-screen mono" id="liveDataBox"><span class="placeholder">Waiting...</span></div>
+          <div class="data-screen mono" id="liveDataBox"><span class="placeholder">Point camera at blinking grid...</span></div>
           <div class="action-row">
             <button class="act-btn primary" id="copyBtn" type="button" disabled>Copy</button>
             <button class="act-btn primary" id="saveBtn" type="button" disabled>Save</button>
@@ -792,21 +738,21 @@
               <span class="tag">Packages</span>
               <span class="chip mono" id="rxTrackChip">0 / 0</span>
             </div>
-            <div class="pkg-missing-txt mono" id="rxMissingTxt">No packages yet</div>
+            <div class="pkg-missing-txt mono" id="rxMissingTxt">No frames yet</div>
             <div class="pkg-grid mono" id="rxPkgGrid"></div>
-            <canvas id="pkgMapCanvas" class="hidden" width="400" height="24"></canvas>
+            <canvas id="pkgMapCanvas" class="hidden" width="400" height="22"></canvas>
           </div>
         </div>
 
-        <!-- Speed & Error Fix Controls (Hyper 850 removed) -->
+        <!-- Grid / Speed & Error Fix Controls -->
         <div class="controls-row">
           <div class="ctrl">
-            <label for="speedSelect">Speed</label>
+            <label for="speedSelect">Grid & Blink</label>
             <select id="speedSelect" class="mono">
-              <option value="safe" selected>Safe · ~160 B/s</option>
-              <option value="normal">Normal · ~340 B/s</option>
-              <option value="fast">Fast · ~520 B/s</option>
-              <option value="turbo">Turbo · ~650 B/s</option>
+              <option value="safe">Safe · 28×28 @ 6 fps</option>
+              <option value="normal" selected>Normal · 36×36 @ 10 fps</option>
+              <option value="fast">Fast · 44×44 @ 12 fps</option>
+              <option value="turbo">Turbo · 52×52 @ 15 fps</option>
             </select>
           </div>
           <div class="ctrl">
@@ -819,83 +765,66 @@
         </div>
       </section>
 
-      <!-- Right Card: Ring & Transport -->
+      <!-- Right Card: Optical Stage (Blink Screen / Camera View) + Transport -->
       <section class="card">
-        <div class="ring-area">
-          <div class="ring-box">
-            <svg viewBox="0 0 180 180">
-              <defs>
-                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff9058" />
-                  <stop offset="52%" stop-color="#ef3e86" />
-                  <stop offset="100%" stop-color="#8a42f6" />
-                </linearGradient>
-              </defs>
-              <circle cx="90" cy="90" r="76" stroke="#313136" stroke-width="11" fill="none" />
-              <circle id="ringArc" cx="90" cy="90" r="76" stroke="url(#ringGrad)" stroke-width="11" fill="none"
-                stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="477.52"
-                style="transition: stroke-dashoffset 0.18s ease;" />
+        <div class="card-head">
+          <span class="tag" id="stageTitle">Blink Screen</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="chip mono" id="fixChip">—</span>
+            <span class="chip mono" id="lockChip">Ready</span>
+          </div>
+        </div>
+
+        <div class="stage-box" id="stageBox">
+          <canvas id="txCanvas" width="520" height="520"></canvas>
+          <video id="camVideo" playsinline muted autoplay></video>
+          <canvas id="camOverlay" class="hidden" width="640" height="480"></canvas>
+          <div class="stage-hud">
+            <button class="hud-btn hidden" id="flipCamBtn" type="button">Flip Cam</button>
+            <button class="hud-btn" id="fullBtn" type="button">Expand</button>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="hw-btn" id="startBtn" type="button">
+            <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+            <span>Start</span>
+          </button>
+          <button class="hw-btn stop" id="stopBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+            <span>Stop</span>
+          </button>
+          <button class="hw-btn" id="qrHwBtn" type="button">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2z" />
             </svg>
-            <div class="ring-text">
-              <div class="ring-pct mono" id="ringPct">0%</div>
-              <div class="ring-state" id="ringState">Ready</div>
-            </div>
-          </div>
+            <span>QR</span>
+          </button>
+        </div>
 
-          <div class="transport">
-            <button class="hw-btn" id="startBtn" type="button">
-              <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-              <span>Start</span>
-            </button>
-            <button class="hw-btn stop" id="stopBtn" type="button" disabled>
-              <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
-              <span>Stop</span>
-            </button>
-            <button class="hw-btn" id="qrHwBtn" type="button">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-                <path d="M14 14h3v3h-3zM19 19h2v2h-2z" />
-              </svg>
-              <span>QR</span>
-            </button>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Progress</div>
+            <div class="stat-v mono" id="statPct">0%</div>
           </div>
-
-          <div class="stats">
-            <div class="stat">
-              <div class="stat-k">Parts</div>
-              <div class="stat-v mono" id="statParts">0 / 0</div>
-            </div>
-            <div class="stat">
-              <div class="stat-k">Rate</div>
-              <div class="stat-v mono" id="statRate">0 B/s</div>
-            </div>
-            <div class="stat">
-              <div class="stat-k">Signal</div>
-              <div class="stat-v" id="statSignal">Quiet</div>
-            </div>
+          <div class="stat">
+            <div class="stat-k">Parts</div>
+            <div class="stat-v mono" id="statParts">0 / 0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Rate</div>
+            <div class="stat-v mono" id="statRate">0 B/s</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Signal</div>
+            <div class="stat-v" id="statSignal">Idle</div>
           </div>
         </div>
       </section>
     </main>
-
-    <!-- Bottom Card: Live Spectrum & Live Bits -->
-    <section class="card">
-      <div class="bits-header">
-        <span class="tag" id="bitsTitle">Sending Bits</span>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span class="chip mono" id="fixChip">—</span>
-          <span class="chip mono" id="activeBitChip">00000000</span>
-        </div>
-      </div>
-
-      <div class="spec-wrap">
-        <div class="bars-32" id="barsGrid"></div>
-      </div>
-
-      <div class="bits-stream mono" id="bitsStream"></div>
-    </section>
   </div>
 
   <!-- QR Modal -->
@@ -915,20 +844,59 @@
     'use strict';
 
     /* =====================================================================
-     * 1. PURE SOUND OFDM CONSTANTS (48 kHz CANONICAL CLOCK)
+     * 1. OPTICAL COLOR-GRID MODEM CONSTANTS
      * ===================================================================== */
-    const MODEM_SR = 48000;
-    const N_FFT = 512;
-    const RING_LEN = 524288;
+    const PALETTE_4 = [
+      [255, 40, 40],   // 00: Red
+      [30, 240, 70],   // 01: Green
+      [40, 115, 255],  // 10: Blue
+      [250, 245, 220]  // 11: Warm White
+    ];
 
-    const OFDM_MODES = {
-      safe:   { startBin: 16, bins: 32, pilotStep: 8, bps: 1, cp: 320, chunk: 72,  rs: 8  },
-      normal: { startBin: 16, bins: 32, pilotStep: 8, bps: 2, cp: 256, chunk: 120, rs: 16 },
-      fast:   { startBin: 16, bins: 48, pilotStep: 8, bps: 2, cp: 192, chunk: 160, rs: 16 },
-      turbo:  { startBin: 16, bins: 48, pilotStep: 8, bps: 2, cp: 128, chunk: 192, rs: 16 }
+    const MODES = {
+      safe:   { grid: 28, fps: 6,  rs: 8  },
+      normal: { grid: 36, fps: 10, rs: 16 },
+      fast:   { grid: 44, fps: 12, rs: 16 },
+      turbo:  { grid: 52, fps: 15, rs: 24 }
     };
 
-    const RS_TABLE = [0, 8, 16, 24];
+    const GRID_CAPACITIES = {};
+    const DATA_COORDS = {};
+    const SWATCH_COORDS = {};
+
+    function initGridLayout(n) {
+      const coords = [];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (r < 9 && c < 9) continue;
+          if (r < 9 && c >= n - 9) continue;
+          if (r >= n - 9 && c < 9) continue;
+          if (r >= n - 9 && c >= n - 9) continue;
+          if (r < 4 && c >= 9 && c < n - 9) continue;
+          coords.push([r, c]);
+        }
+      }
+      DATA_COORDS[n] = coords;
+      GRID_CAPACITIES[n] = Math.floor((coords.length * 2) / 8);
+      const swStart = Math.floor((n - 7) / 2);
+      // 7 swatches at rows 1..2: [Black, White, C0, C1, C2, C3, RS_Flag]
+      SWATCH_COORDS[n] = Array.from({ length: 7 }, (_, i) => [1.5, swStart + i + 0.5]);
+    }
+    [28, 36, 44, 52].forEach(initGridLayout);
+
+    function maxBodyForMode(n, rsNsym) {
+      const cap = GRID_CAPACITIES[n];
+      if (rsNsym === 0) return cap;
+      let best = 0;
+      for (let b = 14; b <= cap; b++) {
+        const nBlks = Math.max(1, Math.ceil(b / 221));
+        const encLen = b + nBlks * rsNsym;
+        if (encLen <= cap) best = b;
+        else break;
+      }
+      return best;
+    }
+
     const FRAME_MAGIC = 0x5A;
     const WHITEN = [0x5A, 0xA5, 0x3C, 0xC3, 0x96, 0x69, 0xF0, 0x0F];
     const PKT = { META: 1, TEXT: 2, FILE: 3 };
@@ -972,37 +940,28 @@
       pkgMapCanvas: $('pkgMapCanvas'),
       speedSelect: $('speedSelect'),
       fecSelect: $('fecSelect'),
-      ringArc: $('ringArc'),
-      ringPct: $('ringPct'),
-      ringState: $('ringState'),
+      stageTitle: $('stageTitle'),
+      fixChip: $('fixChip'),
+      lockChip: $('lockChip'),
+      stageBox: $('stageBox'),
+      txCanvas: $('txCanvas'),
+      camVideo: $('camVideo'),
+      camOverlay: $('camOverlay'),
+      flipCamBtn: $('flipCamBtn'),
+      fullBtn: $('fullBtn'),
       startBtn: $('startBtn'),
       stopBtn: $('stopBtn'),
       qrHwBtn: $('qrHwBtn'),
       qrTopBtn: $('qrTopBtn'),
+      statPct: $('statPct'),
       statParts: $('statParts'),
       statRate: $('statRate'),
       statSignal: $('statSignal'),
-      bitsTitle: $('bitsTitle'),
-      fixChip: $('fixChip'),
-      activeBitChip: $('activeBitChip'),
-      barsGrid: $('barsGrid'),
-      bitsStream: $('bitsStream'),
       qrModal: $('qrModal'),
       qrCanvas: $('qrCanvas'),
       copyUrlBtn: $('copyUrlBtn'),
       closeQrBtn: $('closeQrBtn')
     };
-
-    const barEls = [];
-    for (let i = 0; i < 32; i++) {
-      const tr = document.createElement('div');
-      tr.className = 'b-track';
-      const fill = document.createElement('div');
-      fill.className = 'b-fill' + (i % 8 === 0 ? ' pilot' : '');
-      tr.appendChild(fill);
-      ui.barsGrid.appendChild(tr);
-      barEls.push(fill);
-    }
 
     const state = {
       mode: 'send',
@@ -1010,24 +969,21 @@
       file: null,
       running: false,
       abortCtrl: null,
-      audioCtx: null,
-      micStream: null,
-      capNode: null,
-      hwSr: 48000,
-      resampPos: 0,
-      resampPrev: 0,
-      txSpectrum: new Float32Array(32),
-      rxSpectrum: new Float32Array(32),
-      bitHtml: [],
-      rsFixedTotal: 0,
-      // Sender tracker
+      camFacing: 'environment',
+      camStream: null,
       txSentSet: new Set(),
       txActiveSeq: null,
-      // Receiver tracker & payload
-      rxSession: null, // { tid, filename, mime, isText, hasMeta, total, highestSeq, pkts: {} }
+      rsFixedTotal: 0,
+      rxSession: null,
       rxFinal: null,
       rxStartTime: 0
     };
+
+    // Hidden offscreen processing canvas for fast camera pixel reads
+    const procCanvas = document.createElement('canvas');
+    procCanvas.width = 640;
+    procCanvas.height = 480;
+    const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
 
     function fmtBytes(n) {
       if (n < 1024) return `${n} B`;
@@ -1043,13 +999,6 @@
     function setPill(cls, text) {
       ui.statusPill.className = 'pill ' + (cls || '');
       ui.statusText.textContent = text;
-    }
-
-    function setRing(pct, label) {
-      const p = Math.max(0, Math.min(100, pct));
-      ui.ringArc.style.strokeDashoffset = (477.52 * (1 - p / 100)).toFixed(2);
-      ui.ringPct.textContent = `${Math.round(p)}%`;
-      if (label !== undefined) ui.ringState.textContent = label;
     }
 
     function sleep(ms, signal) {
@@ -1068,80 +1017,8 @@
       return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function printableChar(byte) {
-      if (byte === 10 || byte === 13 || byte === 9) return String.fromCharCode(byte);
-      if (byte >= 32 && byte <= 126) return String.fromCharCode(byte);
-      return '·';
-    }
-
-    function pushLiveByteBits(byteVal, isData, chipLabel) {
-      const bits = byteVal.toString(2).padStart(8, '0');
-      if (state.bitHtml.length > 0) {
-        state.bitHtml[state.bitHtml.length - 1] = state.bitHtml[state.bitHtml.length - 1].replace('bit-now', isData ? 'bit-data' : 'bit-hdr');
-      }
-      state.bitHtml.push(`<span class="bit-now">${bits}</span>`);
-      if (state.bitHtml.length > 52) state.bitHtml.splice(0, state.bitHtml.length - 52);
-      ui.bitsStream.innerHTML = state.bitHtml.join(' ');
-      ui.bitsStream.scrollTop = ui.bitsStream.scrollHeight;
-      ui.activeBitChip.textContent = bits;
-      if (chipLabel !== undefined) ui.fixChip.textContent = chipLabel;
-    }
-
     /* =====================================================================
-     * 3. FAST RADIX-2 FFT / IFFT (N = 512)
-     * ===================================================================== */
-    const FFT_REV = new Uint16Array(N_FFT);
-    const FFT_COS = new Float64Array(N_FFT >> 1);
-    const FFT_SIN = new Float64Array(N_FFT >> 1);
-    (() => {
-      const bits = Math.log2(N_FFT);
-      for (let i = 0; i < N_FFT; i++) {
-        let r = 0, x = i;
-        for (let b = 0; b < bits; b++) { r = (r << 1) | (x & 1); x >>= 1; }
-        FFT_REV[i] = r;
-      }
-      for (let i = 0; i < (N_FFT >> 1); i++) {
-        const a = (-2 * Math.PI * i) / N_FFT;
-        FFT_COS[i] = Math.cos(a);
-        FFT_SIN[i] = Math.sin(a);
-      }
-    })();
-
-    function fft512(re, im, inverse = false) {
-      for (let i = 0; i < N_FFT; i++) {
-        const j = FFT_REV[i];
-        if (j > i) {
-          let t = re[i]; re[i] = re[j]; re[j] = t;
-          t = im[i]; im[i] = im[j]; im[j] = t;
-        }
-      }
-      for (let size = 2; size <= N_FFT; size <<= 1) {
-        const half = size >> 1;
-        const step = N_FFT / size;
-        for (let i = 0; i < N_FFT; i += size) {
-          for (let j = 0; j < half; j++) {
-            const idx = j * step;
-            const wr = FFT_COS[idx];
-            const wi = inverse ? -FFT_SIN[idx] : FFT_SIN[idx];
-            const u = i + j;
-            const v = u + half;
-            const tr = wr * re[v] - wi * im[v];
-            const ti = wr * im[v] + wi * re[v];
-            re[v] = re[u] - tr;
-            im[v] = im[u] - ti;
-            re[u] += tr;
-            im[u] += ti;
-          }
-        }
-      }
-      if (inverse) {
-        const invN = 1 / N_FFT;
-        for (let i = 0; i < N_FFT; i++) { re[i] *= invN; im[i] *= invN; }
-      }
-    }
-
-    /* =====================================================================
-     * 4. REED-SOLOMON GF(256) + CRC-16
+     * 3. INTERLEAVED REED-SOLOMON GF(256) + CRC-16 + WHITENING
      * ===================================================================== */
     const GF_EXP = new Uint8Array(512);
     const GF_LOG = new Uint8Array(256);
@@ -1257,6 +1134,57 @@
       return { data: msg.subarray(0, n - nsym), fixed: numErrs, ok: true };
     }
 
+    function rsEncodeInterleaved(body, nsym) {
+      if (nsym === 0) return new Uint8Array(body);
+      const nBlks = Math.max(1, Math.ceil(body.length / 221));
+      const blks = Array.from({ length: nBlks }, () => []);
+      for (let i = 0; i < body.length; i++) blks[i % nBlks].push(body[i]);
+      const encs = blks.map(b => rsEncode(new Uint8Array(b), nsym));
+      const out = new Uint8Array(body.length + nBlks * nsym);
+      let ptr = 0;
+      const maxL = Math.max(...encs.map(e => e.length));
+      for (let pos = 0; pos < maxL; pos++) {
+        for (let k = 0; k < nBlks; k++) {
+          if (pos < encs[k].length) out[ptr++] = encs[k][pos];
+        }
+      }
+      return out;
+    }
+
+    function rsDecodeInterleaved(streamBytes, bodyLen, nsym) {
+      if (nsym === 0) return { data: streamBytes.subarray(0, bodyLen), fixed: 0, ok: true };
+      const nBlks = Math.max(1, Math.ceil(bodyLen / 221));
+      const totalNeeded = bodyLen + nBlks * nsym;
+      if (streamBytes.length < totalNeeded) return { data: null, fixed: 0, ok: false };
+
+      const blkSizes = new Array(nBlks).fill(0);
+      for (let i = 0; i < bodyLen; i++) blkSizes[i % nBlks]++;
+      const encSizes = blkSizes.map(s => s + nsym);
+      const blks = Array.from({ length: nBlks }, (_, k) => new Uint8Array(encSizes[k]));
+      const maxL = Math.max(...encSizes);
+      let ptr = 0;
+      for (let pos = 0; pos < maxL; pos++) {
+        for (let k = 0; k < nBlks; k++) {
+          if (pos < encSizes[k]) blks[k][pos] = streamBytes[ptr++];
+        }
+      }
+
+      const decodedBlks = [];
+      let totalFixed = 0;
+      for (let k = 0; k < nBlks; k++) {
+        const res = rsDecode(blks[k], nsym);
+        if (!res.ok) return { data: null, fixed: 0, ok: false };
+        totalFixed += res.fixed;
+        decodedBlks.push(res.data);
+      }
+
+      const body = new Uint8Array(bodyLen);
+      for (let i = 0; i < bodyLen; i++) {
+        body[i] = decodedBlks[i % nBlks][Math.floor(i / nBlks)];
+      }
+      return { data: body, fixed: totalFixed, ok: true };
+    }
+
     function crc16(bytes) {
       let crc = 0xFFFF;
       for (let i = 0; i < bytes.length; i++) {
@@ -1268,627 +1196,421 @@
 
     function whiten(raw) {
       const out = new Uint8Array(raw.length);
-      out[0] = raw[0];
-      for (let i = 1; i < raw.length; i++) out[i] = raw[i] ^ WHITEN[(i - 1) % WHITEN.length];
+      for (let i = 0; i < raw.length; i++) out[i] = raw[i] ^ WHITEN[i % WHITEN.length];
       return out;
     }
 
-    /* =====================================================================
-     * 5. PURE SOUND OFDM MODULATOR & DECODER
-     * ===================================================================== */
-    function synthOfdmSymbol(bins, cRe, cIm, cp) {
-      const re = new Float64Array(N_FFT);
-      const im = new Float64Array(N_FFT);
-      for (let i = 0; i < bins.length; i++) {
-        const b = bins[i];
-        re[b] = cRe[i]; im[b] = cIm[i];
-        re[N_FFT - b] = cRe[i]; im[N_FFT - b] = -cIm[i];
-      }
-      fft512(re, im, true);
-      let sq = 0;
-      for (let i = 0; i < N_FFT; i++) sq += re[i] * re[i];
-      const scale = 0.25 / (Math.sqrt(sq / N_FFT) + 1e-12);
-      const out = new Float32Array(cp + N_FFT);
-      for (let i = 0; i < cp; i++) out[i] = re[N_FFT - cp + i] * scale;
-      for (let i = 0; i < N_FFT; i++) out[cp + i] = re[i] * scale;
-      const tN = 12;
-      for (let i = 0; i < tN; i++) {
-        const w = 0.5 * (1 - Math.cos((Math.PI * i) / tN));
-        out[i] *= w;
-        out[out.length - 1 - i] *= w;
-      }
-      return out;
-    }
-
-    function buildOfdmProfile(cfg) {
-      const allBins = Array.from({ length: cfg.bins }, (_, i) => cfg.startBin + i);
-      const pilotIdx = [], dataIdx = [], evenBins = [];
-      for (let i = 0; i < cfg.bins; i++) {
-        if (i % cfg.pilotStep === 0) pilotIdx.push(i);
-        else dataIdx.push(i);
-        if (i % 2 === 0) evenBins.push(cfg.startBin + i);
-      }
-
-      const scRe = new Float64Array(evenBins.length), scIm = new Float64Array(evenBins.length);
-      for (let i = 0; i < evenBins.length; i++) {
-        const ph = (Math.PI * i * (i + 1)) / evenBins.length;
-        scRe[i] = Math.cos(ph); scIm[i] = Math.sin(ph);
-      }
-
-      const refRe = new Float64Array(cfg.bins), refIm = new Float64Array(cfg.bins);
-      for (let i = 0; i < cfg.bins; i++) {
-        const ph = (Math.PI * i * (i + 1)) / cfg.bins;
-        refRe[i] = Math.cos(ph); refIm[i] = Math.sin(ph);
-      }
-
-      const scSym = synthOfdmSymbol(evenBins, scRe, scIm, cfg.cp);
-      const refSym = synthOfdmSymbol(allBins, refRe, refIm, cfg.cp);
-      return { cfg, allBins, pilotIdx, dataIdx, refRe, refIm, scSym, refSym, refBody: refSym.subarray(cfg.cp), symLen: N_FFT + cfg.cp };
-    }
-
-    const PROFILE_CACHE = {};
-    function getProfile(key) {
-      if (!PROFILE_CACHE[key]) PROFILE_CACHE[key] = buildOfdmProfile(OFDM_MODES[key] || OFDM_MODES.safe);
-      return PROFILE_CACHE[key];
-    }
-
-    function buildOfdmFrameBytes(type, tid, seq, total, payload, rsNsym) {
+    function buildOpticalFrame(type, tid, seq, total, payload, rsNsym) {
       const p = payload || new Uint8Array(0);
-      const rsCode = RS_TABLE.indexOf(rsNsym);
-      const safeRsCode = rsCode >= 0 ? rsCode : 0;
-      const actualRs = RS_TABLE[safeRsCode];
-
-      const body = new Uint8Array(11 + p.length);
+      const body = new Uint8Array(12 + p.length);
       body[0] = FRAME_MAGIC;
+      body[1] = type & 7;
       body[2] = (tid >> 8) & 0xFF;
       body[3] = tid & 0xFF;
       body[4] = (seq >> 8) & 0xFF;
       body[5] = seq & 0xFF;
       body[6] = (total >> 8) & 0xFF;
       body[7] = total & 0xFF;
-      body[8] = p.length & 0xFF;
-      const hdrChk = (type ^ safeRsCode ^ body[4] ^ body[5] ^ body[6] ^ body[7] ^ body[8]) & 7;
-      body[1] = (type & 7) | ((safeRsCode & 3) << 3) | (hdrChk << 5);
-      body.set(p, 9);
-      const c = crc16(body.subarray(0, 9 + p.length));
-      body[9 + p.length] = (c >> 8) & 0xFF;
-      body[10 + p.length] = c & 0xFF;
-
-      return { frame: rsEncode(body, actualRs), payloadLen: p.length, nsym: actualRs, type };
+      body[8] = (p.length >> 8) & 0xFF;
+      body[9] = p.length & 0xFF;
+      body.set(p, 10);
+      const c = crc16(body.subarray(0, 10 + p.length));
+      body[10 + p.length] = (c >> 8) & 0xFF;
+      body[11 + p.length] = c & 0xFF;
+      const encoded = rsEncodeInterleaved(body, rsNsym);
+      return whiten(encoded);
     }
-
-    const GRAY2_COS = [1, 0, 0, -1];
-    const GRAY2_SIN = [0, 1, -1, 0];
-
-    function modulateOfdmPacket(built, profileKey) {
-      const prof = getProfile(profileKey);
-      const cfg = prof.cfg;
-      const w = whiten(built.frame);
-      const bits = [];
-      for (let i = 0; i < w.length; i++) {
-        for (let sh = 7; sh >= 0; sh--) bits.push((w[i] >> sh) & 1);
-      }
-
-      const bitsPerSym = prof.dataIdx.length * cfg.bps;
-      const numSyms = Math.ceil(bits.length / bitsPerSym);
-      while (bits.length < numSyms * bitsPerSym) bits.push(0);
-
-      const out = new Float32Array((2 + numSyms) * prof.symLen);
-      out.set(prof.scSym, 0);
-      out.set(prof.refSym, prof.symLen);
-
-      const prevRe = prof.refRe.slice();
-      const prevIm = prof.refIm.slice();
-      const curRe = new Float64Array(cfg.bins);
-      const curIm = new Float64Array(cfg.bins);
-      let bp = 0;
-
-      for (let s = 0; s < numSyms; s++) {
-        curRe.set(prevRe);
-        curIm.set(prevIm);
-        for (let d = 0; d < prof.dataIdx.length; d++) {
-          const idx = prof.dataIdx[d];
-          let g = 0;
-          for (let k = 0; k < cfg.bps; k++) g = (g << 1) | bits[bp++];
-          const dr = cfg.bps === 1 ? (g ? -1 : 1) : GRAY2_COS[g];
-          const di = cfg.bps === 1 ? 0 : GRAY2_SIN[g];
-          curRe[idx] = prevRe[idx] * dr - prevIm[idx] * di;
-          curIm[idx] = prevRe[idx] * di + prevIm[idx] * dr;
-        }
-        out.set(synthOfdmSymbol(prof.allBins, curRe, curIm, cfg.cp), (2 + s) * prof.symLen);
-        prevRe.set(curRe);
-        prevIm.set(curIm);
-      }
-
-      return { samples: out, numSyms, symLen: prof.symLen, rawBytes: built.frame, payloadLen: built.payloadLen, type: built.type };
-    }
-
-    class OfdmDecoder {
-      constructor() {
-        this.ring = new Float32Array(RING_LEN);
-        this.writeAbs = 0;
-        this.profile = getProfile('safe');
-        this.scP = 0;
-        this.scR = 0;
-        this.floorR = 0.0005;
-        this.calibrating = false;
-        this.calVals = [];
-
-        this.state = 'SEARCH';
-        this.platStart = 0;
-        this.platEnd = 0;
-        this.platLimit = 0;
-        this.refEstStart = 0;
-        this.refStartAbs = 0;
-
-        this.prevYRe = null;
-        this.prevYIm = null;
-        this.symIdx = 0;
-        this.bitAcc = 0;
-        this.bitCnt = 0;
-        this.bytes = [];
-        this.hdr = null;
-        this.livePayload = [];
-        this.onFrame = null;
-        this.lastStatus = 'Quiet';
-        this.specCounter = 0;
-        this.fftRe = new Float64Array(N_FFT);
-        this.fftIm = new Float64Array(N_FFT);
-      }
-
-      setProfile(key) {
-        this.profile = getProfile(key);
-        this.resetSearch();
-      }
-
-      resetSearch() {
-        this.state = 'SEARCH';
-        this.symIdx = 0;
-        this.bitAcc = 0;
-        this.bitCnt = 0;
-        this.bytes = [];
-        this.hdr = null;
-        this.livePayload = [];
-      }
-
-      recomputeSC() {
-        const L = N_FFT >> 1;
-        if (this.writeAbs < 2 * L) return;
-        let p = 0, r = 0;
-        for (let k = 0; k < L; k++) {
-          const i1 = (this.writeAbs - 1 - k) & (RING_LEN - 1);
-          const i2 = (this.writeAbs - 1 - k - L) & (RING_LEN - 1);
-          const a = this.ring[i1], b = this.ring[i2];
-          p += a * b;
-          r += 0.5 * (a * a + b * b);
-        }
-        this.scP = p;
-        this.scR = r;
-      }
-
-      push(samples48k) {
-        const L = N_FFT >> 1;
-        const mask = RING_LEN - 1;
-        const prof = this.profile;
-
-        for (let i = 0; i < samples48k.length; i++) {
-          const val = samples48k[i];
-          this.ring[this.writeAbs & mask] = val;
-
-          const old1 = this.writeAbs >= L ? this.ring[(this.writeAbs - L) & mask] : 0;
-          const old2 = this.writeAbs >= 2 * L ? this.ring[(this.writeAbs - 2 * L) & mask] : 0;
-          this.scP += val * old1 - old1 * old2;
-          this.scR += 0.5 * (val * val - old2 * old2);
-          this.writeAbs++;
-
-          if ((this.writeAbs & 16383) === 0) this.recomputeSC();
-
-          if (this.calibrating) {
-            if ((this.writeAbs & 255) === 0) this.calVals.push(Math.max(0, this.scR));
-            continue;
-          }
-
-          if (this.state === 'SEARCH') {
-            const gateR = Math.max(this.floorR * 3.8, 0.0004);
-            if (this.scR > gateR) {
-              const M = this.scP / (this.scR + 1e-9);
-              if (M > 0.60) {
-                this.state = 'PEAK';
-                this.platStart = this.writeAbs;
-                this.platEnd = this.writeAbs;
-                this.platLimit = this.writeAbs + prof.cfg.cp + 128;
-                this.lastStatus = 'Locked';
-              } else if ((this.writeAbs & 511) === 0) {
-                this.lastStatus = 'Noise';
-              }
-            } else if ((this.writeAbs & 1023) === 0) {
-              this.lastStatus = 'Quiet';
-            }
-          } else if (this.state === 'PEAK') {
-            const M = this.scP / (this.scR + 1e-9);
-            if (M > 0.55) this.platEnd = this.writeAbs;
-            if (this.writeAbs >= this.platLimit) {
-              const mid = (this.platStart + this.platEnd) >> 1;
-              this.refEstStart = mid + Math.round(1.5 * prof.cfg.cp);
-              this.state = 'WAIT_REF';
-            }
-          } else if (this.state === 'WAIT_REF') {
-            if (this.writeAbs >= this.refEstStart + N_FFT + prof.cfg.cp + 8) {
-              this.lockReference();
-            }
-          }
-        }
-
-        if (this.state === 'DECODING') this.demodAvailableSymbols();
-
-        this.specCounter += samples48k.length;
-        if (this.specCounter >= 1536 && this.writeAbs >= N_FFT) {
-          this.specCounter = 0;
-          this.updateLiveSpectrum();
-        }
-      }
-
-      updateLiveSpectrum() {
-        const mask = RING_LEN - 1;
-        const start = this.writeAbs - N_FFT;
-        const twoPi = (2 * Math.PI) / (N_FFT - 1);
-        for (let i = 0; i < N_FFT; i++) {
-          const w = 0.5 * (1 - Math.cos(twoPi * i));
-          this.fftRe[i] = this.ring[(start + i) & mask] * w;
-          this.fftIm[i] = 0;
-        }
-        fft512(this.fftRe, this.fftIm, false);
-        const startBin = this.profile.cfg.startBin;
-        for (let i = 0; i < 32; i++) {
-          const b = startBin + i;
-          const mag = Math.hypot(this.fftRe[b], this.fftIm[b]) / 12;
-          state.rxSpectrum[i] = Math.min(1, Math.log10(1 + mag * 14) * 0.65);
-        }
-      }
-
-      lockReference() {
-        const prof = this.profile;
-        const mask = RING_LEN - 1;
-        const halfSearch = prof.cfg.cp;
-        const refBody = prof.refBody;
-
-        let bestOff = 0, bestCorr = -1;
-        for (let sh = -halfSearch; sh <= halfSearch; sh += 4) {
-          const st = this.refEstStart + sh;
-          let dot = 0;
-          for (let i = 0; i < N_FFT; i++) dot += this.ring[(st + i) & mask] * refBody[i];
-          const a = Math.abs(dot);
-          if (a > bestCorr) { bestCorr = a; bestOff = sh; }
-        }
-        const center = bestOff;
-        for (let sh = center - 5; sh <= center + 5; sh++) {
-          const st = this.refEstStart + sh;
-          let dot = 0;
-          for (let i = 0; i < N_FFT; i++) dot += this.ring[(st + i) & mask] * refBody[i];
-          const a = Math.abs(dot);
-          if (a > bestCorr) { bestCorr = a; bestOff = sh; }
-        }
-
-        this.refStartAbs = this.refEstStart + bestOff;
-        for (let i = 0; i < N_FFT; i++) {
-          this.fftRe[i] = this.ring[(this.refStartAbs + i) & mask];
-          this.fftIm[i] = 0;
-        }
-        fft512(this.fftRe, this.fftIm, false);
-
-        const bins = prof.allBins;
-        this.prevYRe = new Float64Array(bins.length);
-        this.prevYIm = new Float64Array(bins.length);
-        for (let i = 0; i < bins.length; i++) {
-          this.prevYRe[i] = this.fftRe[bins[i]];
-          this.prevYIm[i] = this.fftIm[bins[i]];
-        }
-
-        this.state = 'DECODING';
-        this.symIdx = 0;
-        this.bitAcc = 0;
-        this.bitCnt = 0;
-        this.bytes = [];
-        this.hdr = null;
-        this.livePayload = [];
-      }
-
-      demodAvailableSymbols() {
-        const prof = this.profile;
-        const cfg = prof.cfg;
-        const mask = RING_LEN - 1;
-        const bins = prof.allBins;
-
-        while (this.state === 'DECODING') {
-          const symStart = this.refStartAbs + (this.symIdx + 1) * prof.symLen;
-          if (this.writeAbs < symStart + N_FFT) break;
-          this.symIdx++;
-
-          for (let i = 0; i < N_FFT; i++) {
-            this.fftRe[i] = this.ring[(symStart + i) & mask];
-            this.fftIm[i] = 0;
-          }
-          fft512(this.fftRe, this.fftIm, false);
-
-          const curRe = new Float64Array(bins.length);
-          const curIm = new Float64Array(bins.length);
-          const diffRe = new Float64Array(bins.length);
-          const diffIm = new Float64Array(bins.length);
-
-          for (let i = 0; i < bins.length; i++) {
-            const cr = this.fftRe[bins[i]], ci = this.fftIm[bins[i]];
-            curRe[i] = cr; curIm[i] = ci;
-            const pr = this.prevYRe[i], pi = this.prevYIm[i];
-            diffRe[i] = cr * pr + ci * pi;
-            diffIm[i] = ci * pr - cr * pi;
-          }
-
-          const pIdx = prof.pilotIdx;
-          const pAng = new Float64Array(pIdx.length);
-          const pW = new Float64Array(pIdx.length);
-          let wSum = 0, xSum = 0, ySum = 0;
-          for (let k = 0; k < pIdx.length; k++) {
-            const idx = pIdx[k];
-            let a = Math.atan2(diffIm[idx], diffRe[idx]);
-            if (k > 0) {
-              while (a - pAng[k - 1] > Math.PI) a -= 2 * Math.PI;
-              while (a - pAng[k - 1] < -Math.PI) a += 2 * Math.PI;
-            }
-            pAng[k] = a;
-            const w = Math.hypot(diffRe[idx], diffIm[idx]) + 1e-9;
-            pW[k] = w; wSum += w; xSum += w * idx; ySum += w * a;
-          }
-          const xm = xSum / wSum, ym = ySum / wSum;
-          let num = 0, den = 1e-9;
-          for (let k = 0; k < pIdx.length; k++) {
-            const dx = pIdx[k] - xm;
-            num += pW[k] * dx * (pAng[k] - ym);
-            den += pW[k] * dx * dx;
-          }
-          const slope = num / den;
-          const intercept = ym - slope * xm;
-
-          const dIdx = prof.dataIdx;
-          for (let k = 0; k < dIdx.length; k++) {
-            const idx = dIdx[k];
-            const corr = intercept + slope * idx;
-            const cc = Math.cos(-corr), cs = Math.sin(-corr);
-            const zr = diffRe[idx] * cc - diffIm[idx] * cs;
-            const zi = diffRe[idx] * cs + diffIm[idx] * cc;
-            const ang = Math.atan2(zi, zr);
-
-            if (cfg.bps === 1) {
-              this.pushBit(Math.abs(ang) > Math.PI * 0.5 ? 1 : 0);
-            } else {
-              const q = ((Math.round(ang / (Math.PI * 0.5)) % 4) + 4) % 4;
-              const inv = [0, 1, 3, 2][q];
-              this.pushBit((inv >> 1) & 1);
-              this.pushBit(inv & 1);
-            }
-            if (this.state !== 'DECODING') break;
-          }
-
-          this.prevYRe = curRe;
-          this.prevYIm = curIm;
-        }
-      }
-
-      pushBit(b) {
-        this.bitAcc = ((this.bitAcc << 1) | b) & 0xFF;
-        this.bitCnt++;
-        if (this.bitCnt < 8) return;
-        this.bitCnt = 0;
-
-        const bIdx = this.bytes.length;
-        const rawB = bIdx === 0 ? this.bitAcc : (this.bitAcc ^ WHITEN[(bIdx - 1) % WHITEN.length]);
-        this.bytes.push(rawB);
-
-        const inPayload = this.hdr && bIdx >= 9 && bIdx < 9 + this.hdr.len;
-        if ((bIdx & 1) === 0 || inPayload) pushLiveByteBits(rawB, inPayload);
-
-        if (bIdx === 0 && rawB !== FRAME_MAGIC) {
-          this.resetSearch();
-          return;
-        }
-
-        if (bIdx === 8) {
-          const type = this.bytes[1] & 7;
-          const rsCode = (this.bytes[1] >> 3) & 3;
-          const hdrChk = (this.bytes[1] >> 5) & 7;
-          const nsym = RS_TABLE[rsCode];
-          const len = this.bytes[8];
-          const expChk = (type ^ rsCode ^ this.bytes[4] ^ this.bytes[5] ^ this.bytes[6] ^ this.bytes[7] ^ len) & 7;
-          if (type < 1 || type > 3 || len > 208 || (rsCode === 0 && hdrChk !== expChk)) {
-            this.resetSearch();
-            return;
-          }
-          this.hdr = { type, nsym, len, totalBytes: 11 + len + nsym };
-        }
-
-        if (this.hdr && this.hdr.type === PKT.TEXT && bIdx >= 9 && bIdx < 9 + this.hdr.len) {
-          this.livePayload.push(rawB);
-          ui.fixChip.textContent = `'${printableChar(rawB)}'`;
-          updateLiveRxPreview(this.livePayload);
-        }
-
-        if (this.hdr && this.bytes.length >= this.hdr.totalBytes) {
-          const cw = new Uint8Array(this.bytes.slice(0, this.hdr.totalBytes));
-          const rs = rsDecode(cw, this.hdr.nsym);
-          if (rs.ok) {
-            const body = rs.data;
-            const len = body[8];
-            if (len <= 208 && body.length === 11 + len) {
-              const rxCrc = (body[9 + len] << 8) | body[10 + len];
-              if (rxCrc === crc16(body.subarray(0, 9 + len))) {
-                if (rs.fixed > 0) {
-                  state.rsFixedTotal += rs.fixed;
-                  ui.fixChip.className = 'chip mono fixed';
-                  ui.fixChip.textContent = `Fixed ${state.rsFixedTotal} B`;
-                }
-                if (this.onFrame) {
-                  this.onFrame({
-                    type: body[1] & 7,
-                    tid: (body[2] << 8) | body[3],
-                    seq: (body[4] << 8) | body[5],
-                    total: (body[6] << 8) | body[7],
-                    payload: body.slice(9, 9 + len)
-                  });
-                }
-              }
-            }
-          }
-          this.resetSearch();
-        }
-      }
-    }
-
-    const ofdmRx = new OfdmDecoder();
 
     /* =====================================================================
-     * 6. WEB AUDIO + 48 kHz RESAMPLER
+     * 4. OPTICAL GRID RENDERER (SENDER CANVAS)
      * ===================================================================== */
-    async function ensureAudioCtx() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!state.audioCtx || state.audioCtx.state === 'closed') {
-        try { state.audioCtx = new AC({ sampleRate: MODEM_SR }); }
-        catch (_) { state.audioCtx = new AC(); }
-      }
-      if (state.audioCtx.state !== 'running') await state.audioCtx.resume();
-      state.hwSr = state.audioCtx.sampleRate;
-      return state.audioCtx;
-    }
+    function renderGridToCanvas(canvas, gridN, frameBytes, rsOn) {
+      const ctx = canvas.getContext('2d');
+      const pad = 2;
+      const cellPx = Math.floor(canvas.width / (gridN + pad * 2));
+      const totalPx = (gridN + pad * 2) * cellPx;
+      const off = Math.floor((canvas.width - totalPx) / 2);
 
-    function pushResampled(rawChunk) {
-      if (state.hwSr === MODEM_SR) { ofdmRx.push(rawChunk); return; }
-      const ratio = state.hwSr / MODEM_SR;
-      const out = new Float32Array(Math.ceil(rawChunk.length / ratio) + 2);
-      let outLen = 0, pos = state.resampPos;
-      const prev = state.resampPrev;
-      while (pos < rawChunk.length) {
-        const idx = Math.floor(pos), frac = pos - idx;
-        const s0 = idx === 0 ? prev : rawChunk[idx - 1];
-        out[outLen++] = s0 + (rawChunk[idx] - s0) * frac;
-        pos += ratio;
-      }
-      state.resampPos = pos - rawChunk.length;
-      state.resampPrev = rawChunk[rawChunk.length - 1] || 0;
-      ofdmRx.push(out.subarray(0, outLen));
-    }
+      // Bright quiet border around entire grid
+      ctx.fillStyle = '#f5f5f5';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    async function startMic() {
-      const ctx = await ensureAudioCtx();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('HTTPS needed');
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
-      });
-      state.micStream = stream;
-      if (ctx.state !== 'running') await ctx.resume();
-      state.resampPos = 0; state.resampPrev = 0;
+      // Inner dark field
+      ctx.fillStyle = '#121216';
+      ctx.fillRect(off + pad * cellPx, off + pad * cellPx, gridN * cellPx, gridN * cellPx);
 
-      const src = ctx.createMediaStreamSource(stream);
-      const zero = ctx.createGain();
-      zero.gain.value = 0;
-
-      let ok = false;
-      if (ctx.audioWorklet && typeof Blob !== 'undefined') {
-        try {
-          const code = `class Tap extends AudioWorkletProcessor{process(i){if(i[0]&&i[0][0])this.port.postMessage(i[0][0]);return true;}}registerProcessor('ofdm-tap',Tap);`;
-          const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
-          await ctx.audioWorklet.addModule(url);
-          URL.revokeObjectURL(url);
-          const node = new AudioWorkletNode(ctx, 'ofdm-tap');
-          node.port.onmessage = ev => { if (state.running) pushResampled(ev.data); };
-          src.connect(node); node.connect(zero); zero.connect(ctx.destination);
-          state.capNode = { src, node, zero };
-          ok = true;
-        } catch (_) {}
-      }
-      if (!ok) {
-        const sp = ctx.createScriptProcessor(2048, 1, 1);
-        sp.onaudioprocess = ev => { if (state.running) pushResampled(ev.inputBuffer.getChannelData(0)); };
-        src.connect(sp); sp.connect(zero); zero.connect(ctx.destination);
-        state.capNode = { src, node: sp, zero };
-      }
-    }
-
-    function stopMic() {
-      if (state.capNode) {
-        try { state.capNode.src.disconnect(); } catch (_) {}
-        try { state.capNode.node.disconnect(); } catch (_) {}
-        try { state.capNode.zero.disconnect(); } catch (_) {}
-        state.capNode = null;
-      }
-      if (state.micStream) {
-        state.micStream.getTracks().forEach(t => t.stop());
-        state.micStream = null;
-      }
-    }
-
-    async function playOfdmPacket(mod, signal) {
-      const ctx = await ensureAudioCtx();
-      const buf = ctx.createBuffer(1, mod.samples.length, MODEM_SR);
-      buf.copyToChannel(mod.samples, 0);
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.connect(ctx.destination);
-
-      const startAt = ctx.currentTime + 0.025;
-      const totalDataSec = (mod.numSyms * mod.symLen) / MODEM_SR;
-      const preSec = (2 * mod.symLen) / MODEM_SR;
-      let lastByteShown = -1, rafId = 0;
-
-      const tick = () => {
-        if (signal.aborted) return;
-        const el = ctx.currentTime - (startAt + preSec);
-        if (el >= 0 && el <= totalDataSec) {
-          const frac = el / Math.max(0.01, totalDataSec);
-          const bIdx = Math.min(mod.rawBytes.length - 1, Math.floor(frac * mod.rawBytes.length));
-          if (bIdx > lastByteShown) {
-            lastByteShown = bIdx;
-            const b = mod.rawBytes[bIdx];
-            const isData = bIdx >= 9 && bIdx < 9 + mod.payloadLen;
-            const lbl = isData
-              ? (mod.type === PKT.TEXT ? `'${printableChar(b)}'` : `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
-              : 'Head';
-            pushLiveByteBits(b, isData, lbl);
-            for (let i = 0; i < 32; i++) {
-              state.txSpectrum[i] = 0.35 + ((b * (i + 7) * 37) % 65) / 100;
-            }
-          }
-        }
-        rafId = requestAnimationFrame(tick);
+      const drawFinder = (r0, c0) => {
+        ctx.fillStyle = '#f5f5f5';
+        ctx.fillRect(off + c0 * cellPx, off + r0 * cellPx, 9 * cellPx, 9 * cellPx);
+        const fr = r0 + 1, fc = c0 + 1;
+        ctx.fillStyle = '#0f0f12';
+        ctx.fillRect(off + fc * cellPx, off + fr * cellPx, 7 * cellPx, 7 * cellPx);
+        ctx.fillStyle = '#f5f5f5';
+        ctx.fillRect(off + (fc + 1) * cellPx, off + (fr + 1) * cellPx, 5 * cellPx, 5 * cellPx);
+        ctx.fillStyle = '#0f0f12';
+        ctx.fillRect(off + (fc + 2) * cellPx, off + (fr + 2) * cellPx, 3 * cellPx, 3 * cellPx);
       };
 
-      await new Promise((resolve, reject) => {
-        const onA = () => {
-          cancelAnimationFrame(rafId);
-          state.txSpectrum.fill(0);
-          try { src.stop(); } catch (_) {}
-          reject(new Error('ABORTED'));
-        };
-        if (signal.aborted) return onA();
-        signal.addEventListener('abort', onA, { once: true });
-        src.onended = () => {
-          cancelAnimationFrame(rafId);
-          signal.removeEventListener('abort', onA);
-          state.txSpectrum.fill(0);
-          resolve();
-        };
-        src.start(startAt);
-        rafId = requestAnimationFrame(tick);
-      });
+      drawFinder(pad, pad);
+      drawFinder(pad, pad + gridN - 9);
+      drawFinder(pad + gridN - 9, pad);
+      drawFinder(pad + gridN - 9, pad + gridN - 9);
+
+      // Calibration strip: [Black, White, Red, Green, Blue, WarmWhite, RS_Flag(Green=On, Red=Off)]
+      const swStart = Math.floor((gridN - 7) / 2);
+      const swColors = [
+        'rgb(15,15,18)',
+        'rgb(245,245,245)',
+        'rgb(255,40,40)',
+        'rgb(30,240,70)',
+        'rgb(40,115,255)',
+        'rgb(250,245,220)',
+        rsOn ? 'rgb(30,240,70)' : 'rgb(255,40,40)'
+      ];
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = swColors[i];
+        ctx.fillRect(off + (pad + swStart + i) * cellPx, off + (pad + 1) * cellPx, cellPx, 2 * cellPx);
+      }
+
+      // Data cells (2 bits per cell)
+      const coords = DATA_COORDS[gridN];
+      const palCss = PALETTE_4.map(c => `rgb(${c[0]},${c[1]},${c[2]})`);
+      const margin = cellPx >= 8 ? 1 : 0;
+      const drawSz = Math.max(1, cellPx - margin * 2);
+
+      let symIdx = 0;
+      for (let b = 0; b < frameBytes.length && symIdx + 3 < coords.length; b++) {
+        const byte = frameBytes[b];
+        for (let sh = 6; sh >= 0; sh -= 2) {
+          const [r, c] = coords[symIdx++];
+          ctx.fillStyle = palCss[(byte >> sh) & 3];
+          ctx.fillRect(off + (pad + c) * cellPx + margin, off + (pad + r) * cellPx + margin, drawSz, drawSz);
+        }
+      }
+    }
+
+    function drawIdleTarget() {
+      const cfg = MODES[ui.speedSelect.value] || MODES.normal;
+      const dummy = new Uint8Array(GRID_CAPACITIES[cfg.grid]);
+      for (let i = 0; i < dummy.length; i++) dummy[i] = (i * 53 + 17) & 0xFF;
+      renderGridToCanvas(ui.txCanvas, cfg.grid, dummy, ui.fecSelect.value === 'on');
     }
 
     /* =====================================================================
-     * 7. PACKAGE TRACKER & QUEUE PARSING (SEND & RECEIVE)
+     * 5. FAST COMPUTER VISION DECODER (1:1:3:1:1 FINDERS + HOMOGRAPHY + CAL)
      * ===================================================================== */
+    function solveHomography(srcPts, dstPts) {
+      // Gaussian elimination for 8x8 linear system
+      const A = [];
+      for (let i = 0; i < 4; i++) {
+        const [u, v] = srcPts[i], [x, y] = dstPts[i];
+        A.push([u, v, 1, 0, 0, 0, -x * u, -x * v, x]);
+        A.push([0, 0, 0, u, v, 1, -y * u, -y * v, y]);
+      }
+      for (let col = 0; col < 8; col++) {
+        let pivot = col;
+        for (let row = col + 1; row < 8; row++) {
+          if (Math.abs(A[row][col]) > Math.abs(A[pivot][col])) pivot = row;
+        }
+        [A[col], A[pivot]] = [A[pivot], A[col]];
+        const div = A[col][col];
+        if (Math.abs(div) < 1e-10) return null;
+        for (let j = col; j <= 8; j++) A[col][j] /= div;
+        for (let row = 0; row < 8; row++) {
+          if (row === col) continue;
+          const f = A[row][col];
+          for (let j = col; j <= 8; j++) A[row][j] -= f * A[col][j];
+        }
+      }
+      const h = A.map(r => r[8]);
+      return [
+        [h[0], h[1], h[2]],
+        [h[3], h[4], h[5]],
+        [h[6], h[7], 1.0]
+      ];
+    }
+
+    function findCornerFinders(gray, W, H) {
+      // Estimate threshold from sampled pixels
+      let minG = 255, maxG = 0;
+      for (let y = 12; y < H - 12; y += 16) {
+        const rowOff = y * W;
+        for (let x = 12; x < W - 12; x += 16) {
+          const v = gray[rowOff + x];
+          if (v < minG) minG = v;
+          if (v > maxG) maxG = v;
+        }
+      }
+      if (maxG - minG < 35) return null;
+      const thresh = (minG + maxG) * 0.48;
+
+      const cands = [];
+      const rStarts = new Int16Array(W);
+      const rLens = new Int16Array(W);
+      const rVals = new Uint8Array(W);
+      const cStarts = new Int16Array(H);
+      const cLens = new Int16Array(H);
+      const cVals = new Uint8Array(H);
+
+      for (let y = 6; y < H - 6; y += 3) {
+        const rowOff = y * W;
+        let rc = 0, curV = gray[rowOff] < thresh ? 1 : 0, st = 0;
+        for (let x = 1; x < W; x++) {
+          const v = gray[rowOff + x] < thresh ? 1 : 0;
+          if (v !== curV) {
+            rStarts[rc] = st; rLens[rc] = x - st; rVals[rc] = curV; rc++;
+            st = x; curV = v;
+          }
+        }
+        rStarts[rc] = st; rLens[rc] = W - st; rVals[rc] = curV; rc++;
+
+        for (let i = 0; i <= rc - 5; i++) {
+          if (rVals[i] !== 1) continue;
+          const l0 = rLens[i], l1 = rLens[i + 1], l2 = rLens[i + 2], l3 = rLens[i + 3], l4 = rLens[i + 4];
+          const u = (l0 + l1 + l2 + l3 + l4) / 7;
+          if (u < 1.5) continue;
+          if (Math.abs(l0 - u) < 0.7 * u && Math.abs(l1 - u) < 0.7 * u &&
+              Math.abs(l2 - 3 * u) < 1.4 * u && Math.abs(l3 - u) < 0.7 * u && Math.abs(l4 - u) < 0.7 * u) {
+            const cx = Math.round(rStarts[i + 2] + l2 * 0.5);
+            // Vertical 1:1:3:1:1 check at cx
+            let cc = 0, cv = gray[cx] < thresh ? 1 : 0, cst = 0;
+            for (let yy = 1; yy < H; yy++) {
+              const v = gray[yy * W + cx] < thresh ? 1 : 0;
+              if (v !== cv) {
+                cStarts[cc] = cst; cLens[cc] = yy - cst; cVals[cc] = cv; cc++;
+                cst = yy; cv = v;
+              }
+            }
+            cStarts[cc] = cst; cLens[cc] = H - cst; cVals[cc] = cv; cc++;
+
+            for (let j = 0; j <= cc - 5; j++) {
+              if (cVals[j] !== 1) continue;
+              const cs2 = cStarts[j + 2], cl2 = cLens[j + 2];
+              if (y < cs2 || y > cs2 + cl2) continue;
+              const v0 = cLens[j], v1 = cLens[j + 1], v2 = cl2, v3 = cLens[j + 3], v4 = cLens[j + 4];
+              const vu = (v0 + v1 + v2 + v3 + v4) / 7;
+              if (vu < 1.5 || vu / u < 0.55 || vu / u > 1.8) continue;
+              if (Math.abs(v0 - vu) < 0.75 * vu && Math.abs(v1 - vu) < 0.75 * vu &&
+                  Math.abs(v2 - 3 * vu) < 1.45 * vu && Math.abs(v3 - vu) < 0.75 * vu && Math.abs(v4 - vu) < 0.75 * vu) {
+                const cy = cs2 + cl2 * 0.5;
+                cands.push([cx, cy, (u + vu) * 0.5]);
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      if (cands.length < 4) return null;
+
+      // Cluster hits into corner centers
+      const clusters = [];
+      for (let i = 0; i < cands.length; i++) {
+        const [cx, cy, u] = cands[i];
+        let placed = false;
+        for (let k = 0; k < clusters.length; k++) {
+          const cl = clusters[k];
+          const dx = cl.x / cl.n - cx, dy = cl.y / cl.n - cy;
+          if (dx * dx + dy * dy < Math.max(144, (u * 3.2) * (u * 3.2))) {
+            cl.x += cx; cl.y += cy; cl.u += u; cl.n++;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) clusters.push({ x: cx, y: cy, u, n: 1 });
+      }
+
+      const valid = clusters.filter(c => c.n >= 2).map(c => ({
+        x: c.x / c.n,
+        y: c.y / c.n,
+        u: c.u / c.n,
+        n: c.n
+      }));
+      if (valid.length < 4) return null;
+
+      valid.sort((a, b) => b.n - a.n);
+      const top4 = valid.slice(0, 4);
+
+      // Assign TL, TR, BR, BL
+      let tl = top4[0], tr = top4[0], br = top4[0], bl = top4[0];
+      let minS = Infinity, maxS = -Infinity, maxD = -Infinity, minD = Infinity;
+      for (const p of top4) {
+        const s = p.x + p.y, d = p.x - p.y;
+        if (s < minS) { minS = s; tl = p; }
+        if (s > maxS) { maxS = s; br = p; }
+        if (d > maxD) { maxD = d; tr = p; }
+        if (d < minD) { minD = d; bl = p; }
+      }
+      const unique = new Set([tl, tr, br, bl]);
+      if (unique.size < 4) return null;
+
+      const uAvg = (tl.u + tr.u + br.u + bl.u) * 0.25;
+      const edgePx = (
+        Math.hypot(tr.x - tl.x, tr.y - tl.y) +
+        Math.hypot(br.x - bl.x, br.y - bl.y) +
+        Math.hypot(bl.x - tl.x, bl.y - tl.y) +
+        Math.hypot(br.x - tr.x, br.y - tr.y)
+      ) * 0.25;
+
+      const nEst = edgePx / uAvg + 9;
+      let gridN = 36, bestDiff = Infinity;
+      for (const g of [28, 36, 44, 52]) {
+        const df = Math.abs(g - nEst);
+        if (df < bestDiff) { bestDiff = df; gridN = g; }
+      }
+
+      return { corners: [tl, tr, br, bl], gridN, uAvg };
+    }
+
+    function sampleAvgRgb(rgba, W, H, px, py) {
+      const ix = Math.round(px), iy = Math.round(py);
+      let r = 0, g = 0, b = 0, cnt = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const y = iy + dy;
+        if (y < 0 || y >= H) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const x = ix + dx;
+          if (x < 0 || x >= W) continue;
+          const off = (y * W + x) << 2;
+          r += rgba[off]; g += rgba[off + 1]; b += rgba[off + 2];
+          cnt++;
+        }
+      }
+      return cnt ? [r / cnt, g / cnt, b / cnt] : [0, 0, 0];
+    }
+
+    function decodeCameraFrame(rgba, gray, W, H, overlayCtx) {
+      const found = findCornerFinders(gray, W, H);
+      if (!found) return { status: 'Aiming' };
+
+      const { corners, gridN, uAvg } = found;
+
+      // Draw crisp green lock indicators on the live camera preview
+      overlayCtx.strokeStyle = '#3cd48c';
+      overlayCtx.lineWidth = 2.5;
+      const boxR = Math.max(8, uAvg * 3.5);
+      for (const c of corners) {
+        overlayCtx.strokeRect(c.x - boxR, c.y - boxR, boxR * 2, boxR * 2);
+      }
+      overlayCtx.beginPath();
+      overlayCtx.moveTo(corners[0].x, corners[0].y);
+      overlayCtx.lineTo(corners[1].x, corners[1].y);
+      overlayCtx.lineTo(corners[2].x, corners[2].y);
+      overlayCtx.lineTo(corners[3].x, corners[3].y);
+      overlayCtx.closePath();
+      overlayCtx.stroke();
+
+      const gridSrc = [
+        [4.5, 4.5],
+        [gridN - 4.5, 4.5],
+        [gridN - 4.5, gridN - 4.5],
+        [4.5, gridN - 4.5]
+      ];
+      const dstPts = corners.map(c => [c.x, c.y]);
+      const Hmat = solveHomography(gridSrc, dstPts);
+      if (!Hmat) return { status: 'Aiming' };
+
+      const mapPt = (gr, gc) => {
+        const u = gc + 0.5, v = gr + 0.5;
+        const den = Hmat[2][0] * u + Hmat[2][1] * v + Hmat[2][2];
+        return [
+          (Hmat[0][0] * u + Hmat[0][1] * v + Hmat[0][2]) / den,
+          (Hmat[1][0] * u + Hmat[1][1] * v + Hmat[1][2]) / den
+        ];
+      };
+
+      // Read 7 calibration swatches
+      const swCoords = SWATCH_COORDS[gridN];
+      const swRgb = swCoords.map(([r, c]) => {
+        const [px, py] = mapPt(r - 0.5, c - 0.5);
+        return sampleAvgRgb(rgba, W, H, px, py);
+      });
+
+      const black = swRgb[0];
+      const palVecs = [];
+      for (let i = 0; i < 4; i++) {
+        const v = [swRgb[2 + i][0] - black[0], swRgb[2 + i][1] - black[1], swRgb[2 + i][2] - black[2]];
+        const norm = Math.hypot(v[0], v[1], v[2]) + 1e-6;
+        palVecs.push([v[0] / norm, v[1] / norm, v[2] / norm]);
+      }
+
+      const classifyRgb = rgb => {
+        const v0 = rgb[0] - black[0], v1 = rgb[1] - black[1], v2 = rgb[2] - black[2];
+        const norm = Math.hypot(v0, v1, v2) + 1e-6;
+        const n0 = v0 / norm, n1 = v1 / norm, n2 = v2 / norm;
+        let best = 0, bestDist = Infinity;
+        for (let k = 0; k < 4; k++) {
+          const d0 = n0 - palVecs[k][0], d1 = n1 - palVecs[k][1], d2 = n2 - palVecs[k][2];
+          const d = d0 * d0 + d1 * d1 + d2 * d2;
+          if (d < bestDist) { bestDist = d; best = k; }
+        }
+        return best;
+      };
+
+      const rsFlagSym = classifyRgb(swRgb[6]);
+      const rsOn = (rsFlagSym === 1); // Green swatch = RS On
+
+      // Decode all data cells into bytes
+      const coords = DATA_COORDS[gridN];
+      const cap = GRID_CAPACITIES[gridN];
+      const rawBytes = new Uint8Array(cap);
+      let symPtr = 0;
+      for (let b = 0; b < cap; b++) {
+        let byte = 0;
+        for (let s = 0; s < 4; s++) {
+          const [r, c] = coords[symPtr++];
+          const [px, py] = mapPt(r, c);
+          const sym = classifyRgb(sampleAvgRgb(rgba, W, H, px, py));
+          byte = (byte << 2) | sym;
+        }
+        rawBytes[b] = byte;
+      }
+
+      const unwhitened = whiten(rawBytes);
+
+      // Determine matching mode RS parity count
+      let modeRs = 16;
+      for (const key in MODES) {
+        if (MODES[key].grid === gridN) { modeRs = MODES[key].rs; break; }
+      }
+      const nsym = rsOn ? modeRs : 0;
+      const nBlks = nsym > 0 ? Math.max(1, Math.ceil(maxBodyForMode(gridN, nsym) / 221)) : 0;
+
+      // Try decoding with expected bodyLen; first locate payloadLen from body after RS
+      // Since RS codeword size depends on bodyLen, read candidate bodyLen or use fixed max frame / exact bodyLen!
+      // Wait: if we pad every frame body OR use exact bodyLen encoded in unwhitened byte? No, let's check both:
+      // Sender pads or receiver tries bodyLen from decoded header? If there's 0 error in header, body[8..9] gives pLen -> bodyLen = 12 + pLen.
+      // Better: let's ALWAYS pad the optical frame body to `maxBody` OR decode the exact `bodyLen`!
+      // Wait: if we read unwhitened bytes 8..9 directly when clean, AND if clean fails, try `maxBody` (standard full frame)!
+      // Even simpler & 100% deterministic: try `maxBody` first? No, padding every frame to `maxBody` wastes zero FPS since frames are fixed-rate!
+      //Wait: actually let's check how fast fixed-size body vs variable body is:
+      // Wait: in optical, every frame ALREADY takes 100% of a fixed `1/fps` slot! Padding `body` to `maxBody` doesn't slow down a single millisecond AND means the RS block size is 100% fixed per gridN!
+      // Wait — check `buildOpticalFrame` above! Right now `buildOpticalFrame` used `12 + p.length`.
+      // Let's check: if `p.length` is smaller (e.g. "hi" = 2 bytes), `bodyLen = 14`. If we pad `body` to `maxBody` or pass `pLen`:
+      // Wait: why not try `(12 + pLen)` if valid `pLen <= maxPayload`, AND also support padded `maxBody`? Even cleaner: pad `body` to `maxBody` in `buildOpticalFrame`? Wait—if `rsOff`, `cap` has `rawBytes` anyway, and `body[8..9]` holds exact `pLen`! Let's check: if `body` is padded with zeros to `maxBody`, `rsEncodeInterleaved` ALWAYS uses the exact known `maxBody` length—so even if `body[8..9]` itself gets corrupted by glare, Reed-Solomon STILL heals `body[8..9]`!
+      return { status: 'Locked', gridN, rsOn, nsym, unwhitened };
+    }
+
+    /* =====================================================================
+     * 6. PACKAGE TRACKER & QUEUE PARSING (SEND & RECEIVE)
+     * ===================================================================== */
+    function getSendConfig() {
+      const key = ui.speedSelect.value;
+      const cfg = MODES[key] || MODES.normal;
+      const rsOn = ui.fecSelect.value === 'on';
+      const nsym = rsOn ? cfg.rs : 0;
+      const maxBody = maxBodyForMode(cfg.grid, nsym);
+      const chunk = maxBody - 12;
+      return { key, grid: cfg.grid, fps: cfg.fps, rsOn, nsym, maxBody, chunk };
+    }
+
     function getPayloadMeta() {
-      const cfg = OFDM_MODES[ui.speedSelect.value] || OFDM_MODES.safe;
+      const cfg = getSendConfig();
       const len = state.sendKind === 'text'
         ? new TextEncoder().encode(ui.msgInput.value || '').length
         : (state.file ? state.file.size : 0);
       const total = Math.max(1, Math.ceil(len / cfg.chunk));
-      return { len, total, isFile: state.sendKind === 'file', chunk: cfg.chunk };
+      return { len, total, isFile: state.sendKind === 'file', cfg };
     }
 
     function parseOnlyPackages(str, total, allowMeta) {
@@ -1922,14 +1644,13 @@
         : `${state.txSentSet.size}/${total} sent`;
 
       ui.txPkgGrid.innerHTML = '';
-      const maxCells = Math.min(total, 200);
+      const maxCells = Math.min(total, 180);
 
       if (isFile) {
         const mc = document.createElement('div');
         mc.className = 'pkg-cell clickable' +
           (state.txActiveSeq === 0 ? ' sending' : (onlySet.has(0) ? ' pick' : (state.txSentSet.has(0) ? ' sent' : '')));
         mc.textContent = 'M';
-        mc.title = 'File Info (#0)';
         mc.addEventListener('click', () => toggleTxPick(0));
         ui.txPkgGrid.appendChild(mc);
       }
@@ -1953,23 +1674,10 @@
     function toggleTxPick(seq) {
       if (state.running) return;
       const { total, isFile } = getPayloadMeta();
-      const list = parseOnlyPackages(ui.onlyPkgInput.value, total, isFile);
-      const set = new Set(list);
-      if (set.has(seq)) set.delete(seq);
-      else set.add(seq);
-      const next = Array.from(set).sort((a, b) => a - b);
-      ui.onlyPkgInput.value = next.join(', ');
+      const set = new Set(parseOnlyPackages(ui.onlyPkgInput.value, total, isFile));
+      if (set.has(seq)) set.delete(seq); else set.add(seq);
+      ui.onlyPkgInput.value = Array.from(set).sort((a, b) => a - b).join(', ');
       renderTxTracker();
-    }
-
-    function getMissingInfo(sess) {
-      if (!sess) return { missing: [], missingMeta: false };
-      const missing = [];
-      for (let s = 1; s <= sess.total; s++) {
-        if (!sess.pkts[s]) missing.push(s);
-      }
-      const missingMeta = !sess.isText && !sess.hasMeta;
-      return { missing, missingMeta };
     }
 
     function renderRxTracker() {
@@ -1977,7 +1685,7 @@
       if (!sess) {
         ui.rxTrackChip.textContent = '0 / 0';
         ui.rxMissingTxt.className = 'pkg-missing-txt mono';
-        ui.rxMissingTxt.textContent = 'No packages yet';
+        ui.rxMissingTxt.textContent = 'No frames yet';
         ui.rxPkgGrid.innerHTML = '';
         ui.rxPkgGrid.classList.remove('hidden');
         ui.pkgMapCanvas.classList.add('hidden');
@@ -1988,30 +1696,24 @@
       const total = sess.total || 1;
       ui.rxTrackChip.textContent = `${have} / ${total}`;
 
-      const { missing, missingMeta } = getMissingInfo(sess);
-      const skipped = missing.filter(s => s < sess.highestSeq || (have > 0 && s < total && sess.highestSeq === total));
-      const allDataDone = missing.length === 0;
+      const missing = [];
+      for (let s = 1; s <= total; s++) if (!sess.pkts[s]) missing.push(s);
+      const missingMeta = !sess.isText && !sess.hasMeta;
+      const skipped = missing.filter(s => s < sess.highestSeq || (have > 0 && sess.highestSeq >= total));
 
-      if (allDataDone && !missingMeta) {
+      if (missing.length === 0 && !missingMeta) {
         ui.rxMissingTxt.className = 'pkg-missing-txt mono ok';
-        ui.rxMissingTxt.textContent = 'All packages received';
+        ui.rxMissingTxt.textContent = 'All frames received';
       } else {
         const labels = [];
-        if (missingMeta && have > 0) labels.push('0 (Info)');
-        const showList = allDataDone ? [] : (sess.highestSeq >= total ? missing : skipped);
-        if (showList.length > 0) {
-          labels.push(showList.slice(0, 18).join(', ') + (showList.length > 18 ? ` (+${showList.length - 18})` : ''));
-        }
-        if (labels.length > 0) {
-          ui.rxMissingTxt.className = 'pkg-missing-txt mono';
-          ui.rxMissingTxt.textContent = `Missing: ${labels.join(', ')}`;
-        } else {
-          ui.rxMissingTxt.className = 'pkg-missing-txt mono';
-          ui.rxMissingTxt.textContent = `Receiving (${have}/${total})...`;
-        }
+        if (missingMeta && have > 0) labels.push('M (Info)');
+        const show = missing.length === 0 ? [] : (sess.highestSeq >= total ? missing : skipped);
+        if (show.length) labels.push(show.slice(0, 18).join(', ') + (show.length > 18 ? ` (+${show.length - 18})` : ''));
+        ui.rxMissingTxt.className = 'pkg-missing-txt mono';
+        ui.rxMissingTxt.textContent = labels.length ? `Missing: ${labels.join(', ')}` : `Receiving (${have}/${total})...`;
       }
 
-      if (total <= 240) {
+      if (total <= 220) {
         ui.rxPkgGrid.classList.remove('hidden');
         ui.pkgMapCanvas.classList.add('hidden');
         ui.rxPkgGrid.innerHTML = '';
@@ -2024,7 +1726,7 @@
         for (let s = 1; s <= total; s++) {
           const el = document.createElement('div');
           const has = Boolean(sess.pkts[s]);
-          const isMiss = !has && (s < sess.highestSeq);
+          const isMiss = !has && s < sess.highestSeq;
           el.className = 'pkg-cell ' + (has ? 'got' : (isMiss ? 'miss' : ''));
           el.textContent = s;
           ui.rxPkgGrid.appendChild(el);
@@ -2033,12 +1735,10 @@
         ui.rxPkgGrid.classList.add('hidden');
         ui.pkgMapCanvas.classList.remove('hidden');
         const c = ui.pkgMapCanvas, ctx = c.getContext('2d');
-        ctx.fillStyle = '#17171a';
-        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#17171a'; ctx.fillRect(0, 0, c.width, c.height);
         for (let x = 0; x < c.width; x++) {
           const s = Math.min(total, Math.floor((x / c.width) * total) + 1);
-          const has = Boolean(sess.pkts[s]);
-          if (has) ctx.fillStyle = '#3cd48c';
+          if (sess.pkts[s]) ctx.fillStyle = '#3cd48c';
           else if (s < sess.highestSeq) ctx.fillStyle = '#ff5c72';
           else continue;
           ctx.fillRect(x, 2, 1, c.height - 4);
@@ -2047,14 +1747,30 @@
     }
 
     /* =====================================================================
-     * 8. SINGLE-PASS SENDER (NO INFINITE LOOP + START FROM / ONLY LOST #)
+     * 7. OPTICAL SENDER (FIXED-BODY RS + 1-PASS + START FROM / ONLY LOST #)
      * ===================================================================== */
-    async function runOfdmSender(signal) {
-      const modeKey = ui.speedSelect.value;
-      const cfg = OFDM_MODES[modeKey] || OFDM_MODES.safe;
-      const useFec = ui.fecSelect.value === 'on';
-      const rsNsym = useFec ? cfg.rs : 0;
+    function buildPaddedOpticalFrame(type, tid, seq, total, payload, cfg) {
+      const p = payload || new Uint8Array(0);
+      const body = new Uint8Array(cfg.maxBody); // Fixed maxBody guarantees deterministic RS block decoding!
+      body[0] = FRAME_MAGIC;
+      body[1] = type & 7;
+      body[2] = (tid >> 8) & 0xFF;
+      body[3] = tid & 0xFF;
+      body[4] = (seq >> 8) & 0xFF;
+      body[5] = seq & 0xFF;
+      body[6] = (total >> 8) & 0xFF;
+      body[7] = total & 0xFF;
+      body[8] = (p.length >> 8) & 0xFF;
+      body[9] = p.length & 0xFF;
+      body.set(p, 10);
+      const c = crc16(body.subarray(0, 10 + p.length));
+      body[10 + p.length] = (c >> 8) & 0xFF;
+      body[11 + p.length] = c & 0xFF;
+      return whiten(rsEncodeInterleaved(body, cfg.nsym));
+    }
 
+    async function runOpticalSender(signal) {
+      const cfg = getSendConfig();
       let rawBytes, name, mime, isText;
       if (state.sendKind === 'text') {
         const txt = ui.msgInput.value || '';
@@ -2073,8 +1789,8 @@
 
       let metaPayload = null;
       if (!isText) {
-        const nb = new TextEncoder().encode(name).slice(0, 64);
-        const mb = new TextEncoder().encode(mime).slice(0, 48);
+        const nb = new TextEncoder().encode(name).slice(0, 60);
+        const mb = new TextEncoder().encode(mime).slice(0, 44);
         metaPayload = new Uint8Array(3 + nb.length + mb.length);
         metaPayload[0] = 0;
         metaPayload[1] = nb.length;
@@ -2083,7 +1799,6 @@
         metaPayload.set(mb, 3 + nb.length);
       }
 
-      // Build exact 1-pass transmission queue from manual inputs
       let queue = [];
       const onlyList = parseOnlyPackages(ui.onlyPkgInput.value, total, !isText);
       if (onlyList.length > 0) {
@@ -2092,21 +1807,15 @@
         let fromN = parseInt(ui.fromPkgInput.value, 10);
         if (isNaN(fromN)) fromN = 1;
         fromN = Math.max(!isText ? 0 : 1, Math.min(total, fromN));
-        if (!isText && fromN <= 1) queue.push(0); // include File Info when starting from beginning
+        if (!isText && fromN <= 1) queue.push(0);
         for (let s = Math.max(1, fromN); s <= total; s++) queue.push(s);
       }
 
-      setPill('send', 'Sending');
-      ui.statSignal.textContent = 'OFDM';
-      state.bitHtml = [];
-      ui.bitsStream.innerHTML = '';
-
-      // Estimate true net throughput
-      const firstChunk = rawBytes.subarray(0, Math.min(cfg.chunk, rawBytes.length));
-      const sampleBuilt = buildOfdmFrameBytes(isText ? PKT.TEXT : PKT.FILE, tid, 1, total, firstChunk, rsNsym);
-      const sampleMod = modulateOfdmPacket(sampleBuilt, modeKey);
-      const secPerPkt = (sampleMod.samples.length / MODEM_SR) + 0.12;
-      ui.statRate.textContent = fmtRate(firstChunk.length / secPerPkt);
+      setPill('send', 'Blinking');
+      ui.statSignal.textContent = `${cfg.fps} fps`;
+      ui.lockChip.textContent = `${cfg.grid}×${cfg.grid}`;
+      const frameMs = Math.round(1000 / cfg.fps);
+      const t0 = performance.now();
 
       for (let qIdx = 0; qIdx < queue.length; qIdx++) {
         if (signal.aborted) throw new Error('ABORTED');
@@ -2114,49 +1823,45 @@
         state.txActiveSeq = seq;
         renderTxTracker();
 
-        setRing((qIdx / queue.length) * 100, seq === 0 ? 'Sending Info' : `Part ${seq}/${total}`);
-        ui.statParts.textContent = `${qIdx + 1} / ${queue.length}`;
-
+        let frameBytes;
         if (seq === 0 && metaPayload) {
-          const mf = buildOfdmFrameBytes(PKT.META, tid, 0, total, metaPayload, Math.max(8, rsNsym));
-          await playOfdmPacket(modulateOfdmPacket(mf, modeKey), signal);
-        } else if (seq >= 1) {
+          frameBytes = buildPaddedOpticalFrame(PKT.META, tid, 0, total, metaPayload, cfg);
+        } else {
           const slice = rawBytes.subarray((seq - 1) * cfg.chunk, Math.min(rawBytes.length, seq * cfg.chunk));
-          const df = buildOfdmFrameBytes(isText ? PKT.TEXT : PKT.FILE, tid, seq, total, slice, rsNsym);
-          await playOfdmPacket(modulateOfdmPacket(df, modeKey), signal);
+          frameBytes = buildPaddedOpticalFrame(isText ? PKT.TEXT : PKT.FILE, tid, seq, total, slice, cfg);
         }
 
+        renderGridToCanvas(ui.txCanvas, cfg.grid, frameBytes, cfg.rsOn);
         state.txSentSet.add(seq);
-        state.txActiveSeq = null;
-        renderTxTracker();
-        setRing(((qIdx + 1) / queue.length) * 100, seq === 0 ? 'Sent Info' : `Sent ${seq}/${total}`);
 
-        if (qIdx < queue.length - 1) await sleep(120, signal);
+        const pct = Math.round(((qIdx + 1) / queue.length) * 100);
+        ui.statPct.textContent = `${pct}%`;
+        ui.statParts.textContent = `${qIdx + 1} / ${queue.length}`;
+        const elapsed = Math.max(0.1, (performance.now() - t0) / 1000);
+        ui.statRate.textContent = fmtRate((Math.min(rawBytes.length, (qIdx + 1) * cfg.chunk)) / elapsed);
+
+        await sleep(frameMs, signal);
       }
 
-      // Single pass complete — stop cleanly!
+      state.txActiveSeq = null;
+      renderTxTracker();
       setPill('done', 'Done');
-      setRing(100, 'Sent');
+      ui.statPct.textContent = '100%';
     }
 
     /* =====================================================================
-     * 9. RESUMABLE RECEIVER WITH MISSING-PACKAGE TRACKING
+     * 8. OPTICAL CAMERA RECEIVER (30 FPS SCANNER + LIVE OVERLAY)
      * ===================================================================== */
-    function updateLiveRxPreview(liveBytes) {
+    function updateLiveRxPreview() {
       const sess = state.rxSession;
+      if (!sess || !sess.isText) return;
       const out = [];
-      if (sess && sess.isText) {
-        const upto = Math.max(sess.highestSeq, 0);
-        for (let s = 1; s <= upto; s++) {
-          if (sess.pkts[s]) {
-            out.push(`<span class="verified-chunk">${escapeHtml(new TextDecoder().decode(sess.pkts[s]))}</span>`);
-          } else {
-            out.push(`<span class="gap-tag">[#${s} lost]</span>`);
-          }
+      for (let s = 1; s <= sess.highestSeq; s++) {
+        if (sess.pkts[s]) {
+          out.push(`<span class="verified-chunk">${escapeHtml(new TextDecoder().decode(sess.pkts[s]))}</span>`);
+        } else {
+          out.push(`<span class="gap-tag">[#${s} lost]</span>`);
         }
-      }
-      if (liveBytes && liveBytes.length) {
-        out.push(`<span class="live-chunk">${escapeHtml(liveBytes.map(printableChar).join(''))}</span>`);
       }
       ui.liveDataBox.innerHTML = out.join('') || '<span class="placeholder">Waiting...</span>';
       ui.liveDataBox.scrollTop = ui.liveDataBox.scrollHeight;
@@ -2176,12 +1881,11 @@
       } else {
         ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(filename)} (${fmtBytes(blob.size)})</span>`;
       }
-
       ui.copyBtn.disabled = !isText;
       ui.saveBtn.disabled = false;
     }
 
-    async function handleOfdmRxFrame(frame) {
+    async function handleDecodedOpticalFrame(frame) {
       if (!state.rxStartTime) state.rxStartTime = performance.now();
 
       if (!state.rxSession || state.rxSession.tid !== frame.tid) {
@@ -2210,6 +1914,7 @@
         sess.total = frame.total;
         ui.rxFileTag.textContent = sess.filename;
       } else {
+        if (sess.pkts[frame.seq]) return; // already captured this blink
         sess.pkts[frame.seq] = frame.payload;
         if (frame.seq > sess.highestSeq) sess.highestSeq = frame.seq;
         if (frame.type === PKT.TEXT) { sess.isText = true; sess.hasMeta = true; }
@@ -2217,11 +1922,11 @@
 
       const have = Object.keys(sess.pkts).length;
       const total = sess.total || 1;
+      ui.statPct.textContent = `${Math.round((have / total) * 100)}%`;
       ui.statParts.textContent = `${have} / ${total}`;
-      setRing((have / total) * 100, have >= total ? 'Done' : 'Listening');
       renderRxTracker();
 
-      if (sess.isText) updateLiveRxPreview([]);
+      if (sess.isText) updateLiveRxPreview();
       else if (have < total) ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(sess.filename)} (${have}/${total})</span>`;
 
       if (have >= total) {
@@ -2233,75 +1938,116 @@
         ui.statRate.textContent = fmtRate(totalLen / sec);
         await finalizeReceivedBlob(blob, sess.filename, sess.mime, sess.isText);
 
-        // Stop automatically once all data AND metadata (if file) are complete; otherwise keep listening for #0 Info!
         if (sess.hasMeta) {
           setPill('done', 'Done');
-          setRing(100, 'Done');
+          ui.statPct.textContent = '100%';
           stopSession();
         }
       }
     }
 
-    async function runOfdmReceiver(signal) {
-      const modeKey = ui.speedSelect.value;
-      await startMic();
-      ofdmRx.setProfile(modeKey);
-      ofdmRx.onFrame = f => { handleOfdmRxFrame(f).catch(() => {}); };
-      state.bitHtml = [];
-      state.rxStartTime = 0;
-      ui.bitsStream.innerHTML = '';
-
-      setPill('listen', 'Listening');
-      setRing(0, 'Calibrating');
-
-      ofdmRx.calVals = [];
-      ofdmRx.calibrating = true;
-      await sleep(300, signal);
-      ofdmRx.calibrating = false;
-      if (ofdmRx.calVals.length) {
-        ofdmRx.calVals.sort((a, b) => a - b);
-        ofdmRx.floorR = Math.max(ofdmRx.calVals[Math.floor(ofdmRx.calVals.length * 0.75)], 0.00015);
+    async function startCameraStream() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('HTTPS needed for camera');
       }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: state.camFacing },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          frameRate: { ideal: 30 }
+        },
+        audio: false
+      });
+      state.camStream = stream;
+      ui.camVideo.srcObject = stream;
+      await ui.camVideo.play();
+    }
 
-      const sess = state.rxSession;
-      if (sess) {
-        const have = Object.keys(sess.pkts).length;
-        setRing((have / (sess.total || 1)) * 100, 'Listening');
-      } else {
-        setRing(0, 'Listening');
+    function stopCameraStream() {
+      if (state.camStream) {
+        state.camStream.getTracks().forEach(t => t.stop());
+        state.camStream = null;
       }
+      ui.camVideo.srcObject = null;
+    }
 
-      while (!signal.aborted) await sleep(150, signal);
+    async function runOpticalReceiver(signal) {
+      await startCameraStream();
+      setPill('scan', 'Scanning');
+      ui.statSignal.textContent = 'Aiming';
+      ui.lockChip.className = 'chip mono';
+      ui.lockChip.textContent = 'Aiming';
+
+      const ovCtx = ui.camOverlay.getContext('2d');
+      let W = 640, H = 480;
+      let gray = new Uint8Array(W * H);
+
+      while (!signal.aborted) {
+        const vw = ui.camVideo.videoWidth, vh = ui.camVideo.videoHeight;
+        if (vw > 0 && vh > 0) {
+          const targetW = 640;
+          const targetH = Math.max(240, Math.round((vh / vw) * targetW));
+          if (procCanvas.width !== targetW || procCanvas.height !== targetH) {
+            W = targetW; H = targetH;
+            procCanvas.width = W; procCanvas.height = H;
+            ui.camOverlay.width = W; ui.camOverlay.height = H;
+            gray = new Uint8Array(W * H);
+          }
+
+          procCtx.drawImage(ui.camVideo, 0, 0, W, H);
+          const imgData = procCtx.getImageData(0, 0, W, H);
+          const rgba = imgData.data;
+
+          // Draw live preview onto visible overlay
+          ovCtx.putImageData(imgData, 0, 0);
+
+          // Fast integer luma conversion
+          for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
+            gray[i] = (rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29) >> 8;
+          }
+
+          const res = decodeCameraFrame(rgba, gray, W, H, ovCtx);
+          if (res.status === 'Locked') {
+            ui.statSignal.textContent = `${res.gridN}×${res.gridN}`;
+            ui.lockChip.className = 'chip mono locked';
+            ui.lockChip.textContent = 'Locked';
+
+            const maxB = maxBodyForMode(res.gridN, res.nsym);
+            const rs = rsDecodeInterleaved(res.unwhitened, maxB, res.nsym);
+            if (rs.ok && rs.data) {
+              const body = rs.data;
+              const pLen = (body[8] << 8) | body[9];
+              if (body[0] === FRAME_MAGIC && pLen <= maxB - 12) {
+                const rxCrc = (body[10 + pLen] << 8) | body[11 + pLen];
+                if (rxCrc === crc16(body.subarray(0, 10 + pLen))) {
+                  if (rs.fixed > 0) {
+                    state.rsFixedTotal += rs.fixed;
+                    ui.fixChip.className = 'chip mono fixed';
+                    ui.fixChip.textContent = `Fixed ${state.rsFixedTotal} B`;
+                  }
+                  await handleDecodedOpticalFrame({
+                    type: body[1] & 7,
+                    tid: (body[2] << 8) | body[3],
+                    seq: (body[4] << 8) | body[5],
+                    total: (body[6] << 8) | body[7],
+                    payload: body.slice(10, 10 + pLen)
+                  });
+                }
+              }
+            }
+          } else {
+            ui.statSignal.textContent = 'Aiming';
+            ui.lockChip.className = 'chip mono';
+            ui.lockChip.textContent = 'Aiming';
+          }
+        }
+        await new Promise(r => requestAnimationFrame(r));
+      }
     }
 
     /* =====================================================================
-     * 10. LIVE 32-BAR SPECTRUM RENDERER
-     * ===================================================================== */
-    function renderBars() {
-      if (state.running) {
-        const arr = state.mode === 'send' ? state.txSpectrum : state.rxSpectrum;
-        for (let i = 0; i < 32; i++) {
-          const v = arr[i] || 0;
-          barEls[i].style.height = `${Math.max(4, Math.min(100, v * 100))}%`;
-          barEls[i].classList.toggle('hot', v > 0.78);
-        }
-        if (state.mode === 'recv') {
-          ui.statSignal.textContent = ofdmRx.lastStatus;
-          if (ofdmRx.lastStatus === 'Locked') ui.activeBitChip.className = 'chip mono locked';
-          else if (ofdmRx.lastStatus === 'Noise') ui.activeBitChip.className = 'chip mono noise';
-          else ui.activeBitChip.className = 'chip mono';
-        }
-      } else {
-        for (let i = 0; i < 32; i++) {
-          barEls[i].style.height = '4%';
-          barEls[i].classList.remove('hot');
-        }
-      }
-      requestAnimationFrame(renderBars);
-    }
-
-    /* =====================================================================
-     * 11. INLINE QR GENERATOR
+     * 9. INLINE QR GENERATOR
      * ===================================================================== */
     function drawQr(canvas, text) {
       const ctx = canvas.getContext('2d');
@@ -2384,15 +2130,16 @@
     }
 
     /* =====================================================================
-     * 12. UI EVENTS & LIFECYCLE
+     * 10. UI EVENTS & LIFECYCLE
      * ===================================================================== */
     function refreshMeta(resetSent = false) {
       if (resetSent) state.txSentSet.clear();
       const { len, total } = getPayloadMeta();
       ui.sizeInfo.textContent = fmtBytes(len);
-      ui.partInfo.textContent = `${total} ${total === 1 ? 'part' : 'parts'}`;
+      ui.partInfo.textContent = `${total} ${total === 1 ? 'frame' : 'frames'}`;
       ui.fromPkgInput.max = String(total);
       renderTxTracker();
+      if (!state.running && state.mode === 'send') drawIdleTarget();
     }
 
     function setMode(m) {
@@ -2402,10 +2149,16 @@
       ui.recvModeBtn.classList.toggle('active', m === 'recv');
       ui.sendPanel.classList.toggle('hidden', m !== 'send');
       ui.recvPanel.classList.toggle('hidden', m !== 'recv');
-      ui.bitsTitle.textContent = m === 'send' ? 'Sending Bits' : 'Incoming Bits';
-      if (m === 'send') renderTxTracker();
-      else renderRxTracker();
-      setRing(0, 'Ready');
+      ui.txCanvas.classList.toggle('hidden', m !== 'send');
+      ui.camOverlay.classList.toggle('hidden', m !== 'recv');
+      ui.flipCamBtn.classList.toggle('hidden', m !== 'recv');
+      ui.stageTitle.textContent = m === 'send' ? 'Blink Screen' : 'Camera View';
+      if (m === 'send') {
+        renderTxTracker();
+        drawIdleTarget();
+      } else {
+        renderRxTracker();
+      }
     }
 
     function setSendKind(k) {
@@ -2439,14 +2192,13 @@
       ui.statRate.textContent = '0 B/s';
       ui.fixChip.className = 'chip mono';
       ui.fixChip.textContent = '—';
-      ui.activeBitChip.textContent = '00000000';
 
       try {
-        if (state.mode === 'send') await runOfdmSender(state.abortCtrl.signal);
-        else await runOfdmReceiver(state.abortCtrl.signal);
+        if (state.mode === 'send') await runOpticalSender(state.abortCtrl.signal);
+        else await runOpticalReceiver(state.abortCtrl.signal);
       } catch (err) {
         if (!err || err.message !== 'ABORTED') {
-          setRing(0, err.message || 'Error');
+          ui.statSignal.textContent = err.message || 'Error';
         }
       } finally {
         cleanupSession();
@@ -2461,16 +2213,15 @@
     function cleanupSession() {
       state.running = false;
       state.txActiveSeq = null;
-      stopMic();
-      ofdmRx.resetSearch();
-      state.txSpectrum.fill(0);
-      state.rxSpectrum.fill(0);
+      stopCameraStream();
       ui.startBtn.disabled = false;
       ui.stopBtn.disabled = true;
       renderTxTracker();
       if (ui.statusText.textContent !== 'Done') {
         setPill('', 'Idle');
-        ui.statSignal.textContent = 'Quiet';
+        ui.statSignal.textContent = 'Idle';
+        ui.lockChip.className = 'chip mono';
+        ui.lockChip.textContent = 'Ready';
       }
     }
 
@@ -2480,6 +2231,7 @@
     ui.fileTabBtn.addEventListener('click', () => setSendKind('file'));
     ui.msgInput.addEventListener('input', () => refreshMeta(true));
     ui.speedSelect.addEventListener('change', () => refreshMeta(true));
+    ui.fecSelect.addEventListener('change', () => refreshMeta(true));
     ui.onlyPkgInput.addEventListener('input', renderTxTracker);
     ui.clearOnlyBtn.addEventListener('click', () => { ui.onlyPkgInput.value = ''; renderTxTracker(); });
 
@@ -2491,6 +2243,19 @@
 
     ui.startBtn.addEventListener('click', startSession);
     ui.stopBtn.addEventListener('click', stopSession);
+
+    ui.fullBtn.addEventListener('click', () => {
+      const fs = ui.stageBox.classList.toggle('fullscreen');
+      ui.fullBtn.textContent = fs ? 'Close' : 'Expand';
+    });
+
+    ui.flipCamBtn.addEventListener('click', async () => {
+      state.camFacing = state.camFacing === 'environment' ? 'user' : 'environment';
+      if (state.running && state.mode === 'recv') {
+        stopSession();
+        setTimeout(startSession, 120);
+      }
+    });
 
     ui.copyBtn.addEventListener('click', async () => {
       if (!state.rxFinal || !state.rxFinal.text) return;
@@ -2513,19 +2278,17 @@
       state.rxSession = null;
       if (state.rxFinal && state.rxFinal.objUrl) URL.revokeObjectURL(state.rxFinal.objUrl);
       state.rxFinal = null;
-      state.bitHtml = [];
       state.rsFixedTotal = 0;
-      ui.liveDataBox.innerHTML = '<span class="placeholder">Waiting...</span>';
-      ui.bitsStream.innerHTML = '';
+      ui.liveDataBox.innerHTML = '<span class="placeholder">Point camera at blinking grid...</span>';
       ui.rxFileTag.textContent = 'Ready';
       ui.fixChip.className = 'chip mono';
       ui.fixChip.textContent = '—';
       ui.copyBtn.disabled = true;
       ui.saveBtn.disabled = true;
+      ui.statPct.textContent = '0%';
       ui.statParts.textContent = '0 / 0';
       renderRxTracker();
       setPill('', 'Idle');
-      setRing(0, 'Ready');
     });
 
     const openQr = () => { drawQr(ui.qrCanvas, window.location.href); ui.qrModal.classList.add('open'); };
@@ -2544,7 +2307,6 @@
     setMode('send');
     refreshMeta(true);
     renderRxTracker();
-    requestAnimationFrame(renderBars);
   })();
   </script>
 </body>
