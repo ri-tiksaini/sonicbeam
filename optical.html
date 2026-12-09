@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>idk - a nice project · optical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1e1e20;
+      --card: #262629;
+      --inset: #1f1f22;
+      --line: #333337;
+      --text: #f4f4f6;
+      --sub: #8e8e95;
+      --muted: #5c5c63;
+      --grad: linear-gradient(135deg, #ff9058 0%, #ef3e86 52%, #8a42f6 100%);
+      --coral: #ff9058;
+      --pink: #ef3e86;
+      --ok: #3cd48c;
+      --err: #ff5c72;
+      --radius: 20px;
+      --shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 18px 16px 34px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 4px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(239, 62, 134, 0.28);
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      width: 20px;
+      height: 20px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .pill.send .dot { background: var(--coral); box-shadow: 0 0 8px var(--coral); }
+    .pill.send { color: var(--text); border-color: rgba(255, 144, 88, 0.45); }
+    .pill.scan .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .pill.scan { color: var(--text); border-color: rgba(60, 212, 140, 0.4); }
+    .pill.done .dot { background: var(--ok); }
+    .pill.done { color: var(--ok); border-color: rgba(60, 212, 140, 0.45); }
+
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { border-color: #4f4f58; }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--sub);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--inset);
+      border: 1px solid var(--line);
+      color: var(--sub);
+    }
+
+    .chip.locked { color: var(--ok); border-color: rgba(60, 212, 140, 0.45); background: rgba(60, 212, 140, 0.12); }
+    .chip.fixed { color: var(--coral); border-color: rgba(255, 144, 88, 0.45); background: rgba(255, 144, 88, 0.12); }
+
+    /* Mode Switch */
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--inset);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(239, 62, 134, 0.28);
+    }
+
+    .sub-tabs {
+      display: inline-flex;
+      background: var(--inset);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      gap: 3px;
+      align-self: flex-start;
+    }
+
+    .sub-tab {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: #333339;
+      color: var(--text);
+    }
+
+    /* Inputs */
+    textarea.input-box {
+      width: 100%;
+      min-height: 78px;
+      resize: vertical;
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    textarea.input-box:focus { border-color: var(--pink); }
+
+    .drop {
+      border: 1px dashed #46464f;
+      background: var(--inset);
+      border-radius: 14px;
+      padding: 15px 14px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drop:hover, .drop.drag { border-color: var(--pink); background: #232228; }
+    .drop-main { font-size: 0.88rem; font-weight: 600; word-break: break-all; }
+    .drop-sub { font-size: 0.74rem; color: var(--sub); }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ctrl {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ctrl label {
+      font-size: 0.66rem;
+      color: var(--sub);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ctrl select, .ctrl input {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      outline: none;
+      width: 100%;
+    }
+
+    .ctrl select { cursor: pointer; }
+    .ctrl select option { background: #262629; color: #f4f4f6; }
+    .ctrl input::placeholder { color: var(--muted); font-weight: 400; }
+
+    .tiny-link {
+      border: none;
+      background: none;
+      color: var(--coral);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--sub);
+      padding: 0 2px;
+    }
+
+    /* Package Tracker */
+    .pkg-box {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pkg-missing-txt {
+      font-size: 0.72rem;
+      color: var(--err);
+      word-break: break-word;
+    }
+
+    .pkg-missing-txt.ok { color: var(--ok); }
+
+    .pkg-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .pkg-cell {
+      min-width: 28px;
+      height: 23px;
+      padding: 0 5px;
+      border-radius: 6px;
+      border: 1px solid #34343a;
+      background: #17171a;
+      color: var(--sub);
+      font-size: 0.67rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .pkg-cell.clickable { cursor: pointer; }
+    .pkg-cell.clickable:hover { border-color: var(--coral); color: var(--text); }
+    .pkg-cell.got, .pkg-cell.sent { background: rgba(60, 212, 140, 0.16); border-color: rgba(60, 212, 140, 0.5); color: var(--ok); }
+    .pkg-cell.miss { background: rgba(255, 92, 114, 0.16); border-color: rgba(255, 92, 114, 0.55); color: var(--err); }
+    .pkg-cell.sending { background: var(--grad); border-color: transparent; color: #fff; }
+    .pkg-cell.pick { background: rgba(255, 144, 88, 0.22); border-color: var(--coral); color: #ffd4bd; }
+
+    #pkgMapCanvas {
+      width: 100%;
+      height: 22px;
+      border-radius: 6px;
+      background: #17171a;
+      display: block;
+    }
+
+    /* Receive Output */
+    .data-screen {
+      background: #17171a;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 82px;
+      max-height: 165px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .data-screen img {
+      max-width: 100%;
+      max-height: 145px;
+      border-radius: 10px;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .data-screen .verified-chunk { color: var(--ok); }
+    .data-screen .gap-tag { color: var(--err); font-size: 0.76rem; }
+    .data-screen .placeholder { color: var(--muted); }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .act-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .act-btn.primary { background: var(--grad); color: #fff; }
+    .act-btn.secondary { background: #313138; color: var(--text); }
+    .act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    /* Optical Stage (Blink Canvas OR Live Camera View) */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 390px;
+      background: #131316;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-box.fullscreen {
+      position: fixed;
+      inset: 0;
+      max-height: none;
+      z-index: 80;
+      border-radius: 0;
+      border: none;
+      background: #0d0d0f;
+      padding: 18px;
+    }
+
+    #txCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    #camOverlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #camVideo {
+      display: none;
+    }
+
+    .stage-hud {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .hud-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(20, 20, 24, 0.78);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Transport & Telemetry */
+    .transport {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .hw-btn {
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--inset);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .hw-btn:active { transform: scale(0.97); }
+    .hw-btn:hover { border-color: #4f4f58; }
+    .hw-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .hw-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hw-btn span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .hw-btn.stop {
+      background: var(--grad);
+      border: none;
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(239, 62, 134, 0.32);
+    }
+
+    .hw-btn.stop span { color: rgba(255, 255, 255, 0.92); }
+
+    .stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .stat-k { font-size: 0.64rem; color: var(--sub); text-transform: uppercase; }
+    .stat-v { font-size: 0.82rem; font-weight: 600; margin-top: 2px; }
+
+    /* QR Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    #qrCanvas {
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      width: 210px;
+      height: 210px;
+      image-rendering: pixelated;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="top">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.2" />
+            <rect x="14" y="3" width="7" height="7" rx="1.2" />
+            <rect x="3" y="14" width="7" height="7" rx="1.2" />
+            <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2M20 14v2" />
+          </svg>
+        </div>
+        <span class="brand-name">idk - a nice project</span>
+      </div>
+      <div class="top-right">
+        <div class="pill" id="statusPill">
+          <span class="dot"></span>
+          <span id="statusText">Idle</span>
+        </div>
+        <button class="btn-ghost" id="qrTopBtn" type="button">QR</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="grid">
+      <!-- Left Card: Controls, Payload & Package Tracker -->
+      <section class="card">
+        <div class="seg">
+          <button class="seg-btn active" id="sendModeBtn" type="button">Send</button>
+          <button class="seg-btn" id="recvModeBtn" type="button">Receive</button>
+        </div>
+
+        <!-- Send Panel -->
+        <div id="sendPanel" style="display:flex;flex-direction:column;gap:11px;">
+          <div class="sub-tabs">
+            <button class="sub-tab active" id="msgTabBtn" type="button">Message</button>
+            <button class="sub-tab" id="fileTabBtn" type="button">File</button>
+          </div>
+
+          <div id="msgWrap">
+            <textarea class="input-box" id="msgInput" placeholder="Type message...">hello optical blink!</textarea>
+          </div>
+
+          <div id="fileWrap" class="hidden">
+            <div class="drop" id="dropZone">
+              <div class="drop-main" id="fileLabel">Choose file or photo</div>
+              <div class="drop-sub" id="fileSub">Tap or drop</div>
+              <input type="file" id="fileInput" class="hidden" />
+            </div>
+          </div>
+
+          <div class="mini-info mono">
+            <span id="sizeInfo">20 B</span>
+            <span id="partInfo">1 frame</span>
+          </div>
+
+          <!-- Manual Package Controls -->
+          <div class="controls-row">
+            <div class="ctrl">
+              <label for="fromPkgInput">Start From #</label>
+              <input type="number" id="fromPkgInput" class="mono" min="0" value="1" />
+            </div>
+            <div class="ctrl">
+              <label for="onlyPkgInput">
+                <span>Only Lost #</span>
+                <button type="button" class="tiny-link" id="clearOnlyBtn">Clear</button>
+              </label>
+              <input type="text" id="onlyPkgInput" class="mono" placeholder="e.g. 2, 5, 8" />
+            </div>
+          </div>
+
+          <!-- Sender Package Tracker -->
+          <div class="pkg-box">
+            <div class="pkg-top">
+              <span class="tag">Packages (Tap to pick)</span>
+              <span class="chip mono" id="txTrackChip">0/1 sent</span>
+            </div>
+            <div class="pkg-grid mono" id="txPkgGrid"></div>
+          </div>
+        </div>
+
+        <!-- Receive Panel -->
+        <div id="recvPanel" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card-head">
+            <span class="tag">Live Data</span>
+            <span class="chip mono" id="rxFileTag">Ready</span>
+          </div>
+          <div class="data-screen mono" id="liveDataBox"><span class="placeholder">Point camera at blinking grid...</span></div>
+          <div class="action-row">
+            <button class="act-btn primary" id="copyBtn" type="button" disabled>Copy</button>
+            <button class="act-btn primary" id="saveBtn" type="button" disabled>Save</button>
+            <button class="act-btn secondary" id="resetBtn" type="button">Reset</button>
+          </div>
+
+          <!-- Receiver Package Tracker -->
+          <div class="pkg-box">
+            <div class="pkg-top">
+              <span class="tag">Packages</span>
+              <span class="chip mono" id="rxTrackChip">0 / 0</span>
+            </div>
+            <div class="pkg-missing-txt mono" id="rxMissingTxt">No frames yet</div>
+            <div class="pkg-grid mono" id="rxPkgGrid"></div>
+            <canvas id="pkgMapCanvas" class="hidden" width="400" height="22"></canvas>
+          </div>
+        </div>
+
+        <!-- Grid / Speed & Error Fix Controls -->
+        <div class="controls-row">
+          <div class="ctrl">
+            <label for="speedSelect">Grid & Blink</label>
+            <select id="speedSelect" class="mono">
+              <option value="safe">Safe · 28×28 @ 6 fps</option>
+              <option value="normal" selected>Normal · 36×36 @ 10 fps</option>
+              <option value="fast">Fast · 44×44 @ 12 fps</option>
+              <option value="turbo">Turbo · 52×52 @ 15 fps</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="fecSelect">Error Fix</label>
+            <select id="fecSelect">
+              <option value="on" selected>On (RS)</option>
+              <option value="off">Off (Max)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Optical Stage (Blink Screen / Camera View) + Transport -->
+      <section class="card">
+        <div class="card-head">
+          <span class="tag" id="stageTitle">Blink Screen</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="chip mono" id="fixChip">—</span>
+            <span class="chip mono" id="lockChip">Ready</span>
+          </div>
+        </div>
+
+        <div class="stage-box" id="stageBox">
+          <canvas id="txCanvas" width="520" height="520"></canvas>
+          <video id="camVideo" playsinline muted autoplay></video>
+          <canvas id="camOverlay" class="hidden" width="640" height="480"></canvas>
+          <div class="stage-hud">
+            <button class="hud-btn hidden" id="flipCamBtn" type="button">Flip Cam</button>
+            <button class="hud-btn" id="fullBtn" type="button">Expand</button>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="hw-btn" id="startBtn" type="button">
+            <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+            <span>Start</span>
+          </button>
+          <button class="hw-btn stop" id="stopBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+            <span>Stop</span>
+          </button>
+          <button class="hw-btn" id="qrHwBtn" type="button">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2z" />
+            </svg>
+            <span>QR</span>
+          </button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Progress</div>
+            <div class="stat-v mono" id="statPct">0%</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Parts</div>
+            <div class="stat-v mono" id="statParts">0 / 0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Rate</div>
+            <div class="stat-v mono" id="statRate">0 B/s</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Signal</div>
+            <div class="stat-v" id="statSignal">Idle</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal" id="qrModal">
+    <div class="modal-box">
+      <span class="tag" style="color:var(--text);">Scan QR</span>
+      <canvas id="qrCanvas" width="210" height="210"></canvas>
+      <div style="display:flex;gap:8px;width:100%;">
+        <button class="act-btn primary" id="copyUrlBtn" type="button" style="flex:1;">Copy Link</button>
+        <button class="act-btn secondary" id="closeQrBtn" type="button" style="flex:1;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =====================================================================
+     * 1. OPTICAL COLOR-GRID MODEM CONSTANTS
+     * ===================================================================== */
+    const PALETTE_4 = [
+      [255, 40, 40],   // 00: Red
+      [30, 240, 70],   // 01: Green
+      [40, 115, 255],  // 10: Blue
+      [250, 245, 220]  // 11: Warm White
+    ];
+
+    const MODES = {
+      safe:   { grid: 28, fps: 6,  rs: 8  },
+      normal: { grid: 36, fps: 10, rs: 16 },
+      fast:   { grid: 44, fps: 12, rs: 16 },
+      turbo:  { grid: 52, fps: 15, rs: 24 }
+    };
+
+    const GRID_CAPACITIES = {};
+    const DATA_COORDS = {};
+    const SWATCH_COORDS = {};
+
+    function initGridLayout(n) {
+      const coords = [];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (r < 9 && c < 9) continue;
+          if (r < 9 && c >= n - 9) continue;
+          if (r >= n - 9 && c < 9) continue;
+          if (r >= n - 9 && c >= n - 9) continue;
+          if (r < 4 && c >= 9 && c < n - 9) continue;
+          coords.push([r, c]);
+        }
+      }
+      DATA_COORDS[n] = coords;
+      GRID_CAPACITIES[n] = Math.floor((coords.length * 2) / 8);
+      const swStart = Math.floor((n - 7) / 2);
+      // 7 swatches at rows 1..2: [Black, White, C0, C1, C2, C3, RS_Flag]
+      SWATCH_COORDS[n] = Array.from({ length: 7 }, (_, i) => [1.5, swStart + i + 0.5]);
+    }
+    [28, 36, 44, 52].forEach(initGridLayout);
+
+    function maxBodyForMode(n, rsNsym) {
+      const cap = GRID_CAPACITIES[n];
+      if (rsNsym === 0) return cap;
+      let best = 0;
+      for (let b = 14; b <= cap; b++) {
+        const nBlks = Math.max(1, Math.ceil(b / 221));
+        const encLen = b + nBlks * rsNsym;
+        if (encLen <= cap) best = b;
+        else break;
+      }
+      return best;
+    }
+
+    const FRAME_MAGIC = 0x5A;
+    const WHITEN = [0x5A, 0xA5, 0x3C, 0xC3, 0x96, 0x69, 0xF0, 0x0F];
+    const PKT = { META: 1, TEXT: 2, FILE: 3 };
+
+    /* =====================================================================
+     * 2. UI & STATE
+     * ===================================================================== */
+    const $ = id => document.getElementById(id);
+
+    const ui = {
+      statusPill: $('statusPill'),
+      statusText: $('statusText'),
+      sendModeBtn: $('sendModeBtn'),
+      recvModeBtn: $('recvModeBtn'),
+      sendPanel: $('sendPanel'),
+      recvPanel: $('recvPanel'),
+      msgTabBtn: $('msgTabBtn'),
+      fileTabBtn: $('fileTabBtn'),
+      msgWrap: $('msgWrap'),
+      fileWrap: $('fileWrap'),
+      msgInput: $('msgInput'),
+      dropZone: $('dropZone'),
+      fileLabel: $('fileLabel'),
+      fileSub: $('fileSub'),
+      fileInput: $('fileInput'),
+      sizeInfo: $('sizeInfo'),
+      partInfo: $('partInfo'),
+      fromPkgInput: $('fromPkgInput'),
+      onlyPkgInput: $('onlyPkgInput'),
+      clearOnlyBtn: $('clearOnlyBtn'),
+      txTrackChip: $('txTrackChip'),
+      txPkgGrid: $('txPkgGrid'),
+      rxFileTag: $('rxFileTag'),
+      liveDataBox: $('liveDataBox'),
+      copyBtn: $('copyBtn'),
+      saveBtn: $('saveBtn'),
+      resetBtn: $('resetBtn'),
+      rxTrackChip: $('rxTrackChip'),
+      rxMissingTxt: $('rxMissingTxt'),
+      rxPkgGrid: $('rxPkgGrid'),
+      pkgMapCanvas: $('pkgMapCanvas'),
+      speedSelect: $('speedSelect'),
+      fecSelect: $('fecSelect'),
+      stageTitle: $('stageTitle'),
+      fixChip: $('fixChip'),
+      lockChip: $('lockChip'),
+      stageBox: $('stageBox'),
+      txCanvas: $('txCanvas'),
+      camVideo: $('camVideo'),
+      camOverlay: $('camOverlay'),
+      flipCamBtn: $('flipCamBtn'),
+      fullBtn: $('fullBtn'),
+      startBtn: $('startBtn'),
+      stopBtn: $('stopBtn'),
+      qrHwBtn: $('qrHwBtn'),
+      qrTopBtn: $('qrTopBtn'),
+      statPct: $('statPct'),
+      statParts: $('statParts'),
+      statRate: $('statRate'),
+      statSignal: $('statSignal'),
+      qrModal: $('qrModal'),
+      qrCanvas: $('qrCanvas'),
+      copyUrlBtn: $('copyUrlBtn'),
+      closeQrBtn: $('closeQrBtn')
+    };
+
+    const state = {
+      mode: 'send',
+      sendKind: 'text',
+      file: null,
+      running: false,
+      abortCtrl: null,
+      camFacing: 'environment',
+      camStream: null,
+      txSentSet: new Set(),
+      txActiveSeq: null,
+      rsFixedTotal: 0,
+      rxSession: null,
+      rxFinal: null,
+      rxStartTime: 0
+    };
+
+    // Hidden offscreen processing canvas for fast camera pixel reads
+    const procCanvas = document.createElement('canvas');
+    procCanvas.width = 640;
+    procCanvas.height = 480;
+    const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
+
+    function fmtBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1048576) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / 1048576).toFixed(2)} MB`;
+    }
+
+    function fmtRate(bps) {
+      if (bps < 1024) return `${bps.toFixed(0)} B/s`;
+      return `${(bps / 1024).toFixed(1)} KB/s`;
+    }
+
+    function setPill(cls, text) {
+      ui.statusPill.className = 'pill ' + (cls || '');
+      ui.statusText.textContent = text;
+    }
+
+    function sleep(ms, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal && signal.aborted) return reject(new Error('ABORTED'));
+        const id = setTimeout(() => {
+          if (signal) signal.removeEventListener('abort', onA);
+          resolve();
+        }, ms);
+        const onA = () => { clearTimeout(id); reject(new Error('ABORTED')); };
+        if (signal) signal.addEventListener('abort', onA, { once: true });
+      });
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* =====================================================================
+     * 3. INTERLEAVED REED-SOLOMON GF(256) + CRC-16 + WHITENING
+     * ===================================================================== */
+    const GF_EXP = new Uint8Array(512);
+    const GF_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x; GF_LOG[x] = i;
+        x <<= 1; if (x & 0x100) x ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+    })();
+
+    const gfMul = (a, b) => (a && b) ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0;
+    const gfDiv = (a, b) => a === 0 ? 0 : GF_EXP[(GF_LOG[a] - GF_LOG[b] + 255) % 255];
+
+    function gfPolyEval(poly, x) {
+      let y = poly[0];
+      for (let i = 1; i < poly.length; i++) y = gfMul(y, x) ^ poly[i];
+      return y;
+    }
+
+    const RS_GENS = {};
+    function rsGenPoly(nsym) {
+      if (RS_GENS[nsym]) return RS_GENS[nsym];
+      let g = [1];
+      for (let i = 0; i < nsym; i++) {
+        const next = new Array(g.length + 1).fill(0);
+        for (let j = 0; j < g.length; j++) {
+          next[j] ^= g[j];
+          next[j + 1] ^= gfMul(g[j], GF_EXP[i]);
+        }
+        g = next;
+      }
+      RS_GENS[nsym] = g;
+      return g;
+    }
+
+    function rsEncode(msgBytes, nsym) {
+      if (nsym === 0) return new Uint8Array(msgBytes);
+      const gen = rsGenPoly(nsym);
+      const rem = new Uint8Array(nsym);
+      for (let i = 0; i < msgBytes.length; i++) {
+        const factor = msgBytes[i] ^ rem[0];
+        for (let j = 0; j < nsym - 1; j++) rem[j] = rem[j + 1];
+        rem[nsym - 1] = 0;
+        if (factor) for (let j = 0; j < nsym; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+      const out = new Uint8Array(msgBytes.length + nsym);
+      out.set(msgBytes, 0); out.set(rem, msgBytes.length);
+      return out;
+    }
+
+    function rsDecode(codeword, nsym) {
+      const msg = new Uint8Array(codeword);
+      if (nsym === 0) return { data: msg, fixed: 0, ok: true };
+      const n = msg.length;
+      const synd = new Uint8Array(nsym);
+      let maxS = 0;
+      for (let i = 0; i < nsym; i++) {
+        synd[i] = gfPolyEval(msg, GF_EXP[i]);
+        if (synd[i] > maxS) maxS = synd[i];
+      }
+      if (maxS === 0) return { data: msg.subarray(0, n - nsym), fixed: 0, ok: true };
+
+      let C = [1], B = [1], L = 0, m = 1, b = 1;
+      for (let step = 0; step < nsym; step++) {
+        let d = synd[step];
+        for (let i = 1; i <= L; i++) if (i < C.length) d ^= gfMul(C[i], synd[step - i]);
+        if (d === 0) { m++; }
+        else {
+          const T = C.slice(), coef = gfDiv(d, b), need = B.length + m;
+          while (C.length < need) C.push(0);
+          for (let i = 0; i < B.length; i++) C[i + m] ^= gfMul(coef, B[i]);
+          if (2 * L <= step) { L = step + 1 - L; B = T; b = d; m = 1; } else { m++; }
+        }
+      }
+      while (C.length > 1 && C[C.length - 1] === 0) C.pop();
+      const numErrs = C.length - 1;
+      if (numErrs === 0 || numErrs > Math.floor(nsym / 2)) return { data: msg.subarray(0, n - nsym), fixed: 0, ok: false };
+
+      const errPos = [];
+      for (let p = 0; p < n; p++) {
+        const xInv = GF_EXP[(255 - ((n - 1 - p) % 255)) % 255];
+        let val = 0, xp = 1;
+        for (let i = 0; i < C.length; i++) { val ^= gfMul(C[i], xp); xp = gfMul(xp, xInv); }
+        if (val === 0) errPos.push(p);
+      }
+      if (errPos.length !== numErrs) return { data: msg.subarray(0, n - nsym), fixed: 0, ok: false };
+
+      const omega = new Uint8Array(nsym);
+      for (let i = 0; i < nsym; i++) {
+        let acc = 0;
+        const lim = Math.min(i + 1, C.length);
+        for (let j = 0; j < lim; j++) acc ^= gfMul(C[j], synd[i - j]);
+        omega[i] = acc;
+      }
+
+      for (let k = 0; k < errPos.length; k++) {
+        const p = errPos[k], powIdx = (n - 1 - p) % 255;
+        const X = GF_EXP[powIdx], xInv = GF_EXP[(255 - powIdx) % 255];
+        let num = 0, xp = 1;
+        for (let i = 0; i < nsym; i++) { num ^= gfMul(omega[i], xp); xp = gfMul(xp, xInv); }
+        let den = 0; xp = 1;
+        const xInv2 = gfMul(xInv, xInv);
+        for (let i = 1; i < C.length; i += 2) { den ^= gfMul(C[i], xp); xp = gfMul(xp, xInv2); }
+        if (den === 0) return { data: msg.subarray(0, n - nsym), fixed: 0, ok: false };
+        msg[p] ^= gfMul(X, gfDiv(num, den));
+      }
+
+      for (let i = 0; i < nsym; i++) {
+        if (gfPolyEval(msg, GF_EXP[i]) !== 0) return { data: msg.subarray(0, n - nsym), fixed: 0, ok: false };
+      }
+      return { data: msg.subarray(0, n - nsym), fixed: numErrs, ok: true };
+    }
+
+    function rsEncodeInterleaved(body, nsym) {
+      if (nsym === 0) return new Uint8Array(body);
+      const nBlks = Math.max(1, Math.ceil(body.length / 221));
+      const blks = Array.from({ length: nBlks }, () => []);
+      for (let i = 0; i < body.length; i++) blks[i % nBlks].push(body[i]);
+      const encs = blks.map(b => rsEncode(new Uint8Array(b), nsym));
+      const out = new Uint8Array(body.length + nBlks * nsym);
+      let ptr = 0;
+      const maxL = Math.max(...encs.map(e => e.length));
+      for (let pos = 0; pos < maxL; pos++) {
+        for (let k = 0; k < nBlks; k++) {
+          if (pos < encs[k].length) out[ptr++] = encs[k][pos];
+        }
+      }
+      return out;
+    }
+
+    function rsDecodeInterleaved(streamBytes, bodyLen, nsym) {
+      if (nsym === 0) return { data: streamBytes.subarray(0, bodyLen), fixed: 0, ok: true };
+      const nBlks = Math.max(1, Math.ceil(bodyLen / 221));
+      const totalNeeded = bodyLen + nBlks * nsym;
+      if (streamBytes.length < totalNeeded) return { data: null, fixed: 0, ok: false };
+
+      const blkSizes = new Array(nBlks).fill(0);
+      for (let i = 0; i < bodyLen; i++) blkSizes[i % nBlks]++;
+      const encSizes = blkSizes.map(s => s + nsym);
+      const blks = Array.from({ length: nBlks }, (_, k) => new Uint8Array(encSizes[k]));
+      const maxL = Math.max(...encSizes);
+      let ptr = 0;
+      for (let pos = 0; pos < maxL; pos++) {
+        for (let k = 0; k < nBlks; k++) {
+          if (pos < encSizes[k]) blks[k][pos] = streamBytes[ptr++];
+        }
+      }
+
+      const decodedBlks = [];
+      let totalFixed = 0;
+      for (let k = 0; k < nBlks; k++) {
+        const res = rsDecode(blks[k], nsym);
+        if (!res.ok) return { data: null, fixed: 0, ok: false };
+        totalFixed += res.fixed;
+        decodedBlks.push(res.data);
+      }
+
+      const body = new Uint8Array(bodyLen);
+      for (let i = 0; i < bodyLen; i++) {
+        body[i] = decodedBlks[i % nBlks][Math.floor(i / nBlks)];
+      }
+      return { data: body, fixed: totalFixed, ok: true };
+    }
+
+    function crc16(bytes) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= (bytes[i] << 8);
+        for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+      }
+      return crc;
+    }
+
+    function whiten(raw) {
+      const out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = raw[i] ^ WHITEN[i % WHITEN.length];
+      return out;
+    }
+
+    function buildOpticalFrame(type, tid, seq, total, payload, rsNsym) {
+      const p = payload || new Uint8Array(0);
+      const body = new Uint8Array(12 + p.length);
+      body[0] = FRAME_MAGIC;
+      body[1] = type & 7;
+      body[2] = (tid >> 8) & 0xFF;
+      body[3] = tid & 0xFF;
+      body[4] = (seq >> 8) & 0xFF;
+      body[5] = seq & 0xFF;
+      body[6] = (total >> 8) & 0xFF;
+      body[7] = total & 0xFF;
+      body[8] = (p.length >> 8) & 0xFF;
+      body[9] = p.length & 0xFF;
+      body.set(p, 10);
+      const c = crc16(body.subarray(0, 10 + p.length));
+      body[10 + p.length] = (c >> 8) & 0xFF;
+      body[11 + p.length] = c & 0xFF;
+      const encoded = rsEncodeInterleaved(body, rsNsym);
+      return whiten(encoded);
+    }
+
+    /* =====================================================================
+     * 4. OPTICAL GRID RENDERER (SENDER CANVAS)
+     * ===================================================================== */
+    function renderGridToCanvas(canvas, gridN, frameBytes, rsOn) {
+      const ctx = canvas.getContext('2d');
+      const pad = 2;
+      const cellPx = Math.floor(canvas.width / (gridN + pad * 2));
+      const totalPx = (gridN + pad * 2) * cellPx;
+      const off = Math.floor((canvas.width - totalPx) / 2);
+
+      // Bright quiet border around entire grid
+      ctx.fillStyle = '#f5f5f5';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Inner dark field
+      ctx.fillStyle = '#121216';
+      ctx.fillRect(off + pad * cellPx, off + pad * cellPx, gridN * cellPx, gridN * cellPx);
+
+      const drawFinder = (r0, c0) => {
+        ctx.fillStyle = '#f5f5f5';
+        ctx.fillRect(off + c0 * cellPx, off + r0 * cellPx, 9 * cellPx, 9 * cellPx);
+        const fr = r0 + 1, fc = c0 + 1;
+        ctx.fillStyle = '#0f0f12';
+        ctx.fillRect(off + fc * cellPx, off + fr * cellPx, 7 * cellPx, 7 * cellPx);
+        ctx.fillStyle = '#f5f5f5';
+        ctx.fillRect(off + (fc + 1) * cellPx, off + (fr + 1) * cellPx, 5 * cellPx, 5 * cellPx);
+        ctx.fillStyle = '#0f0f12';
+        ctx.fillRect(off + (fc + 2) * cellPx, off + (fr + 2) * cellPx, 3 * cellPx, 3 * cellPx);
+      };
+
+      drawFinder(pad, pad);
+      drawFinder(pad, pad + gridN - 9);
+      drawFinder(pad + gridN - 9, pad);
+      drawFinder(pad + gridN - 9, pad + gridN - 9);
+
+      // Calibration strip: [Black, White, Red, Green, Blue, WarmWhite, RS_Flag(Green=On, Red=Off)]
+      const swStart = Math.floor((gridN - 7) / 2);
+      const swColors = [
+        'rgb(15,15,18)',
+        'rgb(245,245,245)',
+        'rgb(255,40,40)',
+        'rgb(30,240,70)',
+        'rgb(40,115,255)',
+        'rgb(250,245,220)',
+        rsOn ? 'rgb(30,240,70)' : 'rgb(255,40,40)'
+      ];
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = swColors[i];
+        ctx.fillRect(off + (pad + swStart + i) * cellPx, off + (pad + 1) * cellPx, cellPx, 2 * cellPx);
+      }
+
+      // Data cells (2 bits per cell)
+      const coords = DATA_COORDS[gridN];
+      const palCss = PALETTE_4.map(c => `rgb(${c[0]},${c[1]},${c[2]})`);
+      const margin = cellPx >= 8 ? 1 : 0;
+      const drawSz = Math.max(1, cellPx - margin * 2);
+
+      let symIdx = 0;
+      for (let b = 0; b < frameBytes.length && symIdx + 3 < coords.length; b++) {
+        const byte = frameBytes[b];
+        for (let sh = 6; sh >= 0; sh -= 2) {
+          const [r, c] = coords[symIdx++];
+          ctx.fillStyle = palCss[(byte >> sh) & 3];
+          ctx.fillRect(off + (pad + c) * cellPx + margin, off + (pad + r) * cellPx + margin, drawSz, drawSz);
+        }
+      }
+    }
+
+    function drawIdleTarget() {
+      const cfg = MODES[ui.speedSelect.value] || MODES.normal;
+      const dummy = new Uint8Array(GRID_CAPACITIES[cfg.grid]);
+      for (let i = 0; i < dummy.length; i++) dummy[i] = (i * 53 + 17) & 0xFF;
+      renderGridToCanvas(ui.txCanvas, cfg.grid, dummy, ui.fecSelect.value === 'on');
+    }
+
+    /* =====================================================================
+     * 5. FAST COMPUTER VISION DECODER (1:1:3:1:1 FINDERS + HOMOGRAPHY + CAL)
+     * ===================================================================== */
+    function solveHomography(srcPts, dstPts) {
+      // Gaussian elimination for 8x8 linear system
+      const A = [];
+      for (let i = 0; i < 4; i++) {
+        const [u, v] = srcPts[i], [x, y] = dstPts[i];
+        A.push([u, v, 1, 0, 0, 0, -x * u, -x * v, x]);
+        A.push([0, 0, 0, u, v, 1, -y * u, -y * v, y]);
+      }
+      for (let col = 0; col < 8; col++) {
+        let pivot = col;
+        for (let row = col + 1; row < 8; row++) {
+          if (Math.abs(A[row][col]) > Math.abs(A[pivot][col])) pivot = row;
+        }
+        [A[col], A[pivot]] = [A[pivot], A[col]];
+        const div = A[col][col];
+        if (Math.abs(div) < 1e-10) return null;
+        for (let j = col; j <= 8; j++) A[col][j] /= div;
+        for (let row = 0; row < 8; row++) {
+          if (row === col) continue;
+          const f = A[row][col];
+          for (let j = col; j <= 8; j++) A[row][j] -= f * A[col][j];
+        }
+      }
+      const h = A.map(r => r[8]);
+      return [
+        [h[0], h[1], h[2]],
+        [h[3], h[4], h[5]],
+        [h[6], h[7], 1.0]
+      ];
+    }
+
+    function findCornerFinders(gray, W, H) {
+      // Estimate threshold from sampled pixels
+      let minG = 255, maxG = 0;
+      for (let y = 12; y < H - 12; y += 16) {
+        const rowOff = y * W;
+        for (let x = 12; x < W - 12; x += 16) {
+          const v = gray[rowOff + x];
+          if (v < minG) minG = v;
+          if (v > maxG) maxG = v;
+        }
+      }
+      if (maxG - minG < 35) return null;
+      const thresh = (minG + maxG) * 0.48;
+
+      const cands = [];
+      const rStarts = new Int16Array(W);
+      const rLens = new Int16Array(W);
+      const rVals = new Uint8Array(W);
+      const cStarts = new Int16Array(H);
+      const cLens = new Int16Array(H);
+      const cVals = new Uint8Array(H);
+
+      for (let y = 6; y < H - 6; y += 3) {
+        const rowOff = y * W;
+        let rc = 0, curV = gray[rowOff] < thresh ? 1 : 0, st = 0;
+        for (let x = 1; x < W; x++) {
+          const v = gray[rowOff + x] < thresh ? 1 : 0;
+          if (v !== curV) {
+            rStarts[rc] = st; rLens[rc] = x - st; rVals[rc] = curV; rc++;
+            st = x; curV = v;
+          }
+        }
+        rStarts[rc] = st; rLens[rc] = W - st; rVals[rc] = curV; rc++;
+
+        for (let i = 0; i <= rc - 5; i++) {
+          if (rVals[i] !== 1) continue;
+          const l0 = rLens[i], l1 = rLens[i + 1], l2 = rLens[i + 2], l3 = rLens[i + 3], l4 = rLens[i + 4];
+          const u = (l0 + l1 + l2 + l3 + l4) / 7;
+          if (u < 1.5) continue;
+          if (Math.abs(l0 - u) < 0.7 * u && Math.abs(l1 - u) < 0.7 * u &&
+              Math.abs(l2 - 3 * u) < 1.4 * u && Math.abs(l3 - u) < 0.7 * u && Math.abs(l4 - u) < 0.7 * u) {
+            const cx = Math.round(rStarts[i + 2] + l2 * 0.5);
+            // Vertical 1:1:3:1:1 check at cx
+            let cc = 0, cv = gray[cx] < thresh ? 1 : 0, cst = 0;
+            for (let yy = 1; yy < H; yy++) {
+              const v = gray[yy * W + cx] < thresh ? 1 : 0;
+              if (v !== cv) {
+                cStarts[cc] = cst; cLens[cc] = yy - cst; cVals[cc] = cv; cc++;
+                cst = yy; cv = v;
+              }
+            }
+            cStarts[cc] = cst; cLens[cc] = H - cst; cVals[cc] = cv; cc++;
+
+            for (let j = 0; j <= cc - 5; j++) {
+              if (cVals[j] !== 1) continue;
+              const cs2 = cStarts[j + 2], cl2 = cLens[j + 2];
+              if (y < cs2 || y > cs2 + cl2) continue;
+              const v0 = cLens[j], v1 = cLens[j + 1], v2 = cl2, v3 = cLens[j + 3], v4 = cLens[j + 4];
+              const vu = (v0 + v1 + v2 + v3 + v4) / 7;
+              if (vu < 1.5 || vu / u < 0.55 || vu / u > 1.8) continue;
+              if (Math.abs(v0 - vu) < 0.75 * vu && Math.abs(v1 - vu) < 0.75 * vu &&
+                  Math.abs(v2 - 3 * vu) < 1.45 * vu && Math.abs(v3 - vu) < 0.75 * vu && Math.abs(v4 - vu) < 0.75 * vu) {
+                const cy = cs2 + cl2 * 0.5;
+                cands.push([cx, cy, (u + vu) * 0.5]);
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      if (cands.length < 4) return null;
+
+      // Cluster hits into corner centers
+      const clusters = [];
+      for (let i = 0; i < cands.length; i++) {
+        const [cx, cy, u] = cands[i];
+        let placed = false;
+        for (let k = 0; k < clusters.length; k++) {
+          const cl = clusters[k];
+          const dx = cl.x / cl.n - cx, dy = cl.y / cl.n - cy;
+          if (dx * dx + dy * dy < Math.max(144, (u * 3.2) * (u * 3.2))) {
+            cl.x += cx; cl.y += cy; cl.u += u; cl.n++;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) clusters.push({ x: cx, y: cy, u, n: 1 });
+      }
+
+      const valid = clusters.filter(c => c.n >= 2).map(c => ({
+        x: c.x / c.n,
+        y: c.y / c.n,
+        u: c.u / c.n,
+        n: c.n
+      }));
+      if (valid.length < 4) return null;
+
+      valid.sort((a, b) => b.n - a.n);
+      const top4 = valid.slice(0, 4);
+
+      // Assign TL, TR, BR, BL
+      let tl = top4[0], tr = top4[0], br = top4[0], bl = top4[0];
+      let minS = Infinity, maxS = -Infinity, maxD = -Infinity, minD = Infinity;
+      for (const p of top4) {
+        const s = p.x + p.y, d = p.x - p.y;
+        if (s < minS) { minS = s; tl = p; }
+        if (s > maxS) { maxS = s; br = p; }
+        if (d > maxD) { maxD = d; tr = p; }
+        if (d < minD) { minD = d; bl = p; }
+      }
+      const unique = new Set([tl, tr, br, bl]);
+      if (unique.size < 4) return null;
+
+      const uAvg = (tl.u + tr.u + br.u + bl.u) * 0.25;
+      const edgePx = (
+        Math.hypot(tr.x - tl.x, tr.y - tl.y) +
+        Math.hypot(br.x - bl.x, br.y - bl.y) +
+        Math.hypot(bl.x - tl.x, bl.y - tl.y) +
+        Math.hypot(br.x - tr.x, br.y - tr.y)
+      ) * 0.25;
+
+      const nEst = edgePx / uAvg + 9;
+      let gridN = 36, bestDiff = Infinity;
+      for (const g of [28, 36, 44, 52]) {
+        const df = Math.abs(g - nEst);
+        if (df < bestDiff) { bestDiff = df; gridN = g; }
+      }
+
+      return { corners: [tl, tr, br, bl], gridN, uAvg };
+    }
+
+    function sampleAvgRgb(rgba, W, H, px, py) {
+      const ix = Math.round(px), iy = Math.round(py);
+      let r = 0, g = 0, b = 0, cnt = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const y = iy + dy;
+        if (y < 0 || y >= H) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const x = ix + dx;
+          if (x < 0 || x >= W) continue;
+          const off = (y * W + x) << 2;
+          r += rgba[off]; g += rgba[off + 1]; b += rgba[off + 2];
+          cnt++;
+        }
+      }
+      return cnt ? [r / cnt, g / cnt, b / cnt] : [0, 0, 0];
+    }
+
+    function decodeCameraFrame(rgba, gray, W, H, overlayCtx) {
+      const found = findCornerFinders(gray, W, H);
+      if (!found) return { status: 'Aiming' };
+
+      const { corners, gridN, uAvg } = found;
+
+      // Draw crisp green lock indicators on the live camera preview
+      overlayCtx.strokeStyle = '#3cd48c';
+      overlayCtx.lineWidth = 2.5;
+      const boxR = Math.max(8, uAvg * 3.5);
+      for (const c of corners) {
+        overlayCtx.strokeRect(c.x - boxR, c.y - boxR, boxR * 2, boxR * 2);
+      }
+      overlayCtx.beginPath();
+      overlayCtx.moveTo(corners[0].x, corners[0].y);
+      overlayCtx.lineTo(corners[1].x, corners[1].y);
+      overlayCtx.lineTo(corners[2].x, corners[2].y);
+      overlayCtx.lineTo(corners[3].x, corners[3].y);
+      overlayCtx.closePath();
+      overlayCtx.stroke();
+
+      const gridSrc = [
+        [4.5, 4.5],
+        [gridN - 4.5, 4.5],
+        [gridN - 4.5, gridN - 4.5],
+        [4.5, gridN - 4.5]
+      ];
+      const dstPts = corners.map(c => [c.x, c.y]);
+      const Hmat = solveHomography(gridSrc, dstPts);
+      if (!Hmat) return { status: 'Aiming' };
+
+      const mapPt = (gr, gc) => {
+        const u = gc + 0.5, v = gr + 0.5;
+        const den = Hmat[2][0] * u + Hmat[2][1] * v + Hmat[2][2];
+        return [
+          (Hmat[0][0] * u + Hmat[0][1] * v + Hmat[0][2]) / den,
+          (Hmat[1][0] * u + Hmat[1][1] * v + Hmat[1][2]) / den
+        ];
+      };
+
+      // Read 7 calibration swatches
+      const swCoords = SWATCH_COORDS[gridN];
+      const swRgb = swCoords.map(([r, c]) => {
+        const [px, py] = mapPt(r - 0.5, c - 0.5);
+        return sampleAvgRgb(rgba, W, H, px, py);
+      });
+
+      const black = swRgb[0];
+      const palVecs = [];
+      for (let i = 0; i < 4; i++) {
+        const v = [swRgb[2 + i][0] - black[0], swRgb[2 + i][1] - black[1], swRgb[2 + i][2] - black[2]];
+        const norm = Math.hypot(v[0], v[1], v[2]) + 1e-6;
+        palVecs.push([v[0] / norm, v[1] / norm, v[2] / norm]);
+      }
+
+      const classifyRgb = rgb => {
+        const v0 = rgb[0] - black[0], v1 = rgb[1] - black[1], v2 = rgb[2] - black[2];
+        const norm = Math.hypot(v0, v1, v2) + 1e-6;
+        const n0 = v0 / norm, n1 = v1 / norm, n2 = v2 / norm;
+        let best = 0, bestDist = Infinity;
+        for (let k = 0; k < 4; k++) {
+          const d0 = n0 - palVecs[k][0], d1 = n1 - palVecs[k][1], d2 = n2 - palVecs[k][2];
+          const d = d0 * d0 + d1 * d1 + d2 * d2;
+          if (d < bestDist) { bestDist = d; best = k; }
+        }
+        return best;
+      };
+
+      const rsFlagSym = classifyRgb(swRgb[6]);
+      const rsOn = (rsFlagSym === 1); // Green swatch = RS On
+
+      // Decode all data cells into bytes
+      const coords = DATA_COORDS[gridN];
+      const cap = GRID_CAPACITIES[gridN];
+      const rawBytes = new Uint8Array(cap);
+      let symPtr = 0;
+      for (let b = 0; b < cap; b++) {
+        let byte = 0;
+        for (let s = 0; s < 4; s++) {
+          const [r, c] = coords[symPtr++];
+          const [px, py] = mapPt(r, c);
+          const sym = classifyRgb(sampleAvgRgb(rgba, W, H, px, py));
+          byte = (byte << 2) | sym;
+        }
+        rawBytes[b] = byte;
+      }
+
+      const unwhitened = whiten(rawBytes);
+
+      // Determine matching mode RS parity count
+      let modeRs = 16;
+      for (const key in MODES) {
+        if (MODES[key].grid === gridN) { modeRs = MODES[key].rs; break; }
+      }
+      const nsym = rsOn ? modeRs : 0;
+      const nBlks = nsym > 0 ? Math.max(1, Math.ceil(maxBodyForMode(gridN, nsym) / 221)) : 0;
+
+      // Try decoding with expected bodyLen; first locate payloadLen from body after RS
+      // Since RS codeword size depends on bodyLen, read candidate bodyLen or use fixed max frame / exact bodyLen!
+      // Wait: if we pad every frame body OR use exact bodyLen encoded in unwhitened byte? No, let's check both:
+      // Sender pads or receiver tries bodyLen from decoded header? If there's 0 error in header, body[8..9] gives pLen -> bodyLen = 12 + pLen.
+      // Better: let's ALWAYS pad the optical frame body to `maxBody` OR decode the exact `bodyLen`!
+      // Wait: if we read unwhitened bytes 8..9 directly when clean, AND if clean fails, try `maxBody` (standard full frame)!
+      // Even simpler & 100% deterministic: try `maxBody` first? No, padding every frame to `maxBody` wastes zero FPS since frames are fixed-rate!
+      //Wait: actually let's check how fast fixed-size body vs variable body is:
+      // Wait: in optical, every frame ALREADY takes 100% of a fixed `1/fps` slot! Padding `body` to `maxBody` doesn't slow down a single millisecond AND means the RS block size is 100% fixed per gridN!
+      // Wait — check `buildOpticalFrame` above! Right now `buildOpticalFrame` used `12 + p.length`.
+      // Let's check: if `p.length` is smaller (e.g. "hi" = 2 bytes), `bodyLen = 14`. If we pad `body` to `maxBody` or pass `pLen`:
+      // Wait: why not try `(12 + pLen)` if valid `pLen <= maxPayload`, AND also support padded `maxBody`? Even cleaner: pad `body` to `maxBody` in `buildOpticalFrame`? Wait—if `rsOff`, `cap` has `rawBytes` anyway, and `body[8..9]` holds exact `pLen`! Let's check: if `body` is padded with zeros to `maxBody`, `rsEncodeInterleaved` ALWAYS uses the exact known `maxBody` length—so even if `body[8..9]` itself gets corrupted by glare, Reed-Solomon STILL heals `body[8..9]`!
+      return { status: 'Locked', gridN, rsOn, nsym, unwhitened };
+    }
+
+    /* =====================================================================
+     * 6. PACKAGE TRACKER & QUEUE PARSING (SEND & RECEIVE)
+     * ===================================================================== */
+    function getSendConfig() {
+      const key = ui.speedSelect.value;
+      const cfg = MODES[key] || MODES.normal;
+      const rsOn = ui.fecSelect.value === 'on';
+      const nsym = rsOn ? cfg.rs : 0;
+      const maxBody = maxBodyForMode(cfg.grid, nsym);
+      const chunk = maxBody - 12;
+      return { key, grid: cfg.grid, fps: cfg.fps, rsOn, nsym, maxBody, chunk };
+    }
+
+    function getPayloadMeta() {
+      const cfg = getSendConfig();
+      const len = state.sendKind === 'text'
+        ? new TextEncoder().encode(ui.msgInput.value || '').length
+        : (state.file ? state.file.size : 0);
+      const total = Math.max(1, Math.ceil(len / cfg.chunk));
+      return { len, total, isFile: state.sendKind === 'file', cfg };
+    }
+
+    function parseOnlyPackages(str, total, allowMeta) {
+      const set = new Set();
+      const parts = str.split(/[\s,]+/).filter(Boolean);
+      for (const p of parts) {
+        const up = p.toUpperCase();
+        if (up === 'M' || up === 'META') {
+          if (allowMeta) set.add(0);
+          continue;
+        }
+        const range = p.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (range) {
+          let a = parseInt(range[1], 10), b = parseInt(range[2], 10);
+          if (a > b) [a, b] = [b, a];
+          for (let k = Math.max(allowMeta ? 0 : 1, a); k <= Math.min(total, b); k++) set.add(k);
+        } else if (/^\d+$/.test(p)) {
+          const n = parseInt(p, 10);
+          if (n >= (allowMeta ? 0 : 1) && n <= total) set.add(n);
+        }
+      }
+      return Array.from(set).sort((a, b) => a - b);
+    }
+
+    function renderTxTracker() {
+      const { total, isFile } = getPayloadMeta();
+      const onlyList = parseOnlyPackages(ui.onlyPkgInput.value, total, isFile);
+      const onlySet = new Set(onlyList);
+      ui.txTrackChip.textContent = onlyList.length
+        ? `${onlyList.length} picked`
+        : `${state.txSentSet.size}/${total} sent`;
+
+      ui.txPkgGrid.innerHTML = '';
+      const maxCells = Math.min(total, 180);
+
+      if (isFile) {
+        const mc = document.createElement('div');
+        mc.className = 'pkg-cell clickable' +
+          (state.txActiveSeq === 0 ? ' sending' : (onlySet.has(0) ? ' pick' : (state.txSentSet.has(0) ? ' sent' : '')));
+        mc.textContent = 'M';
+        mc.addEventListener('click', () => toggleTxPick(0));
+        ui.txPkgGrid.appendChild(mc);
+      }
+
+      for (let s = 1; s <= maxCells; s++) {
+        const el = document.createElement('div');
+        el.className = 'pkg-cell clickable' +
+          (state.txActiveSeq === s ? ' sending' : (onlySet.has(s) ? ' pick' : (state.txSentSet.has(s) ? ' sent' : '')));
+        el.textContent = s;
+        el.addEventListener('click', () => toggleTxPick(s));
+        ui.txPkgGrid.appendChild(el);
+      }
+      if (total > maxCells) {
+        const more = document.createElement('div');
+        more.className = 'pkg-cell';
+        more.textContent = `+${total - maxCells}`;
+        ui.txPkgGrid.appendChild(more);
+      }
+    }
+
+    function toggleTxPick(seq) {
+      if (state.running) return;
+      const { total, isFile } = getPayloadMeta();
+      const set = new Set(parseOnlyPackages(ui.onlyPkgInput.value, total, isFile));
+      if (set.has(seq)) set.delete(seq); else set.add(seq);
+      ui.onlyPkgInput.value = Array.from(set).sort((a, b) => a - b).join(', ');
+      renderTxTracker();
+    }
+
+    function renderRxTracker() {
+      const sess = state.rxSession;
+      if (!sess) {
+        ui.rxTrackChip.textContent = '0 / 0';
+        ui.rxMissingTxt.className = 'pkg-missing-txt mono';
+        ui.rxMissingTxt.textContent = 'No frames yet';
+        ui.rxPkgGrid.innerHTML = '';
+        ui.rxPkgGrid.classList.remove('hidden');
+        ui.pkgMapCanvas.classList.add('hidden');
+        return;
+      }
+
+      const have = Object.keys(sess.pkts).length;
+      const total = sess.total || 1;
+      ui.rxTrackChip.textContent = `${have} / ${total}`;
+
+      const missing = [];
+      for (let s = 1; s <= total; s++) if (!sess.pkts[s]) missing.push(s);
+      const missingMeta = !sess.isText && !sess.hasMeta;
+      const skipped = missing.filter(s => s < sess.highestSeq || (have > 0 && sess.highestSeq >= total));
+
+      if (missing.length === 0 && !missingMeta) {
+        ui.rxMissingTxt.className = 'pkg-missing-txt mono ok';
+        ui.rxMissingTxt.textContent = 'All frames received';
+      } else {
+        const labels = [];
+        if (missingMeta && have > 0) labels.push('M (Info)');
+        const show = missing.length === 0 ? [] : (sess.highestSeq >= total ? missing : skipped);
+        if (show.length) labels.push(show.slice(0, 18).join(', ') + (show.length > 18 ? ` (+${show.length - 18})` : ''));
+        ui.rxMissingTxt.className = 'pkg-missing-txt mono';
+        ui.rxMissingTxt.textContent = labels.length ? `Missing: ${labels.join(', ')}` : `Receiving (${have}/${total})...`;
+      }
+
+      if (total <= 220) {
+        ui.rxPkgGrid.classList.remove('hidden');
+        ui.pkgMapCanvas.classList.add('hidden');
+        ui.rxPkgGrid.innerHTML = '';
+        if (!sess.isText) {
+          const mc = document.createElement('div');
+          mc.className = 'pkg-cell ' + (sess.hasMeta ? 'got' : (have > 0 ? 'miss' : ''));
+          mc.textContent = 'M';
+          ui.rxPkgGrid.appendChild(mc);
+        }
+        for (let s = 1; s <= total; s++) {
+          const el = document.createElement('div');
+          const has = Boolean(sess.pkts[s]);
+          const isMiss = !has && s < sess.highestSeq;
+          el.className = 'pkg-cell ' + (has ? 'got' : (isMiss ? 'miss' : ''));
+          el.textContent = s;
+          ui.rxPkgGrid.appendChild(el);
+        }
+      } else {
+        ui.rxPkgGrid.classList.add('hidden');
+        ui.pkgMapCanvas.classList.remove('hidden');
+        const c = ui.pkgMapCanvas, ctx = c.getContext('2d');
+        ctx.fillStyle = '#17171a'; ctx.fillRect(0, 0, c.width, c.height);
+        for (let x = 0; x < c.width; x++) {
+          const s = Math.min(total, Math.floor((x / c.width) * total) + 1);
+          if (sess.pkts[s]) ctx.fillStyle = '#3cd48c';
+          else if (s < sess.highestSeq) ctx.fillStyle = '#ff5c72';
+          else continue;
+          ctx.fillRect(x, 2, 1, c.height - 4);
+        }
+      }
+    }
+
+    /* =====================================================================
+     * 7. OPTICAL SENDER (FIXED-BODY RS + 1-PASS + START FROM / ONLY LOST #)
+     * ===================================================================== */
+    function buildPaddedOpticalFrame(type, tid, seq, total, payload, cfg) {
+      const p = payload || new Uint8Array(0);
+      const body = new Uint8Array(cfg.maxBody); // Fixed maxBody guarantees deterministic RS block decoding!
+      body[0] = FRAME_MAGIC;
+      body[1] = type & 7;
+      body[2] = (tid >> 8) & 0xFF;
+      body[3] = tid & 0xFF;
+      body[4] = (seq >> 8) & 0xFF;
+      body[5] = seq & 0xFF;
+      body[6] = (total >> 8) & 0xFF;
+      body[7] = total & 0xFF;
+      body[8] = (p.length >> 8) & 0xFF;
+      body[9] = p.length & 0xFF;
+      body.set(p, 10);
+      const c = crc16(body.subarray(0, 10 + p.length));
+      body[10 + p.length] = (c >> 8) & 0xFF;
+      body[11 + p.length] = c & 0xFF;
+      return whiten(rsEncodeInterleaved(body, cfg.nsym));
+    }
+
+    async function runOpticalSender(signal) {
+      const cfg = getSendConfig();
+      let rawBytes, name, mime, isText;
+      if (state.sendKind === 'text') {
+        const txt = ui.msgInput.value || '';
+        rawBytes = new TextEncoder().encode(txt);
+        if (!rawBytes.length) throw new Error('Empty message');
+        name = 'message.txt'; mime = 'text/plain'; isText = true;
+      } else {
+        if (!state.file) throw new Error('Choose a file');
+        rawBytes = new Uint8Array(await state.file.arrayBuffer());
+        name = state.file.name; mime = state.file.type || 'application/octet-stream'; isText = false;
+      }
+
+      const total = Math.ceil(rawBytes.length / cfg.chunk);
+      if (total > 65535) throw new Error('File too large');
+      const tid = crc16(rawBytes.subarray(0, Math.min(4096, rawBytes.length))) ^ (rawBytes.length & 0xFFFF) || 0x1234;
+
+      let metaPayload = null;
+      if (!isText) {
+        const nb = new TextEncoder().encode(name).slice(0, 60);
+        const mb = new TextEncoder().encode(mime).slice(0, 44);
+        metaPayload = new Uint8Array(3 + nb.length + mb.length);
+        metaPayload[0] = 0;
+        metaPayload[1] = nb.length;
+        metaPayload.set(nb, 2);
+        metaPayload[2 + nb.length] = mb.length;
+        metaPayload.set(mb, 3 + nb.length);
+      }
+
+      let queue = [];
+      const onlyList = parseOnlyPackages(ui.onlyPkgInput.value, total, !isText);
+      if (onlyList.length > 0) {
+        queue = onlyList;
+      } else {
+        let fromN = parseInt(ui.fromPkgInput.value, 10);
+        if (isNaN(fromN)) fromN = 1;
+        fromN = Math.max(!isText ? 0 : 1, Math.min(total, fromN));
+        if (!isText && fromN <= 1) queue.push(0);
+        for (let s = Math.max(1, fromN); s <= total; s++) queue.push(s);
+      }
+
+      setPill('send', 'Blinking');
+      ui.statSignal.textContent = `${cfg.fps} fps`;
+      ui.lockChip.textContent = `${cfg.grid}×${cfg.grid}`;
+      const frameMs = Math.round(1000 / cfg.fps);
+      const t0 = performance.now();
+
+      for (let qIdx = 0; qIdx < queue.length; qIdx++) {
+        if (signal.aborted) throw new Error('ABORTED');
+        const seq = queue[qIdx];
+        state.txActiveSeq = seq;
+        renderTxTracker();
+
+        let frameBytes;
+        if (seq === 0 && metaPayload) {
+          frameBytes = buildPaddedOpticalFrame(PKT.META, tid, 0, total, metaPayload, cfg);
+        } else {
+          const slice = rawBytes.subarray((seq - 1) * cfg.chunk, Math.min(rawBytes.length, seq * cfg.chunk));
+          frameBytes = buildPaddedOpticalFrame(isText ? PKT.TEXT : PKT.FILE, tid, seq, total, slice, cfg);
+        }
+
+        renderGridToCanvas(ui.txCanvas, cfg.grid, frameBytes, cfg.rsOn);
+        state.txSentSet.add(seq);
+
+        const pct = Math.round(((qIdx + 1) / queue.length) * 100);
+        ui.statPct.textContent = `${pct}%`;
+        ui.statParts.textContent = `${qIdx + 1} / ${queue.length}`;
+        const elapsed = Math.max(0.1, (performance.now() - t0) / 1000);
+        ui.statRate.textContent = fmtRate((Math.min(rawBytes.length, (qIdx + 1) * cfg.chunk)) / elapsed);
+
+        await sleep(frameMs, signal);
+      }
+
+      state.txActiveSeq = null;
+      renderTxTracker();
+      setPill('done', 'Done');
+      ui.statPct.textContent = '100%';
+    }
+
+    /* =====================================================================
+     * 8. OPTICAL CAMERA RECEIVER (30 FPS SCANNER + LIVE OVERLAY)
+     * ===================================================================== */
+    function updateLiveRxPreview() {
+      const sess = state.rxSession;
+      if (!sess || !sess.isText) return;
+      const out = [];
+      for (let s = 1; s <= sess.highestSeq; s++) {
+        if (sess.pkts[s]) {
+          out.push(`<span class="verified-chunk">${escapeHtml(new TextDecoder().decode(sess.pkts[s]))}</span>`);
+        } else {
+          out.push(`<span class="gap-tag">[#${s} lost]</span>`);
+        }
+      }
+      ui.liveDataBox.innerHTML = out.join('') || '<span class="placeholder">Waiting...</span>';
+      ui.liveDataBox.scrollTop = ui.liveDataBox.scrollHeight;
+    }
+
+    async function finalizeReceivedBlob(blob, filename, mime, isText) {
+      if (state.rxFinal && state.rxFinal.objUrl) URL.revokeObjectURL(state.rxFinal.objUrl);
+      const objUrl = URL.createObjectURL(blob);
+      const text = isText ? await blob.text() : null;
+      state.rxFinal = { filename, mime, isText, blob, text, objUrl };
+
+      ui.rxFileTag.textContent = `${filename} · ${fmtBytes(blob.size)}`;
+      if (isText) {
+        ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(text)}</span>`;
+      } else if ((mime && mime.startsWith('image/')) || /\.(png|jpe?g|webp|gif|svg)$/i.test(filename)) {
+        ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(filename)} (${fmtBytes(blob.size)})</span><img src="${objUrl}" alt="received" />`;
+      } else {
+        ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(filename)} (${fmtBytes(blob.size)})</span>`;
+      }
+      ui.copyBtn.disabled = !isText;
+      ui.saveBtn.disabled = false;
+    }
+
+    async function handleDecodedOpticalFrame(frame) {
+      if (!state.rxStartTime) state.rxStartTime = performance.now();
+
+      if (!state.rxSession || state.rxSession.tid !== frame.tid) {
+        state.rxSession = {
+          tid: frame.tid,
+          filename: frame.type === PKT.TEXT ? 'message.txt' : 'received.bin',
+          mime: frame.type === PKT.TEXT ? 'text/plain' : 'application/octet-stream',
+          isText: frame.type === PKT.TEXT,
+          hasMeta: frame.type === PKT.TEXT,
+          total: frame.total,
+          highestSeq: 0,
+          pkts: {}
+        };
+      }
+
+      const sess = state.rxSession;
+      if (frame.type === PKT.META) {
+        const p = frame.payload;
+        const nLen = p[1] || 0;
+        const mPos = 2 + nLen;
+        const mLen = p[mPos] || 0;
+        sess.filename = new TextDecoder().decode(p.subarray(2, 2 + nLen)) || 'received.bin';
+        sess.mime = new TextDecoder().decode(p.subarray(mPos + 1, mPos + 1 + mLen)) || 'application/octet-stream';
+        sess.isText = false;
+        sess.hasMeta = true;
+        sess.total = frame.total;
+        ui.rxFileTag.textContent = sess.filename;
+      } else {
+        if (sess.pkts[frame.seq]) return; // already captured this blink
+        sess.pkts[frame.seq] = frame.payload;
+        if (frame.seq > sess.highestSeq) sess.highestSeq = frame.seq;
+        if (frame.type === PKT.TEXT) { sess.isText = true; sess.hasMeta = true; }
+      }
+
+      const have = Object.keys(sess.pkts).length;
+      const total = sess.total || 1;
+      ui.statPct.textContent = `${Math.round((have / total) * 100)}%`;
+      ui.statParts.textContent = `${have} / ${total}`;
+      renderRxTracker();
+
+      if (sess.isText) updateLiveRxPreview();
+      else if (have < total) ui.liveDataBox.innerHTML = `<span class="verified-chunk">${escapeHtml(sess.filename)} (${have}/${total})</span>`;
+
+      if (have >= total) {
+        const parts = [];
+        let totalLen = 0;
+        for (let s = 1; s <= total; s++) { parts.push(sess.pkts[s]); totalLen += sess.pkts[s].length; }
+        const blob = new Blob(parts, { type: sess.mime });
+        const sec = Math.max(0.15, (performance.now() - state.rxStartTime) / 1000);
+        ui.statRate.textContent = fmtRate(totalLen / sec);
+        await finalizeReceivedBlob(blob, sess.filename, sess.mime, sess.isText);
+
+        if (sess.hasMeta) {
+          setPill('done', 'Done');
+          ui.statPct.textContent = '100%';
+          stopSession();
+        }
+      }
+    }
+
+    async function startCameraStream() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('HTTPS needed for camera');
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: state.camFacing },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          frameRate: { ideal: 30 }
+        },
+        audio: false
+      });
+      state.camStream = stream;
+      ui.camVideo.srcObject = stream;
+      await ui.camVideo.play();
+    }
+
+    function stopCameraStream() {
+      if (state.camStream) {
+        state.camStream.getTracks().forEach(t => t.stop());
+        state.camStream = null;
+      }
+      ui.camVideo.srcObject = null;
+    }
+
+    async function runOpticalReceiver(signal) {
+      await startCameraStream();
+      setPill('scan', 'Scanning');
+      ui.statSignal.textContent = 'Aiming';
+      ui.lockChip.className = 'chip mono';
+      ui.lockChip.textContent = 'Aiming';
+
+      const ovCtx = ui.camOverlay.getContext('2d');
+      let W = 640, H = 480;
+      let gray = new Uint8Array(W * H);
+
+      while (!signal.aborted) {
+        const vw = ui.camVideo.videoWidth, vh = ui.camVideo.videoHeight;
+        if (vw > 0 && vh > 0) {
+          const targetW = 640;
+          const targetH = Math.max(240, Math.round((vh / vw) * targetW));
+          if (procCanvas.width !== targetW || procCanvas.height !== targetH) {
+            W = targetW; H = targetH;
+            procCanvas.width = W; procCanvas.height = H;
+            ui.camOverlay.width = W; ui.camOverlay.height = H;
+            gray = new Uint8Array(W * H);
+          }
+
+          procCtx.drawImage(ui.camVideo, 0, 0, W, H);
+          const imgData = procCtx.getImageData(0, 0, W, H);
+          const rgba = imgData.data;
+
+          // Draw live preview onto visible overlay
+          ovCtx.putImageData(imgData, 0, 0);
+
+          // Fast integer luma conversion
+          for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
+            gray[i] = (rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29) >> 8;
+          }
+
+          const res = decodeCameraFrame(rgba, gray, W, H, ovCtx);
+          if (res.status === 'Locked') {
+            ui.statSignal.textContent = `${res.gridN}×${res.gridN}`;
+            ui.lockChip.className = 'chip mono locked';
+            ui.lockChip.textContent = 'Locked';
+
+            const maxB = maxBodyForMode(res.gridN, res.nsym);
+            const rs = rsDecodeInterleaved(res.unwhitened, maxB, res.nsym);
+            if (rs.ok && rs.data) {
+              const body = rs.data;
+              const pLen = (body[8] << 8) | body[9];
+              if (body[0] === FRAME_MAGIC && pLen <= maxB - 12) {
+                const rxCrc = (body[10 + pLen] << 8) | body[11 + pLen];
+                if (rxCrc === crc16(body.subarray(0, 10 + pLen))) {
+                  if (rs.fixed > 0) {
+                    state.rsFixedTotal += rs.fixed;
+                    ui.fixChip.className = 'chip mono fixed';
+                    ui.fixChip.textContent = `Fixed ${state.rsFixedTotal} B`;
+                  }
+                  await handleDecodedOpticalFrame({
+                    type: body[1] & 7,
+                    tid: (body[2] << 8) | body[3],
+                    seq: (body[4] << 8) | body[5],
+                    total: (body[6] << 8) | body[7],
+                    payload: body.slice(10, 10 + pLen)
+                  });
+                }
+              }
+            }
+          } else {
+            ui.statSignal.textContent = 'Aiming';
+            ui.lockChip.className = 'chip mono';
+            ui.lockChip.textContent = 'Aiming';
+          }
+        }
+        await new Promise(r => requestAnimationFrame(r));
+      }
+    }
+
+    /* =====================================================================
+     * 9. INLINE QR GENERATOR
+     * ===================================================================== */
+    function drawQr(canvas, text) {
+      const ctx = canvas.getContext('2d');
+      const data = new TextEncoder().encode(text);
+      const VERS = [
+        null,
+        { s: 21, cw: 26, ec: 7, bl: 1, al: [] },
+        { s: 25, cw: 44, ec: 10, bl: 1, al: [6, 18] },
+        { s: 29, cw: 70, ec: 15, bl: 1, al: [6, 22] },
+        { s: 33, cw: 100, ec: 20, bl: 1, al: [6, 26] },
+        { s: 37, cw: 134, ec: 26, bl: 1, al: [6, 30] },
+        { s: 41, cw: 172, ec: 18, bl: 2, al: [6, 34] }
+      ];
+      let sp = null;
+      for (let v = 1; v <= 6; v++) if (data.length + 2 <= VERS[v].cw - VERS[v].ec * VERS[v].bl) { sp = VERS[v]; break; }
+      if (!sp) return;
+
+      const dcw = sp.cw - sp.ec * sp.bl, bits = [];
+      const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      push(4, 4); push(data.length, 8);
+      for (let i = 0; i < data.length; i++) push(data[i], 8);
+      push(0, Math.min(4, dcw * 8 - bits.length));
+      while (bits.length % 8) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b); }
+      let pi = 0;
+      while (cw.length < dcw) cw.push([0xEC, 0x11][pi++ & 1]);
+
+      const blen = Math.floor(dcw / sp.bl), dBlks = [], eBlks = [];
+      for (let b = 0; b < sp.bl; b++) {
+        const sl = new Uint8Array(cw.slice(b * blen, (b + 1) * blen));
+        const enc = rsEncode(sl, sp.ec);
+        dBlks.push(sl); eBlks.push(enc.subarray(sl.length));
+      }
+      const fBits = [];
+      for (let i = 0; i < blen; i++) for (let b = 0; b < sp.bl; b++) for (let k = 7; k >= 0; k--) fBits.push((dBlks[b][i] >> k) & 1);
+      for (let i = 0; i < sp.ec; i++) for (let b = 0; b < sp.bl; b++) for (let k = 7; k >= 0; k--) fBits.push((eBlks[b][i] >> k) & 1);
+
+      const N = sp.s, mod = Array.from({ length: N }, () => new Int8Array(N)), fn = Array.from({ length: N }, () => new Uint8Array(N));
+      const setF = (r, c, d) => { if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = d ? 1 : -1; fn[r][c] = 1; } };
+      const finder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+          const ins = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          setF(r0 + dr, c0 + dc, ins && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
+        }
+      };
+      finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+      for (let i = 8; i < N - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      for (const r of sp.al) for (const c of sp.al) if (!fn[r][c]) for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      for (let i = 0; i < 9; i++) { fn[8][i] = 1; fn[i][8] = 1; }
+      for (let i = N - 8; i < N; i++) { fn[8][i] = 1; fn[i][8] = 1; }
+      setF(N - 8, 8, true);
+
+      let bi = 0, up = true;
+      for (let col = N - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let st = 0; st < N; st++) {
+          const r = up ? (N - 1 - st) : st;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (fn[r][c]) continue;
+            let bit = bi < fBits.length ? fBits[bi++] : 0;
+            if ((r + c) % 2 === 0) bit ^= 1;
+            mod[r][c] = bit ? 1 : -1;
+          }
+        }
+        up = !up;
+      }
+      const fmt = 0x77C4;
+      const c1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const c2 = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
+      for (let i = 0; i < 15; i++) {
+        const d = ((fmt >> (14 - i)) & 1) === 1 ? 1 : -1;
+        mod[c1[i][0]][c1[i][1]] = d; mod[c2[i][0]][c2[i][1]] = d;
+      }
+      const q = 3, cell = Math.floor(canvas.width / (N + q * 2)), off = Math.floor((canvas.width - cell * (N + q * 2)) / 2);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#141416';
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (mod[r][c] === 1) ctx.fillRect(off + (c + q) * cell, off + (r + q) * cell, cell, cell);
+    }
+
+    /* =====================================================================
+     * 10. UI EVENTS & LIFECYCLE
+     * ===================================================================== */
+    function refreshMeta(resetSent = false) {
+      if (resetSent) state.txSentSet.clear();
+      const { len, total } = getPayloadMeta();
+      ui.sizeInfo.textContent = fmtBytes(len);
+      ui.partInfo.textContent = `${total} ${total === 1 ? 'frame' : 'frames'}`;
+      ui.fromPkgInput.max = String(total);
+      renderTxTracker();
+      if (!state.running && state.mode === 'send') drawIdleTarget();
+    }
+
+    function setMode(m) {
+      if (state.running) return;
+      state.mode = m;
+      ui.sendModeBtn.classList.toggle('active', m === 'send');
+      ui.recvModeBtn.classList.toggle('active', m === 'recv');
+      ui.sendPanel.classList.toggle('hidden', m !== 'send');
+      ui.recvPanel.classList.toggle('hidden', m !== 'recv');
+      ui.txCanvas.classList.toggle('hidden', m !== 'send');
+      ui.camOverlay.classList.toggle('hidden', m !== 'recv');
+      ui.flipCamBtn.classList.toggle('hidden', m !== 'recv');
+      ui.stageTitle.textContent = m === 'send' ? 'Blink Screen' : 'Camera View';
+      if (m === 'send') {
+        renderTxTracker();
+        drawIdleTarget();
+      } else {
+        renderRxTracker();
+      }
+    }
+
+    function setSendKind(k) {
+      if (state.running) return;
+      state.sendKind = k;
+      ui.msgTabBtn.classList.toggle('active', k === 'text');
+      ui.fileTabBtn.classList.toggle('active', k === 'file');
+      ui.msgWrap.classList.toggle('hidden', k !== 'text');
+      ui.fileWrap.classList.toggle('hidden', k !== 'file');
+      ui.fromPkgInput.value = '1';
+      ui.onlyPkgInput.value = '';
+      refreshMeta(true);
+    }
+
+    function pickFile(f) {
+      if (!f) return;
+      state.file = f;
+      ui.fileLabel.textContent = f.name;
+      ui.fileSub.textContent = fmtBytes(f.size);
+      ui.fromPkgInput.value = '1';
+      ui.onlyPkgInput.value = '';
+      refreshMeta(true);
+    }
+
+    async function startSession() {
+      if (state.running) return;
+      state.running = true;
+      state.abortCtrl = new AbortController();
+      ui.startBtn.disabled = true;
+      ui.stopBtn.disabled = false;
+      ui.statRate.textContent = '0 B/s';
+      ui.fixChip.className = 'chip mono';
+      ui.fixChip.textContent = '—';
+
+      try {
+        if (state.mode === 'send') await runOpticalSender(state.abortCtrl.signal);
+        else await runOpticalReceiver(state.abortCtrl.signal);
+      } catch (err) {
+        if (!err || err.message !== 'ABORTED') {
+          ui.statSignal.textContent = err.message || 'Error';
+        }
+      } finally {
+        cleanupSession();
+      }
+    }
+
+    function stopSession() {
+      if (state.abortCtrl) state.abortCtrl.abort();
+      cleanupSession();
+    }
+
+    function cleanupSession() {
+      state.running = false;
+      state.txActiveSeq = null;
+      stopCameraStream();
+      ui.startBtn.disabled = false;
+      ui.stopBtn.disabled = true;
+      renderTxTracker();
+      if (ui.statusText.textContent !== 'Done') {
+        setPill('', 'Idle');
+        ui.statSignal.textContent = 'Idle';
+        ui.lockChip.className = 'chip mono';
+        ui.lockChip.textContent = 'Ready';
+      }
+    }
+
+    ui.sendModeBtn.addEventListener('click', () => setMode('send'));
+    ui.recvModeBtn.addEventListener('click', () => setMode('recv'));
+    ui.msgTabBtn.addEventListener('click', () => setSendKind('text'));
+    ui.fileTabBtn.addEventListener('click', () => setSendKind('file'));
+    ui.msgInput.addEventListener('input', () => refreshMeta(true));
+    ui.speedSelect.addEventListener('change', () => refreshMeta(true));
+    ui.fecSelect.addEventListener('change', () => refreshMeta(true));
+    ui.onlyPkgInput.addEventListener('input', renderTxTracker);
+    ui.clearOnlyBtn.addEventListener('click', () => { ui.onlyPkgInput.value = ''; renderTxTracker(); });
+
+    ui.dropZone.addEventListener('click', () => ui.fileInput.click());
+    ui.fileInput.addEventListener('change', e => pickFile(e.target.files[0]));
+    ui.dropZone.addEventListener('dragover', e => { e.preventDefault(); ui.dropZone.classList.add('drag'); });
+    ui.dropZone.addEventListener('dragleave', () => ui.dropZone.classList.remove('drag'));
+    ui.dropZone.addEventListener('drop', e => { e.preventDefault(); ui.dropZone.classList.remove('drag'); pickFile(e.dataTransfer.files[0]); });
+
+    ui.startBtn.addEventListener('click', startSession);
+    ui.stopBtn.addEventListener('click', stopSession);
+
+    ui.fullBtn.addEventListener('click', () => {
+      const fs = ui.stageBox.classList.toggle('fullscreen');
+      ui.fullBtn.textContent = fs ? 'Close' : 'Expand';
+    });
+
+    ui.flipCamBtn.addEventListener('click', async () => {
+      state.camFacing = state.camFacing === 'environment' ? 'user' : 'environment';
+      if (state.running && state.mode === 'recv') {
+        stopSession();
+        setTimeout(startSession, 120);
+      }
+    });
+
+    ui.copyBtn.addEventListener('click', async () => {
+      if (!state.rxFinal || !state.rxFinal.text) return;
+      try {
+        await navigator.clipboard.writeText(state.rxFinal.text);
+        ui.copyBtn.textContent = 'Copied';
+        setTimeout(() => (ui.copyBtn.textContent = 'Copy'), 1200);
+      } catch (_) {}
+    });
+
+    ui.saveBtn.addEventListener('click', () => {
+      if (!state.rxFinal) return;
+      const a = document.createElement('a');
+      a.href = state.rxFinal.objUrl;
+      a.download = state.rxFinal.filename || 'received.bin';
+      a.click();
+    });
+
+    ui.resetBtn.addEventListener('click', () => {
+      state.rxSession = null;
+      if (state.rxFinal && state.rxFinal.objUrl) URL.revokeObjectURL(state.rxFinal.objUrl);
+      state.rxFinal = null;
+      state.rsFixedTotal = 0;
+      ui.liveDataBox.innerHTML = '<span class="placeholder">Point camera at blinking grid...</span>';
+      ui.rxFileTag.textContent = 'Ready';
+      ui.fixChip.className = 'chip mono';
+      ui.fixChip.textContent = '—';
+      ui.copyBtn.disabled = true;
+      ui.saveBtn.disabled = true;
+      ui.statPct.textContent = '0%';
+      ui.statParts.textContent = '0 / 0';
+      renderRxTracker();
+      setPill('', 'Idle');
+    });
+
+    const openQr = () => { drawQr(ui.qrCanvas, window.location.href); ui.qrModal.classList.add('open'); };
+    ui.qrTopBtn.addEventListener('click', openQr);
+    ui.qrHwBtn.addEventListener('click', openQr);
+    ui.closeQrBtn.addEventListener('click', () => ui.qrModal.classList.remove('open'));
+    ui.qrModal.addEventListener('click', e => { if (e.target === ui.qrModal) ui.qrModal.classList.remove('open'); });
+    ui.copyUrlBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        ui.copyUrlBtn.textContent = 'Copied';
+        setTimeout(() => (ui.copyUrlBtn.textContent = 'Copy Link'), 1200);
+      } catch (_) {}
+    });
+
+    setMode('send');
+    refreshMeta(true);
+    renderRxTracker();
+  })();
+  </script>
+</body>
+</html>
